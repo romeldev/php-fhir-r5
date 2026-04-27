@@ -1,0 +1,2672 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Constants;
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\Types\ElementTypeInterface;
+use Romeldev\Fhir\Validation\Rules\MinOccursRule;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionDirectionTypeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionManualCompletionTypeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionOperatorTypeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionResponseTypesEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRTestScriptRequestMethodCodeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+
+/**
+ * A structured set of tests against a FHIR server or client implementation to
+ * determine compliance against the FHIR specification.
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRTestScriptAssert extends FHIRBackboneElement
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_TEST_SCRIPT_DOT_ASSERT;
+
+    /* class_default.php:56 */
+    public const FIELD_LABEL = 'label';
+    public const FIELD_LABEL_EXT = '_label';
+    public const FIELD_DESCRIPTION = 'description';
+    public const FIELD_DESCRIPTION_EXT = '_description';
+    public const FIELD_DIRECTION = 'direction';
+    public const FIELD_DIRECTION_EXT = '_direction';
+    public const FIELD_COMPARE_TO_SOURCE_ID = 'compareToSourceId';
+    public const FIELD_COMPARE_TO_SOURCE_ID_EXT = '_compareToSourceId';
+    public const FIELD_COMPARE_TO_SOURCE_EXPRESSION = 'compareToSourceExpression';
+    public const FIELD_COMPARE_TO_SOURCE_EXPRESSION_EXT = '_compareToSourceExpression';
+    public const FIELD_COMPARE_TO_SOURCE_PATH = 'compareToSourcePath';
+    public const FIELD_COMPARE_TO_SOURCE_PATH_EXT = '_compareToSourcePath';
+    public const FIELD_CONTENT_TYPE = 'contentType';
+    public const FIELD_CONTENT_TYPE_EXT = '_contentType';
+    public const FIELD_DEFAULT_MANUAL_COMPLETION = 'defaultManualCompletion';
+    public const FIELD_DEFAULT_MANUAL_COMPLETION_EXT = '_defaultManualCompletion';
+    public const FIELD_EXPRESSION = 'expression';
+    public const FIELD_EXPRESSION_EXT = '_expression';
+    public const FIELD_HEADER_FIELD = 'headerField';
+    public const FIELD_HEADER_FIELD_EXT = '_headerField';
+    public const FIELD_MINIMUM_ID = 'minimumId';
+    public const FIELD_MINIMUM_ID_EXT = '_minimumId';
+    public const FIELD_NAVIGATION_LINKS = 'navigationLinks';
+    public const FIELD_NAVIGATION_LINKS_EXT = '_navigationLinks';
+    public const FIELD_OPERATOR = 'operator';
+    public const FIELD_OPERATOR_EXT = '_operator';
+    public const FIELD_PATH = 'path';
+    public const FIELD_PATH_EXT = '_path';
+    public const FIELD_REQUEST_METHOD = 'requestMethod';
+    public const FIELD_REQUEST_METHOD_EXT = '_requestMethod';
+    public const FIELD_REQUEST_URL = 'requestURL';
+    public const FIELD_REQUEST_URL_EXT = '_requestURL';
+    public const FIELD_RESOURCE = 'resource';
+    public const FIELD_RESOURCE_EXT = '_resource';
+    public const FIELD_RESPONSE = 'response';
+    public const FIELD_RESPONSE_EXT = '_response';
+    public const FIELD_RESPONSE_CODE = 'responseCode';
+    public const FIELD_RESPONSE_CODE_EXT = '_responseCode';
+    public const FIELD_SOURCE_ID = 'sourceId';
+    public const FIELD_SOURCE_ID_EXT = '_sourceId';
+    public const FIELD_STOP_TEST_ON_FAIL = 'stopTestOnFail';
+    public const FIELD_STOP_TEST_ON_FAIL_EXT = '_stopTestOnFail';
+    public const FIELD_VALIDATE_PROFILE_ID = 'validateProfileId';
+    public const FIELD_VALIDATE_PROFILE_ID_EXT = '_validateProfileId';
+    public const FIELD_VALUE = 'value';
+    public const FIELD_VALUE_EXT = '_value';
+    public const FIELD_WARNING_ONLY = 'warningOnly';
+    public const FIELD_WARNING_ONLY_EXT = '_warningOnly';
+    public const FIELD_REQUIREMENT = 'requirement';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+        self::FIELD_STOP_TEST_ON_FAIL => [
+            MinOccursRule::NAME => 1,
+        ],
+        self::FIELD_WARNING_ONLY => [
+            MinOccursRule::NAME => 1,
+        ],
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_LABEL => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DESCRIPTION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DIRECTION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_COMPARE_TO_SOURCE_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_COMPARE_TO_SOURCE_EXPRESSION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_COMPARE_TO_SOURCE_PATH => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_CONTENT_TYPE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DEFAULT_MANUAL_COMPLETION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_EXPRESSION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_HEADER_FIELD => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_MINIMUM_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_NAVIGATION_LINKS => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_OPERATOR => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_PATH => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_REQUEST_METHOD => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_REQUEST_URL => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_RESOURCE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_RESPONSE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_RESPONSE_CODE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_SOURCE_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_STOP_TEST_ON_FAIL => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_VALIDATE_PROFILE_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_VALUE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_WARNING_ONLY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The label would be used for tracking/logging purposes by test engines.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $label;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The description would be used by test engines for tracking and reporting
+     * purposes.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $description;
+    /**
+     * The type of direction to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The direction to use for the assertion.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType 
+     */
+    protected FHIRAssertionDirectionType $direction;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Id of the source fixture used as the contents to be evaluated by either the
+     * "source/expression" or "sourceId/path" definition.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $compareToSourceId;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression for a specific value to evaluate against the source
+     * fixture. When compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $compareToSourceExpression;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * XPath or JSONPath expression to evaluate against the source fixture. When
+     * compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $compareToSourcePath;
+    /**
+     * A string which has at least one character and no leading or trailing whitespace
+     * and where there is no whitespace other than single spaces in the contents
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The mime-type contents to compare against the request or response message
+     * 'Content-Type' header.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode 
+     */
+    protected FHIRCode $contentType;
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The default manual completion outcome applied to this assertion.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType 
+     */
+    protected FHIRAssertionManualCompletionType $defaultManualCompletion;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression to be evaluated against the request or response message
+     * contents - HTTP headers and payload.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $expression;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The HTTP header field name e.g. 'Location'.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $headerField;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The ID of a fixture. Asserts that the response contains at a minimum the fixture
+     * specified by minimumId.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $minimumId;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution performs validation on the bundle navigation
+     * links.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $navigationLinks;
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The operator type defines the conditional behavior of the assert.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType 
+     */
+    protected FHIRAssertionOperatorType $operator;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The XPath or JSONPath expression to be evaluated against the fixture
+     * representing the response received from server.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $path;
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The request method or HTTP operation code to compare against that used by the
+     * client system under test.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode 
+     */
+    protected FHIRTestScriptRequestMethodCode $requestMethod;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to use in a comparison against the request URL path string.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $requestURL;
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of the resource. See the [resource list](resourcelist.html).
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri 
+     */
+    protected FHIRUri $resource;
+    /**
+     * The type of response code to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * continue | switchingProtocols | okay | created | accepted |
+     * nonAuthoritativeInformation | noContent | resetContent | partialContent |
+     * multipleChoices | movedPermanently | found | seeOther | notModified | useProxy |
+     * temporaryRedirect | permanentRedirect | badRequest | unauthorized |
+     * paymentRequired | forbidden | notFound | methodNotAllowed | notAcceptable |
+     * proxyAuthenticationRequired | requestTimeout | conflict | gone | lengthRequired
+     * | preconditionFailed | contentTooLarge | uriTooLong | unsupportedMediaType |
+     * rangeNotSatisfiable | expectationFailed | misdirectedRequest |
+     * unprocessableContent | upgradeRequired | internalServerError | notImplemented |
+     * badGateway | serviceUnavailable | gatewayTimeout | httpVersionNotSupported.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes 
+     */
+    protected FHIRAssertionResponseTypes $response;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value of the HTTP response code to be tested.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $responseCode;
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Fixture to evaluate the XPath/JSONPath expression or the headerField against.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId 
+     */
+    protected FHIRId $sourceId;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the current test execution will stop on failure for this assert.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $stopTestOnFail;
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The ID of the Profile to validate against.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId 
+     */
+    protected FHIRId $validateProfileId;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to compare to.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $value;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution will produce a warning only on error for this
+     * assert.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $warningOnly;
+    /**
+     * A structured set of tests against a FHIR server or client implementation to
+     * determine compliance against the FHIR specification.
+     *
+     * Links or references providing traceability to the testing requirements for this
+     * assert.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement> 
+     */
+    protected array $requirement;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRTestScriptAssert Constructor
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive $id
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $label
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $description
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionDirectionTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType $direction
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourceId
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourceExpression
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourcePath
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode $contentType
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionManualCompletionTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType $defaultManualCompletion
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $expression
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $headerField
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $minimumId
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $navigationLinks
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionOperatorTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType $operator
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $path
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRTestScriptRequestMethodCodeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode $requestMethod
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $requestURL
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $resource
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionResponseTypesEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes $response
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $responseCode
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $sourceId
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $stopTestOnFail
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $validateProfileId
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $value
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $warningOnly
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement> $requirement
+     * @param null|string[] $fhirComments
+     */
+    public function __construct(?iterable $extension = null,
+                                $id = null,
+                                ?iterable $modifierExtension = null,
+                                $label = null,
+                                $description = null,
+                                $direction = null,
+                                $compareToSourceId = null,
+                                $compareToSourceExpression = null,
+                                $compareToSourcePath = null,
+                                $contentType = null,
+                                $defaultManualCompletion = null,
+                                $expression = null,
+                                $headerField = null,
+                                $minimumId = null,
+                                $navigationLinks = null,
+                                $operator = null,
+                                $path = null,
+                                $requestMethod = null,
+                                $requestURL = null,
+                                $resource = null,
+                                $response = null,
+                                $responseCode = null,
+                                $sourceId = null,
+                                $stopTestOnFail = null,
+                                $validateProfileId = null,
+                                $value = null,
+                                $warningOnly = null,
+                                ?iterable $requirement = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($extension,
+                            $id,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $label) {
+            $this->setLabel($label);
+        }
+        if (null !== $description) {
+            $this->setDescription($description);
+        }
+        if (null !== $direction) {
+            $this->setDirection($direction);
+        }
+        if (null !== $compareToSourceId) {
+            $this->setCompareToSourceId($compareToSourceId);
+        }
+        if (null !== $compareToSourceExpression) {
+            $this->setCompareToSourceExpression($compareToSourceExpression);
+        }
+        if (null !== $compareToSourcePath) {
+            $this->setCompareToSourcePath($compareToSourcePath);
+        }
+        if (null !== $contentType) {
+            $this->setContentType($contentType);
+        }
+        if (null !== $defaultManualCompletion) {
+            $this->setDefaultManualCompletion($defaultManualCompletion);
+        }
+        if (null !== $expression) {
+            $this->setExpression($expression);
+        }
+        if (null !== $headerField) {
+            $this->setHeaderField($headerField);
+        }
+        if (null !== $minimumId) {
+            $this->setMinimumId($minimumId);
+        }
+        if (null !== $navigationLinks) {
+            $this->setNavigationLinks($navigationLinks);
+        }
+        if (null !== $operator) {
+            $this->setOperator($operator);
+        }
+        if (null !== $path) {
+            $this->setPath($path);
+        }
+        if (null !== $requestMethod) {
+            $this->setRequestMethod($requestMethod);
+        }
+        if (null !== $requestURL) {
+            $this->setRequestURL($requestURL);
+        }
+        if (null !== $resource) {
+            $this->setResource($resource);
+        }
+        if (null !== $response) {
+            $this->setResponse($response);
+        }
+        if (null !== $responseCode) {
+            $this->setResponseCode($responseCode);
+        }
+        if (null !== $sourceId) {
+            $this->setSourceId($sourceId);
+        }
+        if (null !== $stopTestOnFail) {
+            $this->setStopTestOnFail($stopTestOnFail);
+        }
+        if (null !== $validateProfileId) {
+            $this->setValidateProfileId($validateProfileId);
+        }
+        if (null !== $value) {
+            $this->setValue($value);
+        }
+        if (null !== $warningOnly) {
+            $this->setWarningOnly($warningOnly);
+        }
+        if (null !== $requirement) {
+            $this->setRequirement(...$requirement);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The label would be used for tracking/logging purposes by test engines.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getLabel(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->label ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The label would be used for tracking/logging purposes by test engines.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $label
+     * @return static
+     */
+    public function setLabel($label): self
+    {
+        if (null === $label) {
+            unset($this->label);
+            return $this;
+        }
+        if (!($label instanceof FHIRString)) {
+            $label = new FHIRString(null, null, $label);
+        }
+        $this->label = $label;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The description would be used by test engines for tracking and reporting
+     * purposes.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getDescription(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->description ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The description would be used by test engines for tracking and reporting
+     * purposes.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $description
+     * @return static
+     */
+    public function setDescription($description): self
+    {
+        if (null === $description) {
+            unset($this->description);
+            return $this;
+        }
+        if (!($description instanceof FHIRString)) {
+            $description = new FHIRString(null, null, $description);
+        }
+        $this->description = $description;
+        return $this;
+    }
+
+    /**
+     * The type of direction to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The direction to use for the assertion.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType
+     */
+    public function getDirection(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType
+    {
+        return $this->direction ?? null;
+    }
+
+    /**
+     * The type of direction to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The direction to use for the assertion.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionDirectionTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionDirectionType $direction
+     * @return static
+     */
+    public function setDirection($direction): self
+    {
+        if (null === $direction) {
+            unset($this->direction);
+            return $this;
+        }
+        if (!($direction instanceof FHIRAssertionDirectionType)) {
+            $direction = new FHIRAssertionDirectionType(null, null, $direction);
+        }
+        $this->direction = $direction;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Id of the source fixture used as the contents to be evaluated by either the
+     * "source/expression" or "sourceId/path" definition.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getCompareToSourceId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->compareToSourceId ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Id of the source fixture used as the contents to be evaluated by either the
+     * "source/expression" or "sourceId/path" definition.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourceId
+     * @return static
+     */
+    public function setCompareToSourceId($compareToSourceId): self
+    {
+        if (null === $compareToSourceId) {
+            unset($this->compareToSourceId);
+            return $this;
+        }
+        if (!($compareToSourceId instanceof FHIRString)) {
+            $compareToSourceId = new FHIRString(null, null, $compareToSourceId);
+        }
+        $this->compareToSourceId = $compareToSourceId;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression for a specific value to evaluate against the source
+     * fixture. When compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getCompareToSourceExpression(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->compareToSourceExpression ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression for a specific value to evaluate against the source
+     * fixture. When compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourceExpression
+     * @return static
+     */
+    public function setCompareToSourceExpression($compareToSourceExpression): self
+    {
+        if (null === $compareToSourceExpression) {
+            unset($this->compareToSourceExpression);
+            return $this;
+        }
+        if (!($compareToSourceExpression instanceof FHIRString)) {
+            $compareToSourceExpression = new FHIRString(null, null, $compareToSourceExpression);
+        }
+        $this->compareToSourceExpression = $compareToSourceExpression;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * XPath or JSONPath expression to evaluate against the source fixture. When
+     * compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getCompareToSourcePath(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->compareToSourcePath ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * XPath or JSONPath expression to evaluate against the source fixture. When
+     * compareToSourceId is defined, either compareToSourceExpression or
+     * compareToSourcePath must be defined, but not both.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $compareToSourcePath
+     * @return static
+     */
+    public function setCompareToSourcePath($compareToSourcePath): self
+    {
+        if (null === $compareToSourcePath) {
+            unset($this->compareToSourcePath);
+            return $this;
+        }
+        if (!($compareToSourcePath instanceof FHIRString)) {
+            $compareToSourcePath = new FHIRString(null, null, $compareToSourcePath);
+        }
+        $this->compareToSourcePath = $compareToSourcePath;
+        return $this;
+    }
+
+    /**
+     * A string which has at least one character and no leading or trailing whitespace
+     * and where there is no whitespace other than single spaces in the contents
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The mime-type contents to compare against the request or response message
+     * 'Content-Type' header.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode
+     */
+    public function getContentType(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode
+    {
+        return $this->contentType ?? null;
+    }
+
+    /**
+     * A string which has at least one character and no leading or trailing whitespace
+     * and where there is no whitespace other than single spaces in the contents
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The mime-type contents to compare against the request or response message
+     * 'Content-Type' header.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode $contentType
+     * @return static
+     */
+    public function setContentType($contentType): self
+    {
+        if (null === $contentType) {
+            unset($this->contentType);
+            return $this;
+        }
+        if (!($contentType instanceof FHIRCode)) {
+            $contentType = new FHIRCode(null, null, $contentType);
+        }
+        $this->contentType = $contentType;
+        return $this;
+    }
+
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The default manual completion outcome applied to this assertion.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType
+     */
+    public function getDefaultManualCompletion(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType
+    {
+        return $this->defaultManualCompletion ?? null;
+    }
+
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The default manual completion outcome applied to this assertion.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionManualCompletionTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionManualCompletionType $defaultManualCompletion
+     * @return static
+     */
+    public function setDefaultManualCompletion($defaultManualCompletion): self
+    {
+        if (null === $defaultManualCompletion) {
+            unset($this->defaultManualCompletion);
+            return $this;
+        }
+        if (!($defaultManualCompletion instanceof FHIRAssertionManualCompletionType)) {
+            $defaultManualCompletion = new FHIRAssertionManualCompletionType(null, null, $defaultManualCompletion);
+        }
+        $this->defaultManualCompletion = $defaultManualCompletion;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression to be evaluated against the request or response message
+     * contents - HTTP headers and payload.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getExpression(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->expression ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The FHIRPath expression to be evaluated against the request or response message
+     * contents - HTTP headers and payload.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $expression
+     * @return static
+     */
+    public function setExpression($expression): self
+    {
+        if (null === $expression) {
+            unset($this->expression);
+            return $this;
+        }
+        if (!($expression instanceof FHIRString)) {
+            $expression = new FHIRString(null, null, $expression);
+        }
+        $this->expression = $expression;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The HTTP header field name e.g. 'Location'.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getHeaderField(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->headerField ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The HTTP header field name e.g. 'Location'.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $headerField
+     * @return static
+     */
+    public function setHeaderField($headerField): self
+    {
+        if (null === $headerField) {
+            unset($this->headerField);
+            return $this;
+        }
+        if (!($headerField instanceof FHIRString)) {
+            $headerField = new FHIRString(null, null, $headerField);
+        }
+        $this->headerField = $headerField;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The ID of a fixture. Asserts that the response contains at a minimum the fixture
+     * specified by minimumId.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getMinimumId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->minimumId ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The ID of a fixture. Asserts that the response contains at a minimum the fixture
+     * specified by minimumId.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $minimumId
+     * @return static
+     */
+    public function setMinimumId($minimumId): self
+    {
+        if (null === $minimumId) {
+            unset($this->minimumId);
+            return $this;
+        }
+        if (!($minimumId instanceof FHIRString)) {
+            $minimumId = new FHIRString(null, null, $minimumId);
+        }
+        $this->minimumId = $minimumId;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution performs validation on the bundle navigation
+     * links.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getNavigationLinks(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->navigationLinks ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution performs validation on the bundle navigation
+     * links.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $navigationLinks
+     * @return static
+     */
+    public function setNavigationLinks($navigationLinks): self
+    {
+        if (null === $navigationLinks) {
+            unset($this->navigationLinks);
+            return $this;
+        }
+        if (!($navigationLinks instanceof FHIRBoolean)) {
+            $navigationLinks = new FHIRBoolean(null, null, $navigationLinks);
+        }
+        $this->navigationLinks = $navigationLinks;
+        return $this;
+    }
+
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The operator type defines the conditional behavior of the assert.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType
+     */
+    public function getOperator(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType
+    {
+        return $this->operator ?? null;
+    }
+
+    /**
+     * The type of operator to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The operator type defines the conditional behavior of the assert.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionOperatorTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionOperatorType $operator
+     * @return static
+     */
+    public function setOperator($operator): self
+    {
+        if (null === $operator) {
+            unset($this->operator);
+            return $this;
+        }
+        if (!($operator instanceof FHIRAssertionOperatorType)) {
+            $operator = new FHIRAssertionOperatorType(null, null, $operator);
+        }
+        $this->operator = $operator;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The XPath or JSONPath expression to be evaluated against the fixture
+     * representing the response received from server.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getPath(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->path ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The XPath or JSONPath expression to be evaluated against the fixture
+     * representing the response received from server.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $path
+     * @return static
+     */
+    public function setPath($path): self
+    {
+        if (null === $path) {
+            unset($this->path);
+            return $this;
+        }
+        if (!($path instanceof FHIRString)) {
+            $path = new FHIRString(null, null, $path);
+        }
+        $this->path = $path;
+        return $this;
+    }
+
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The request method or HTTP operation code to compare against that used by the
+     * client system under test.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode
+     */
+    public function getRequestMethod(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode
+    {
+        return $this->requestMethod ?? null;
+    }
+
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The request method or HTTP operation code to compare against that used by the
+     * client system under test.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRTestScriptRequestMethodCodeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRTestScriptRequestMethodCode $requestMethod
+     * @return static
+     */
+    public function setRequestMethod($requestMethod): self
+    {
+        if (null === $requestMethod) {
+            unset($this->requestMethod);
+            return $this;
+        }
+        if (!($requestMethod instanceof FHIRTestScriptRequestMethodCode)) {
+            $requestMethod = new FHIRTestScriptRequestMethodCode(null, null, $requestMethod);
+        }
+        $this->requestMethod = $requestMethod;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to use in a comparison against the request URL path string.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getRequestURL(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->requestURL ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to use in a comparison against the request URL path string.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $requestURL
+     * @return static
+     */
+    public function setRequestURL($requestURL): self
+    {
+        if (null === $requestURL) {
+            unset($this->requestURL);
+            return $this;
+        }
+        if (!($requestURL instanceof FHIRString)) {
+            $requestURL = new FHIRString(null, null, $requestURL);
+        }
+        $this->requestURL = $requestURL;
+        return $this;
+    }
+
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of the resource. See the [resource list](resourcelist.html).
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri
+     */
+    public function getResource(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri
+    {
+        return $this->resource ?? null;
+    }
+
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of the resource. See the [resource list](resourcelist.html).
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $resource
+     * @return static
+     */
+    public function setResource($resource): self
+    {
+        if (null === $resource) {
+            unset($this->resource);
+            return $this;
+        }
+        if (!($resource instanceof FHIRUri)) {
+            $resource = new FHIRUri(null, null, $resource);
+        }
+        $this->resource = $resource;
+        return $this;
+    }
+
+    /**
+     * The type of response code to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * continue | switchingProtocols | okay | created | accepted |
+     * nonAuthoritativeInformation | noContent | resetContent | partialContent |
+     * multipleChoices | movedPermanently | found | seeOther | notModified | useProxy |
+     * temporaryRedirect | permanentRedirect | badRequest | unauthorized |
+     * paymentRequired | forbidden | notFound | methodNotAllowed | notAcceptable |
+     * proxyAuthenticationRequired | requestTimeout | conflict | gone | lengthRequired
+     * | preconditionFailed | contentTooLarge | uriTooLong | unsupportedMediaType |
+     * rangeNotSatisfiable | expectationFailed | misdirectedRequest |
+     * unprocessableContent | upgradeRequired | internalServerError | notImplemented |
+     * badGateway | serviceUnavailable | gatewayTimeout | httpVersionNotSupported.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes
+     */
+    public function getResponse(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes
+    {
+        return $this->response ?? null;
+    }
+
+    /**
+     * The type of response code to use for assertion.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * continue | switchingProtocols | okay | created | accepted |
+     * nonAuthoritativeInformation | noContent | resetContent | partialContent |
+     * multipleChoices | movedPermanently | found | seeOther | notModified | useProxy |
+     * temporaryRedirect | permanentRedirect | badRequest | unauthorized |
+     * paymentRequired | forbidden | notFound | methodNotAllowed | notAcceptable |
+     * proxyAuthenticationRequired | requestTimeout | conflict | gone | lengthRequired
+     * | preconditionFailed | contentTooLarge | uriTooLong | unsupportedMediaType |
+     * rangeNotSatisfiable | expectationFailed | misdirectedRequest |
+     * unprocessableContent | upgradeRequired | internalServerError | notImplemented |
+     * badGateway | serviceUnavailable | gatewayTimeout | httpVersionNotSupported.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRAssertionResponseTypesEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRAssertionResponseTypes $response
+     * @return static
+     */
+    public function setResponse($response): self
+    {
+        if (null === $response) {
+            unset($this->response);
+            return $this;
+        }
+        if (!($response instanceof FHIRAssertionResponseTypes)) {
+            $response = new FHIRAssertionResponseTypes(null, null, $response);
+        }
+        $this->response = $response;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value of the HTTP response code to be tested.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getResponseCode(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->responseCode ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value of the HTTP response code to be tested.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $responseCode
+     * @return static
+     */
+    public function setResponseCode($responseCode): self
+    {
+        if (null === $responseCode) {
+            unset($this->responseCode);
+            return $this;
+        }
+        if (!($responseCode instanceof FHIRString)) {
+            $responseCode = new FHIRString(null, null, $responseCode);
+        }
+        $this->responseCode = $responseCode;
+        return $this;
+    }
+
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Fixture to evaluate the XPath/JSONPath expression or the headerField against.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId
+     */
+    public function getSourceId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId
+    {
+        return $this->sourceId ?? null;
+    }
+
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Fixture to evaluate the XPath/JSONPath expression or the headerField against.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $sourceId
+     * @return static
+     */
+    public function setSourceId($sourceId): self
+    {
+        if (null === $sourceId) {
+            unset($this->sourceId);
+            return $this;
+        }
+        if (!($sourceId instanceof FHIRId)) {
+            $sourceId = new FHIRId(null, null, $sourceId);
+        }
+        $this->sourceId = $sourceId;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the current test execution will stop on failure for this assert.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getStopTestOnFail(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->stopTestOnFail ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the current test execution will stop on failure for this assert.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $stopTestOnFail
+     * @return static
+     */
+    public function setStopTestOnFail($stopTestOnFail): self
+    {
+        if (null === $stopTestOnFail) {
+            unset($this->stopTestOnFail);
+            return $this;
+        }
+        if (!($stopTestOnFail instanceof FHIRBoolean)) {
+            $stopTestOnFail = new FHIRBoolean(null, null, $stopTestOnFail);
+        }
+        $this->stopTestOnFail = $stopTestOnFail;
+        return $this;
+    }
+
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The ID of the Profile to validate against.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId
+     */
+    public function getValidateProfileId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId
+    {
+        return $this->validateProfileId ?? null;
+    }
+
+    /**
+     * Any combination of letters, numerals, "-" and ".", with a length limit of 64
+     * characters. (This might be an integer, an unprefixed OID, UUID or any other
+     * identifier pattern that meets these constraints.) Ids are case-insensitive.
+     * RFC 4122
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The ID of the Profile to validate against.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $validateProfileId
+     * @return static
+     */
+    public function setValidateProfileId($validateProfileId): self
+    {
+        if (null === $validateProfileId) {
+            unset($this->validateProfileId);
+            return $this;
+        }
+        if (!($validateProfileId instanceof FHIRId)) {
+            $validateProfileId = new FHIRId(null, null, $validateProfileId);
+        }
+        $this->validateProfileId = $validateProfileId;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to compare to.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getValue(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->value ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The value to compare to.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $value
+     * @return static
+     */
+    public function setValue($value): self
+    {
+        if (null === $value) {
+            unset($this->value);
+            return $this;
+        }
+        if (!($value instanceof FHIRString)) {
+            $value = new FHIRString(null, null, $value);
+        }
+        $this->value = $value;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution will produce a warning only on error for this
+     * assert.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getWarningOnly(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->warningOnly ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Whether or not the test execution will produce a warning only on error for this
+     * assert.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $warningOnly
+     * @return static
+     */
+    public function setWarningOnly($warningOnly): self
+    {
+        if (null === $warningOnly) {
+            unset($this->warningOnly);
+            return $this;
+        }
+        if (!($warningOnly instanceof FHIRBoolean)) {
+            $warningOnly = new FHIRBoolean(null, null, $warningOnly);
+        }
+        $this->warningOnly = $warningOnly;
+        return $this;
+    }
+
+    /**
+     * A structured set of tests against a FHIR server or client implementation to
+     * determine compliance against the FHIR specification.
+     *
+     * Links or references providing traceability to the testing requirements for this
+     * assert.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement>
+     */
+    public function getRequirement(): array
+    {
+        return $this->requirement ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement>
+     */
+    public function getRequirementIterator(): iterable
+    {
+        if (!isset($this->requirement)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->requirement);
+    }
+
+    /**
+     * A structured set of tests against a FHIR server or client implementation to
+     * determine compliance against the FHIR specification.
+     *
+     * Links or references providing traceability to the testing requirements for this
+     * assert.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement $requirement
+     * @return static
+     */
+    public function addRequirement(FHIRTestScriptRequirement $requirement): self
+    {
+        if (!isset($this->requirement)) {
+            $this->requirement = [];
+        }
+        $this->requirement[] = $requirement;
+        return $this;
+    }
+
+    /**
+     * A structured set of tests against a FHIR server or client implementation to
+     * determine compliance against the FHIR specification.
+     *
+     * Links or references providing traceability to the testing requirements for this
+     * assert.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptRequirement ...$requirement
+     * @return static
+     */
+    public function setRequirement(FHIRTestScriptRequirement ...$requirement): self
+    {
+        if ([] === $requirement) {
+            unset($this->requirement);
+            return $this;
+        }
+        $this->requirement = $requirement;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param \SimpleXMLElement $element
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptAssert $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptAssert
+     * @throws \Exception
+     */
+    public static function xmlUnserialize(\SimpleXMLElement $element,
+                                          UnserializeConfig $config,
+                                          ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRTestScriptAssert)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ID === $cen) {
+                $va = $ce->attributes()[FHIRStringPrimitive::FIELD_VALUE] ?? null;
+                if (null !== $va) {
+                    $type->setId((string)$va);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_ATTRIBUTE);
+                } else {
+                    $type->setId((string)$ce);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_VALUE);
+                }
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LABEL === $cen) {
+                $type->setLabel(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DESCRIPTION === $cen) {
+                $type->setDescription(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DIRECTION === $cen) {
+                $type->setDirection(FHIRAssertionDirectionType::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_COMPARE_TO_SOURCE_ID === $cen) {
+                $type->setCompareToSourceId(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_COMPARE_TO_SOURCE_EXPRESSION === $cen) {
+                $type->setCompareToSourceExpression(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_COMPARE_TO_SOURCE_PATH === $cen) {
+                $type->setCompareToSourcePath(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CONTENT_TYPE === $cen) {
+                $type->setContentType(FHIRCode::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DEFAULT_MANUAL_COMPLETION === $cen) {
+                $type->setDefaultManualCompletion(FHIRAssertionManualCompletionType::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_EXPRESSION === $cen) {
+                $type->setExpression(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_HEADER_FIELD === $cen) {
+                $type->setHeaderField(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MINIMUM_ID === $cen) {
+                $type->setMinimumId(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_NAVIGATION_LINKS === $cen) {
+                $type->setNavigationLinks(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_OPERATOR === $cen) {
+                $type->setOperator(FHIRAssertionOperatorType::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_PATH === $cen) {
+                $type->setPath(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_REQUEST_METHOD === $cen) {
+                $type->setRequestMethod(FHIRTestScriptRequestMethodCode::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_REQUEST_URL === $cen) {
+                $type->setRequestURL(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_RESOURCE === $cen) {
+                $type->setResource(FHIRUri::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_RESPONSE === $cen) {
+                $type->setResponse(FHIRAssertionResponseTypes::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_RESPONSE_CODE === $cen) {
+                $type->setResponseCode(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SOURCE_ID === $cen) {
+                $type->setSourceId(FHIRId::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_STOP_TEST_ON_FAIL === $cen) {
+                $type->setStopTestOnFail(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_VALIDATE_PROFILE_ID === $cen) {
+                $type->setValidateProfileId(FHIRId::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_VALUE === $cen) {
+                $type->setValue(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_WARNING_ONLY === $cen) {
+                $type->setWarningOnly(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_REQUIREMENT === $cen) {
+                $type->addRequirement(FHIRTestScriptRequirement::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            $type->setId((string)$attributes[self::FIELD_ID]);
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_LABEL])) {
+            if (isset($type->label)) {
+                $type->label->setValue((string)$attributes[self::FIELD_LABEL]);
+            } else {
+                $type->setLabel((string)$attributes[self::FIELD_LABEL]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_LABEL, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DESCRIPTION])) {
+            if (isset($type->description)) {
+                $type->description->setValue((string)$attributes[self::FIELD_DESCRIPTION]);
+            } else {
+                $type->setDescription((string)$attributes[self::FIELD_DESCRIPTION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DESCRIPTION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DIRECTION])) {
+            if (isset($type->direction)) {
+                $type->direction->setValue((string)$attributes[self::FIELD_DIRECTION]);
+            } else {
+                $type->setDirection((string)$attributes[self::FIELD_DIRECTION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DIRECTION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_COMPARE_TO_SOURCE_ID])) {
+            if (isset($type->compareToSourceId)) {
+                $type->compareToSourceId->setValue((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_ID]);
+            } else {
+                $type->setCompareToSourceId((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_COMPARE_TO_SOURCE_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION])) {
+            if (isset($type->compareToSourceExpression)) {
+                $type->compareToSourceExpression->setValue((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION]);
+            } else {
+                $type->setCompareToSourceExpression((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_COMPARE_TO_SOURCE_EXPRESSION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_COMPARE_TO_SOURCE_PATH])) {
+            if (isset($type->compareToSourcePath)) {
+                $type->compareToSourcePath->setValue((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_PATH]);
+            } else {
+                $type->setCompareToSourcePath((string)$attributes[self::FIELD_COMPARE_TO_SOURCE_PATH]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_COMPARE_TO_SOURCE_PATH, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_CONTENT_TYPE])) {
+            if (isset($type->contentType)) {
+                $type->contentType->setValue((string)$attributes[self::FIELD_CONTENT_TYPE]);
+            } else {
+                $type->setContentType((string)$attributes[self::FIELD_CONTENT_TYPE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_CONTENT_TYPE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DEFAULT_MANUAL_COMPLETION])) {
+            if (isset($type->defaultManualCompletion)) {
+                $type->defaultManualCompletion->setValue((string)$attributes[self::FIELD_DEFAULT_MANUAL_COMPLETION]);
+            } else {
+                $type->setDefaultManualCompletion((string)$attributes[self::FIELD_DEFAULT_MANUAL_COMPLETION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DEFAULT_MANUAL_COMPLETION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_EXPRESSION])) {
+            if (isset($type->expression)) {
+                $type->expression->setValue((string)$attributes[self::FIELD_EXPRESSION]);
+            } else {
+                $type->setExpression((string)$attributes[self::FIELD_EXPRESSION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_EXPRESSION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_HEADER_FIELD])) {
+            if (isset($type->headerField)) {
+                $type->headerField->setValue((string)$attributes[self::FIELD_HEADER_FIELD]);
+            } else {
+                $type->setHeaderField((string)$attributes[self::FIELD_HEADER_FIELD]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_HEADER_FIELD, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_MINIMUM_ID])) {
+            if (isset($type->minimumId)) {
+                $type->minimumId->setValue((string)$attributes[self::FIELD_MINIMUM_ID]);
+            } else {
+                $type->setMinimumId((string)$attributes[self::FIELD_MINIMUM_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_MINIMUM_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_NAVIGATION_LINKS])) {
+            if (isset($type->navigationLinks)) {
+                $type->navigationLinks->setValue((string)$attributes[self::FIELD_NAVIGATION_LINKS]);
+            } else {
+                $type->setNavigationLinks((string)$attributes[self::FIELD_NAVIGATION_LINKS]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_NAVIGATION_LINKS, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_OPERATOR])) {
+            if (isset($type->operator)) {
+                $type->operator->setValue((string)$attributes[self::FIELD_OPERATOR]);
+            } else {
+                $type->setOperator((string)$attributes[self::FIELD_OPERATOR]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_OPERATOR, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_PATH])) {
+            if (isset($type->path)) {
+                $type->path->setValue((string)$attributes[self::FIELD_PATH]);
+            } else {
+                $type->setPath((string)$attributes[self::FIELD_PATH]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_PATH, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_REQUEST_METHOD])) {
+            if (isset($type->requestMethod)) {
+                $type->requestMethod->setValue((string)$attributes[self::FIELD_REQUEST_METHOD]);
+            } else {
+                $type->setRequestMethod((string)$attributes[self::FIELD_REQUEST_METHOD]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_REQUEST_METHOD, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_REQUEST_URL])) {
+            if (isset($type->requestURL)) {
+                $type->requestURL->setValue((string)$attributes[self::FIELD_REQUEST_URL]);
+            } else {
+                $type->setRequestURL((string)$attributes[self::FIELD_REQUEST_URL]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_REQUEST_URL, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_RESOURCE])) {
+            if (isset($type->resource)) {
+                $type->resource->setValue((string)$attributes[self::FIELD_RESOURCE]);
+            } else {
+                $type->setResource((string)$attributes[self::FIELD_RESOURCE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_RESOURCE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_RESPONSE])) {
+            if (isset($type->response)) {
+                $type->response->setValue((string)$attributes[self::FIELD_RESPONSE]);
+            } else {
+                $type->setResponse((string)$attributes[self::FIELD_RESPONSE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_RESPONSE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_RESPONSE_CODE])) {
+            if (isset($type->responseCode)) {
+                $type->responseCode->setValue((string)$attributes[self::FIELD_RESPONSE_CODE]);
+            } else {
+                $type->setResponseCode((string)$attributes[self::FIELD_RESPONSE_CODE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_RESPONSE_CODE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_SOURCE_ID])) {
+            if (isset($type->sourceId)) {
+                $type->sourceId->setValue((string)$attributes[self::FIELD_SOURCE_ID]);
+            } else {
+                $type->setSourceId((string)$attributes[self::FIELD_SOURCE_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_SOURCE_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_STOP_TEST_ON_FAIL])) {
+            if (isset($type->stopTestOnFail)) {
+                $type->stopTestOnFail->setValue((string)$attributes[self::FIELD_STOP_TEST_ON_FAIL]);
+            } else {
+                $type->setStopTestOnFail((string)$attributes[self::FIELD_STOP_TEST_ON_FAIL]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_STOP_TEST_ON_FAIL, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_VALIDATE_PROFILE_ID])) {
+            if (isset($type->validateProfileId)) {
+                $type->validateProfileId->setValue((string)$attributes[self::FIELD_VALIDATE_PROFILE_ID]);
+            } else {
+                $type->setValidateProfileId((string)$attributes[self::FIELD_VALIDATE_PROFILE_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_VALIDATE_PROFILE_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_VALUE])) {
+            if (isset($type->value)) {
+                $type->value->setValue((string)$attributes[self::FIELD_VALUE]);
+            } else {
+                $type->setValue((string)$attributes[self::FIELD_VALUE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_VALUE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_WARNING_ONLY])) {
+            if (isset($type->warningOnly)) {
+                $type->warningOnly->setValue((string)$attributes[self::FIELD_WARNING_ONLY]);
+            } else {
+                $type->setWarningOnly((string)$attributes[self::FIELD_WARNING_ONLY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_WARNING_ONLY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param \Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param \Romeldev\Fhir\Encoding\SerializeConfig $config
+     */
+    public function xmlSerialize(XMLWriter $xw,
+                                 SerializeConfig $config): void
+    {
+        if (isset($this->label) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_LABEL]) {
+            $xw->writeAttribute(self::FIELD_LABEL, $this->label->_getValueAsString());
+        }
+        if (isset($this->description) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DESCRIPTION]) {
+            $xw->writeAttribute(self::FIELD_DESCRIPTION, $this->description->_getValueAsString());
+        }
+        if (isset($this->direction) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DIRECTION]) {
+            $xw->writeAttribute(self::FIELD_DIRECTION, $this->direction->_getValueAsString());
+        }
+        if (isset($this->compareToSourceId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_ID]) {
+            $xw->writeAttribute(self::FIELD_COMPARE_TO_SOURCE_ID, $this->compareToSourceId->_getValueAsString());
+        }
+        if (isset($this->compareToSourceExpression) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION]) {
+            $xw->writeAttribute(self::FIELD_COMPARE_TO_SOURCE_EXPRESSION, $this->compareToSourceExpression->_getValueAsString());
+        }
+        if (isset($this->compareToSourcePath) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_PATH]) {
+            $xw->writeAttribute(self::FIELD_COMPARE_TO_SOURCE_PATH, $this->compareToSourcePath->_getValueAsString());
+        }
+        if (isset($this->contentType) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_CONTENT_TYPE]) {
+            $xw->writeAttribute(self::FIELD_CONTENT_TYPE, $this->contentType->_getValueAsString());
+        }
+        if (isset($this->defaultManualCompletion) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DEFAULT_MANUAL_COMPLETION]) {
+            $xw->writeAttribute(self::FIELD_DEFAULT_MANUAL_COMPLETION, $this->defaultManualCompletion->_getValueAsString());
+        }
+        if (isset($this->expression) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_EXPRESSION]) {
+            $xw->writeAttribute(self::FIELD_EXPRESSION, $this->expression->_getValueAsString());
+        }
+        if (isset($this->headerField) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_HEADER_FIELD]) {
+            $xw->writeAttribute(self::FIELD_HEADER_FIELD, $this->headerField->_getValueAsString());
+        }
+        if (isset($this->minimumId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_MINIMUM_ID]) {
+            $xw->writeAttribute(self::FIELD_MINIMUM_ID, $this->minimumId->_getValueAsString());
+        }
+        if (isset($this->navigationLinks) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_NAVIGATION_LINKS]) {
+            $xw->writeAttribute(self::FIELD_NAVIGATION_LINKS, $this->navigationLinks->_getValueAsString());
+        }
+        if (isset($this->operator) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_OPERATOR]) {
+            $xw->writeAttribute(self::FIELD_OPERATOR, $this->operator->_getValueAsString());
+        }
+        if (isset($this->path) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_PATH]) {
+            $xw->writeAttribute(self::FIELD_PATH, $this->path->_getValueAsString());
+        }
+        if (isset($this->requestMethod) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_REQUEST_METHOD]) {
+            $xw->writeAttribute(self::FIELD_REQUEST_METHOD, $this->requestMethod->_getValueAsString());
+        }
+        if (isset($this->requestURL) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_REQUEST_URL]) {
+            $xw->writeAttribute(self::FIELD_REQUEST_URL, $this->requestURL->_getValueAsString());
+        }
+        if (isset($this->resource) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_RESOURCE]) {
+            $xw->writeAttribute(self::FIELD_RESOURCE, $this->resource->_getValueAsString());
+        }
+        if (isset($this->response) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_RESPONSE]) {
+            $xw->writeAttribute(self::FIELD_RESPONSE, $this->response->_getValueAsString());
+        }
+        if (isset($this->responseCode) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_RESPONSE_CODE]) {
+            $xw->writeAttribute(self::FIELD_RESPONSE_CODE, $this->responseCode->_getValueAsString());
+        }
+        if (isset($this->sourceId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_SOURCE_ID]) {
+            $xw->writeAttribute(self::FIELD_SOURCE_ID, $this->sourceId->_getValueAsString());
+        }
+        if (isset($this->stopTestOnFail) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_STOP_TEST_ON_FAIL]) {
+            $xw->writeAttribute(self::FIELD_STOP_TEST_ON_FAIL, $this->stopTestOnFail->_getValueAsString());
+        }
+        if (isset($this->validateProfileId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_VALIDATE_PROFILE_ID]) {
+            $xw->writeAttribute(self::FIELD_VALIDATE_PROFILE_ID, $this->validateProfileId->_getValueAsString());
+        }
+        if (isset($this->value) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_VALUE]) {
+            $xw->writeAttribute(self::FIELD_VALUE, $this->value->_getValueAsString());
+        }
+        if (isset($this->warningOnly) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_WARNING_ONLY]) {
+            $xw->writeAttribute(self::FIELD_WARNING_ONLY, $this->warningOnly->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->label)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_LABEL]
+                || $this->label->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_LABEL);
+            $this->label->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_LABEL]);
+            $xw->endElement();
+        }
+        if (isset($this->description)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DESCRIPTION]
+                || $this->description->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DESCRIPTION);
+            $this->description->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DESCRIPTION]);
+            $xw->endElement();
+        }
+        if (isset($this->direction)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DIRECTION]
+                || $this->direction->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DIRECTION);
+            $this->direction->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DIRECTION]);
+            $xw->endElement();
+        }
+        if (isset($this->compareToSourceId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_ID]
+                || $this->compareToSourceId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_COMPARE_TO_SOURCE_ID);
+            $this->compareToSourceId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->compareToSourceExpression)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION]
+                || $this->compareToSourceExpression->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_COMPARE_TO_SOURCE_EXPRESSION);
+            $this->compareToSourceExpression->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_EXPRESSION]);
+            $xw->endElement();
+        }
+        if (isset($this->compareToSourcePath)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_PATH]
+                || $this->compareToSourcePath->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_COMPARE_TO_SOURCE_PATH);
+            $this->compareToSourcePath->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_COMPARE_TO_SOURCE_PATH]);
+            $xw->endElement();
+        }
+        if (isset($this->contentType)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_CONTENT_TYPE]
+                || $this->contentType->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_CONTENT_TYPE);
+            $this->contentType->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_CONTENT_TYPE]);
+            $xw->endElement();
+        }
+        if (isset($this->defaultManualCompletion)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DEFAULT_MANUAL_COMPLETION]
+                || $this->defaultManualCompletion->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DEFAULT_MANUAL_COMPLETION);
+            $this->defaultManualCompletion->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DEFAULT_MANUAL_COMPLETION]);
+            $xw->endElement();
+        }
+        if (isset($this->expression)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_EXPRESSION]
+                || $this->expression->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_EXPRESSION);
+            $this->expression->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_EXPRESSION]);
+            $xw->endElement();
+        }
+        if (isset($this->headerField)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_HEADER_FIELD]
+                || $this->headerField->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_HEADER_FIELD);
+            $this->headerField->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_HEADER_FIELD]);
+            $xw->endElement();
+        }
+        if (isset($this->minimumId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_MINIMUM_ID]
+                || $this->minimumId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_MINIMUM_ID);
+            $this->minimumId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_MINIMUM_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->navigationLinks)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_NAVIGATION_LINKS]
+                || $this->navigationLinks->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_NAVIGATION_LINKS);
+            $this->navigationLinks->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_NAVIGATION_LINKS]);
+            $xw->endElement();
+        }
+        if (isset($this->operator)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_OPERATOR]
+                || $this->operator->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_OPERATOR);
+            $this->operator->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_OPERATOR]);
+            $xw->endElement();
+        }
+        if (isset($this->path)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_PATH]
+                || $this->path->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_PATH);
+            $this->path->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_PATH]);
+            $xw->endElement();
+        }
+        if (isset($this->requestMethod)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_REQUEST_METHOD]
+                || $this->requestMethod->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_REQUEST_METHOD);
+            $this->requestMethod->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_REQUEST_METHOD]);
+            $xw->endElement();
+        }
+        if (isset($this->requestURL)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_REQUEST_URL]
+                || $this->requestURL->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_REQUEST_URL);
+            $this->requestURL->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_REQUEST_URL]);
+            $xw->endElement();
+        }
+        if (isset($this->resource)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_RESOURCE]
+                || $this->resource->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_RESOURCE);
+            $this->resource->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_RESOURCE]);
+            $xw->endElement();
+        }
+        if (isset($this->response)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_RESPONSE]
+                || $this->response->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_RESPONSE);
+            $this->response->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_RESPONSE]);
+            $xw->endElement();
+        }
+        if (isset($this->responseCode)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_RESPONSE_CODE]
+                || $this->responseCode->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_RESPONSE_CODE);
+            $this->responseCode->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_RESPONSE_CODE]);
+            $xw->endElement();
+        }
+        if (isset($this->sourceId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_SOURCE_ID]
+                || $this->sourceId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_SOURCE_ID);
+            $this->sourceId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_SOURCE_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->stopTestOnFail)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_STOP_TEST_ON_FAIL]
+                || $this->stopTestOnFail->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_STOP_TEST_ON_FAIL);
+            $this->stopTestOnFail->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_STOP_TEST_ON_FAIL]);
+            $xw->endElement();
+        }
+        if (isset($this->validateProfileId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_VALIDATE_PROFILE_ID]
+                || $this->validateProfileId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_VALIDATE_PROFILE_ID);
+            $this->validateProfileId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_VALIDATE_PROFILE_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->value)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_VALUE]
+                || $this->value->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_VALUE);
+            $this->value->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_VALUE]);
+            $xw->endElement();
+        }
+        if (isset($this->warningOnly)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_WARNING_ONLY]
+                || $this->warningOnly->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_WARNING_ONLY);
+            $this->warningOnly->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_WARNING_ONLY]);
+            $xw->endElement();
+        }
+        if (isset($this->requirement)) {
+            foreach ($this->requirement as $v) {
+                $xw->startElement(self::FIELD_REQUIREMENT);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+    }
+
+    /**
+     * @param \stdClass $decoded
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptAssert $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRTestScript\FHIRTestScriptAssert
+     * @throws \Exception
+     */
+    public static function jsonUnserialize(\stdClass $decoded,
+                                           UnserializeConfig $config,
+                                           ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRTestScriptAssert)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->label)
+            || isset($decoded->_label)
+            || property_exists($decoded, self::FIELD_LABEL)
+            || property_exists($decoded, self::FIELD_LABEL_EXT)) {
+            $v = $decoded->_label ?? new \stdClass();
+            $v->value = $decoded->label ?? null;
+            $type->setLabel(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->description)
+            || isset($decoded->_description)
+            || property_exists($decoded, self::FIELD_DESCRIPTION)
+            || property_exists($decoded, self::FIELD_DESCRIPTION_EXT)) {
+            $v = $decoded->_description ?? new \stdClass();
+            $v->value = $decoded->description ?? null;
+            $type->setDescription(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->direction)
+            || isset($decoded->_direction)
+            || property_exists($decoded, self::FIELD_DIRECTION)
+            || property_exists($decoded, self::FIELD_DIRECTION_EXT)) {
+            $v = $decoded->_direction ?? new \stdClass();
+            $v->value = $decoded->direction ?? null;
+            $type->setDirection(FHIRAssertionDirectionType::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->compareToSourceId)
+            || isset($decoded->_compareToSourceId)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_ID)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_ID_EXT)) {
+            $v = $decoded->_compareToSourceId ?? new \stdClass();
+            $v->value = $decoded->compareToSourceId ?? null;
+            $type->setCompareToSourceId(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->compareToSourceExpression)
+            || isset($decoded->_compareToSourceExpression)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_EXPRESSION)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_EXPRESSION_EXT)) {
+            $v = $decoded->_compareToSourceExpression ?? new \stdClass();
+            $v->value = $decoded->compareToSourceExpression ?? null;
+            $type->setCompareToSourceExpression(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->compareToSourcePath)
+            || isset($decoded->_compareToSourcePath)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_PATH)
+            || property_exists($decoded, self::FIELD_COMPARE_TO_SOURCE_PATH_EXT)) {
+            $v = $decoded->_compareToSourcePath ?? new \stdClass();
+            $v->value = $decoded->compareToSourcePath ?? null;
+            $type->setCompareToSourcePath(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->contentType)
+            || isset($decoded->_contentType)
+            || property_exists($decoded, self::FIELD_CONTENT_TYPE)
+            || property_exists($decoded, self::FIELD_CONTENT_TYPE_EXT)) {
+            $v = $decoded->_contentType ?? new \stdClass();
+            $v->value = $decoded->contentType ?? null;
+            $type->setContentType(FHIRCode::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->defaultManualCompletion)
+            || isset($decoded->_defaultManualCompletion)
+            || property_exists($decoded, self::FIELD_DEFAULT_MANUAL_COMPLETION)
+            || property_exists($decoded, self::FIELD_DEFAULT_MANUAL_COMPLETION_EXT)) {
+            $v = $decoded->_defaultManualCompletion ?? new \stdClass();
+            $v->value = $decoded->defaultManualCompletion ?? null;
+            $type->setDefaultManualCompletion(FHIRAssertionManualCompletionType::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->expression)
+            || isset($decoded->_expression)
+            || property_exists($decoded, self::FIELD_EXPRESSION)
+            || property_exists($decoded, self::FIELD_EXPRESSION_EXT)) {
+            $v = $decoded->_expression ?? new \stdClass();
+            $v->value = $decoded->expression ?? null;
+            $type->setExpression(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->headerField)
+            || isset($decoded->_headerField)
+            || property_exists($decoded, self::FIELD_HEADER_FIELD)
+            || property_exists($decoded, self::FIELD_HEADER_FIELD_EXT)) {
+            $v = $decoded->_headerField ?? new \stdClass();
+            $v->value = $decoded->headerField ?? null;
+            $type->setHeaderField(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->minimumId)
+            || isset($decoded->_minimumId)
+            || property_exists($decoded, self::FIELD_MINIMUM_ID)
+            || property_exists($decoded, self::FIELD_MINIMUM_ID_EXT)) {
+            $v = $decoded->_minimumId ?? new \stdClass();
+            $v->value = $decoded->minimumId ?? null;
+            $type->setMinimumId(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->navigationLinks)
+            || isset($decoded->_navigationLinks)
+            || property_exists($decoded, self::FIELD_NAVIGATION_LINKS)
+            || property_exists($decoded, self::FIELD_NAVIGATION_LINKS_EXT)) {
+            $v = $decoded->_navigationLinks ?? new \stdClass();
+            $v->value = $decoded->navigationLinks ?? null;
+            $type->setNavigationLinks(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->operator)
+            || isset($decoded->_operator)
+            || property_exists($decoded, self::FIELD_OPERATOR)
+            || property_exists($decoded, self::FIELD_OPERATOR_EXT)) {
+            $v = $decoded->_operator ?? new \stdClass();
+            $v->value = $decoded->operator ?? null;
+            $type->setOperator(FHIRAssertionOperatorType::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->path)
+            || isset($decoded->_path)
+            || property_exists($decoded, self::FIELD_PATH)
+            || property_exists($decoded, self::FIELD_PATH_EXT)) {
+            $v = $decoded->_path ?? new \stdClass();
+            $v->value = $decoded->path ?? null;
+            $type->setPath(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->requestMethod)
+            || isset($decoded->_requestMethod)
+            || property_exists($decoded, self::FIELD_REQUEST_METHOD)
+            || property_exists($decoded, self::FIELD_REQUEST_METHOD_EXT)) {
+            $v = $decoded->_requestMethod ?? new \stdClass();
+            $v->value = $decoded->requestMethod ?? null;
+            $type->setRequestMethod(FHIRTestScriptRequestMethodCode::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->requestURL)
+            || isset($decoded->_requestURL)
+            || property_exists($decoded, self::FIELD_REQUEST_URL)
+            || property_exists($decoded, self::FIELD_REQUEST_URL_EXT)) {
+            $v = $decoded->_requestURL ?? new \stdClass();
+            $v->value = $decoded->requestURL ?? null;
+            $type->setRequestURL(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->resource)
+            || isset($decoded->_resource)
+            || property_exists($decoded, self::FIELD_RESOURCE)
+            || property_exists($decoded, self::FIELD_RESOURCE_EXT)) {
+            $v = $decoded->_resource ?? new \stdClass();
+            $v->value = $decoded->resource ?? null;
+            $type->setResource(FHIRUri::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->response)
+            || isset($decoded->_response)
+            || property_exists($decoded, self::FIELD_RESPONSE)
+            || property_exists($decoded, self::FIELD_RESPONSE_EXT)) {
+            $v = $decoded->_response ?? new \stdClass();
+            $v->value = $decoded->response ?? null;
+            $type->setResponse(FHIRAssertionResponseTypes::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->responseCode)
+            || isset($decoded->_responseCode)
+            || property_exists($decoded, self::FIELD_RESPONSE_CODE)
+            || property_exists($decoded, self::FIELD_RESPONSE_CODE_EXT)) {
+            $v = $decoded->_responseCode ?? new \stdClass();
+            $v->value = $decoded->responseCode ?? null;
+            $type->setResponseCode(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->sourceId)
+            || isset($decoded->_sourceId)
+            || property_exists($decoded, self::FIELD_SOURCE_ID)
+            || property_exists($decoded, self::FIELD_SOURCE_ID_EXT)) {
+            $v = $decoded->_sourceId ?? new \stdClass();
+            $v->value = $decoded->sourceId ?? null;
+            $type->setSourceId(FHIRId::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->stopTestOnFail)
+            || isset($decoded->_stopTestOnFail)
+            || property_exists($decoded, self::FIELD_STOP_TEST_ON_FAIL)
+            || property_exists($decoded, self::FIELD_STOP_TEST_ON_FAIL_EXT)) {
+            $v = $decoded->_stopTestOnFail ?? new \stdClass();
+            $v->value = $decoded->stopTestOnFail ?? null;
+            $type->setStopTestOnFail(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->validateProfileId)
+            || isset($decoded->_validateProfileId)
+            || property_exists($decoded, self::FIELD_VALIDATE_PROFILE_ID)
+            || property_exists($decoded, self::FIELD_VALIDATE_PROFILE_ID_EXT)) {
+            $v = $decoded->_validateProfileId ?? new \stdClass();
+            $v->value = $decoded->validateProfileId ?? null;
+            $type->setValidateProfileId(FHIRId::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->value)
+            || isset($decoded->_value)
+            || property_exists($decoded, self::FIELD_VALUE)
+            || property_exists($decoded, self::FIELD_VALUE_EXT)) {
+            $v = $decoded->_value ?? new \stdClass();
+            $v->value = $decoded->value ?? null;
+            $type->setValue(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->warningOnly)
+            || isset($decoded->_warningOnly)
+            || property_exists($decoded, self::FIELD_WARNING_ONLY)
+            || property_exists($decoded, self::FIELD_WARNING_ONLY_EXT)) {
+            $v = $decoded->_warningOnly ?? new \stdClass();
+            $v->value = $decoded->warningOnly ?? null;
+            $type->setWarningOnly(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->requirement) || property_exists($decoded, self::FIELD_REQUIREMENT)) {
+            if (is_object($decoded->requirement)) {
+                $vals = [$decoded->requirement];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_REQUIREMENT, true);
+            } else {
+                $vals = $decoded->requirement;
+            }
+            foreach($vals as $v) {
+                $type->addRequirement(FHIRTestScriptRequirement::jsonUnserialize($v, $config));
+            }
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->label)) {
+            if (null !== ($val = $this->label->getValue())) {
+                $out->label = $val;
+            }
+            if ($this->label->_nonValueFieldDefined()) {
+                $ext = $this->label->jsonSerialize();
+                unset($ext->value);
+                $out->_label = $ext;
+            }
+        }
+        if (isset($this->description)) {
+            if (null !== ($val = $this->description->getValue())) {
+                $out->description = $val;
+            }
+            if ($this->description->_nonValueFieldDefined()) {
+                $ext = $this->description->jsonSerialize();
+                unset($ext->value);
+                $out->_description = $ext;
+            }
+        }
+        if (isset($this->direction)) {
+            if (null !== ($val = $this->direction->getValue())) {
+                $out->direction = $val;
+            }
+            if ($this->direction->_nonValueFieldDefined()) {
+                $ext = $this->direction->jsonSerialize();
+                unset($ext->value);
+                $out->_direction = $ext;
+            }
+        }
+        if (isset($this->compareToSourceId)) {
+            if (null !== ($val = $this->compareToSourceId->getValue())) {
+                $out->compareToSourceId = $val;
+            }
+            if ($this->compareToSourceId->_nonValueFieldDefined()) {
+                $ext = $this->compareToSourceId->jsonSerialize();
+                unset($ext->value);
+                $out->_compareToSourceId = $ext;
+            }
+        }
+        if (isset($this->compareToSourceExpression)) {
+            if (null !== ($val = $this->compareToSourceExpression->getValue())) {
+                $out->compareToSourceExpression = $val;
+            }
+            if ($this->compareToSourceExpression->_nonValueFieldDefined()) {
+                $ext = $this->compareToSourceExpression->jsonSerialize();
+                unset($ext->value);
+                $out->_compareToSourceExpression = $ext;
+            }
+        }
+        if (isset($this->compareToSourcePath)) {
+            if (null !== ($val = $this->compareToSourcePath->getValue())) {
+                $out->compareToSourcePath = $val;
+            }
+            if ($this->compareToSourcePath->_nonValueFieldDefined()) {
+                $ext = $this->compareToSourcePath->jsonSerialize();
+                unset($ext->value);
+                $out->_compareToSourcePath = $ext;
+            }
+        }
+        if (isset($this->contentType)) {
+            if (null !== ($val = $this->contentType->getValue())) {
+                $out->contentType = $val;
+            }
+            if ($this->contentType->_nonValueFieldDefined()) {
+                $ext = $this->contentType->jsonSerialize();
+                unset($ext->value);
+                $out->_contentType = $ext;
+            }
+        }
+        if (isset($this->defaultManualCompletion)) {
+            if (null !== ($val = $this->defaultManualCompletion->getValue())) {
+                $out->defaultManualCompletion = $val;
+            }
+            if ($this->defaultManualCompletion->_nonValueFieldDefined()) {
+                $ext = $this->defaultManualCompletion->jsonSerialize();
+                unset($ext->value);
+                $out->_defaultManualCompletion = $ext;
+            }
+        }
+        if (isset($this->expression)) {
+            if (null !== ($val = $this->expression->getValue())) {
+                $out->expression = $val;
+            }
+            if ($this->expression->_nonValueFieldDefined()) {
+                $ext = $this->expression->jsonSerialize();
+                unset($ext->value);
+                $out->_expression = $ext;
+            }
+        }
+        if (isset($this->headerField)) {
+            if (null !== ($val = $this->headerField->getValue())) {
+                $out->headerField = $val;
+            }
+            if ($this->headerField->_nonValueFieldDefined()) {
+                $ext = $this->headerField->jsonSerialize();
+                unset($ext->value);
+                $out->_headerField = $ext;
+            }
+        }
+        if (isset($this->minimumId)) {
+            if (null !== ($val = $this->minimumId->getValue())) {
+                $out->minimumId = $val;
+            }
+            if ($this->minimumId->_nonValueFieldDefined()) {
+                $ext = $this->minimumId->jsonSerialize();
+                unset($ext->value);
+                $out->_minimumId = $ext;
+            }
+        }
+        if (isset($this->navigationLinks)) {
+            if (null !== ($val = $this->navigationLinks->getValue())) {
+                $out->navigationLinks = $val;
+            }
+            if ($this->navigationLinks->_nonValueFieldDefined()) {
+                $ext = $this->navigationLinks->jsonSerialize();
+                unset($ext->value);
+                $out->_navigationLinks = $ext;
+            }
+        }
+        if (isset($this->operator)) {
+            if (null !== ($val = $this->operator->getValue())) {
+                $out->operator = $val;
+            }
+            if ($this->operator->_nonValueFieldDefined()) {
+                $ext = $this->operator->jsonSerialize();
+                unset($ext->value);
+                $out->_operator = $ext;
+            }
+        }
+        if (isset($this->path)) {
+            if (null !== ($val = $this->path->getValue())) {
+                $out->path = $val;
+            }
+            if ($this->path->_nonValueFieldDefined()) {
+                $ext = $this->path->jsonSerialize();
+                unset($ext->value);
+                $out->_path = $ext;
+            }
+        }
+        if (isset($this->requestMethod)) {
+            if (null !== ($val = $this->requestMethod->getValue())) {
+                $out->requestMethod = $val;
+            }
+            if ($this->requestMethod->_nonValueFieldDefined()) {
+                $ext = $this->requestMethod->jsonSerialize();
+                unset($ext->value);
+                $out->_requestMethod = $ext;
+            }
+        }
+        if (isset($this->requestURL)) {
+            if (null !== ($val = $this->requestURL->getValue())) {
+                $out->requestURL = $val;
+            }
+            if ($this->requestURL->_nonValueFieldDefined()) {
+                $ext = $this->requestURL->jsonSerialize();
+                unset($ext->value);
+                $out->_requestURL = $ext;
+            }
+        }
+        if (isset($this->resource)) {
+            if (null !== ($val = $this->resource->getValue())) {
+                $out->resource = $val;
+            }
+            if ($this->resource->_nonValueFieldDefined()) {
+                $ext = $this->resource->jsonSerialize();
+                unset($ext->value);
+                $out->_resource = $ext;
+            }
+        }
+        if (isset($this->response)) {
+            if (null !== ($val = $this->response->getValue())) {
+                $out->response = $val;
+            }
+            if ($this->response->_nonValueFieldDefined()) {
+                $ext = $this->response->jsonSerialize();
+                unset($ext->value);
+                $out->_response = $ext;
+            }
+        }
+        if (isset($this->responseCode)) {
+            if (null !== ($val = $this->responseCode->getValue())) {
+                $out->responseCode = $val;
+            }
+            if ($this->responseCode->_nonValueFieldDefined()) {
+                $ext = $this->responseCode->jsonSerialize();
+                unset($ext->value);
+                $out->_responseCode = $ext;
+            }
+        }
+        if (isset($this->sourceId)) {
+            if (null !== ($val = $this->sourceId->getValue())) {
+                $out->sourceId = $val;
+            }
+            if ($this->sourceId->_nonValueFieldDefined()) {
+                $ext = $this->sourceId->jsonSerialize();
+                unset($ext->value);
+                $out->_sourceId = $ext;
+            }
+        }
+        if (isset($this->stopTestOnFail)) {
+            if (null !== ($val = $this->stopTestOnFail->getValue())) {
+                $out->stopTestOnFail = $val;
+            }
+            if ($this->stopTestOnFail->_nonValueFieldDefined()) {
+                $ext = $this->stopTestOnFail->jsonSerialize();
+                unset($ext->value);
+                $out->_stopTestOnFail = $ext;
+            }
+        }
+        if (isset($this->validateProfileId)) {
+            if (null !== ($val = $this->validateProfileId->getValue())) {
+                $out->validateProfileId = $val;
+            }
+            if ($this->validateProfileId->_nonValueFieldDefined()) {
+                $ext = $this->validateProfileId->jsonSerialize();
+                unset($ext->value);
+                $out->_validateProfileId = $ext;
+            }
+        }
+        if (isset($this->value)) {
+            if (null !== ($val = $this->value->getValue())) {
+                $out->value = $val;
+            }
+            if ($this->value->_nonValueFieldDefined()) {
+                $ext = $this->value->jsonSerialize();
+                unset($ext->value);
+                $out->_value = $ext;
+            }
+        }
+        if (isset($this->warningOnly)) {
+            if (null !== ($val = $this->warningOnly->getValue())) {
+                $out->warningOnly = $val;
+            }
+            if ($this->warningOnly->_nonValueFieldDefined()) {
+                $ext = $this->warningOnly->jsonSerialize();
+                unset($ext->value);
+                $out->_warningOnly = $ext;
+            }
+        }
+        if (isset($this->requirement) && [] !== $this->requirement) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_REQUIREMENT) && 1 === count($this->requirement)) {
+                $out->requirement = $this->requirement[0];
+            } else {
+                $out->requirement = $this->requirement;
+            }
+        }
+        return $out;
+    }
+}

@@ -1,0 +1,855 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasure;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\Types\ElementTypeInterface;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString;
+use Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+
+/**
+ * The Measure resource provides the definition of a quality measure.
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRMeasurePopulation extends FHIRBackboneElement
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_MEASURE_DOT_POPULATION;
+
+    /* class_default.php:56 */
+    public const FIELD_LINK_ID = 'linkId';
+    public const FIELD_LINK_ID_EXT = '_linkId';
+    public const FIELD_CODE = 'code';
+    public const FIELD_DESCRIPTION = 'description';
+    public const FIELD_DESCRIPTION_EXT = '_description';
+    public const FIELD_CRITERIA = 'criteria';
+    public const FIELD_GROUP_DEFINITION = 'groupDefinition';
+    public const FIELD_INPUT_POPULATION_ID = 'inputPopulationId';
+    public const FIELD_INPUT_POPULATION_ID_EXT = '_inputPopulationId';
+    public const FIELD_AGGREGATE_METHOD = 'aggregateMethod';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_LINK_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DESCRIPTION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_INPUT_POPULATION_ID => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * An identifier that is unique within the Measure allowing linkage to the
+     * equivalent population in a MeasureReport resource.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $linkId;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The type of population criteria.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $code;
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of this population criteria.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown 
+     */
+    protected FHIRMarkdown $description;
+    /**
+     * A expression that is evaluated in a specified context and returns a value. The
+     * context of use of the expression must specify the context in which the
+     * expression is evaluated, and how the result of the expression is used.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * An expression that specifies the criteria for the population, typically the name
+     * of an expression in a library.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression 
+     */
+    protected FHIRExpression $criteria;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A Group resource that defines this population as a set of characteristics.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $groupDefinition;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The id of a population element in this measure that provides the input for this
+     * population criteria. In most cases, the scoring structure of the measure implies
+     * specific relationships (e.g. the Numerator uses the Denominator as the source in
+     * a proportion scoring). In some cases, however, multiple possible choices exist
+     * and must be resolved explicitly. For example in a ratio measure with multiple
+     * initial populations, the denominator must specify which population should be
+     * used as the starting point.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $inputPopulationId;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Specifies which method should be used to aggregate measure observation values.
+     * For most scoring types, this is implied by scoring (e.g. a proportion measure
+     * counts members of the populations). For continuous variables, however, this
+     * information must be specified to ensure correct calculation.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $aggregateMethod;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRMeasurePopulation Constructor
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive $id
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $linkId
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $code
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression $criteria
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $groupDefinition
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $inputPopulationId
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $aggregateMethod
+     * @param null|string[] $fhirComments
+     */
+    public function __construct(?iterable $extension = null,
+                                $id = null,
+                                ?iterable $modifierExtension = null,
+                                $linkId = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $code = null,
+                                $description = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression $criteria = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $groupDefinition = null,
+                                $inputPopulationId = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $aggregateMethod = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($extension,
+                            $id,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $linkId) {
+            $this->setLinkId($linkId);
+        }
+        if (null !== $code) {
+            $this->setCode($code);
+        }
+        if (null !== $description) {
+            $this->setDescription($description);
+        }
+        if (null !== $criteria) {
+            $this->setCriteria($criteria);
+        }
+        if (null !== $groupDefinition) {
+            $this->setGroupDefinition($groupDefinition);
+        }
+        if (null !== $inputPopulationId) {
+            $this->setInputPopulationId($inputPopulationId);
+        }
+        if (null !== $aggregateMethod) {
+            $this->setAggregateMethod($aggregateMethod);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * An identifier that is unique within the Measure allowing linkage to the
+     * equivalent population in a MeasureReport resource.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getLinkId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->linkId ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * An identifier that is unique within the Measure allowing linkage to the
+     * equivalent population in a MeasureReport resource.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $linkId
+     * @return static
+     */
+    public function setLinkId($linkId): self
+    {
+        if (null === $linkId) {
+            unset($this->linkId);
+            return $this;
+        }
+        if (!($linkId instanceof FHIRString)) {
+            $linkId = new FHIRString(null, null, $linkId);
+        }
+        $this->linkId = $linkId;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The type of population criteria.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getCode(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->code ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The type of population criteria.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $code
+     * @return static
+     */
+    public function setCode(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $code): self
+    {
+        if (null === $code) {
+            unset($this->code);
+            return $this;
+        }
+        $this->code = $code;
+        return $this;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of this population criteria.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+     */
+    public function getDescription(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+    {
+        return $this->description ?? null;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of this population criteria.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @return static
+     */
+    public function setDescription($description): self
+    {
+        if (null === $description) {
+            unset($this->description);
+            return $this;
+        }
+        if (!($description instanceof FHIRMarkdown)) {
+            $description = new FHIRMarkdown(null, null, $description);
+        }
+        $this->description = $description;
+        return $this;
+    }
+
+    /**
+     * A expression that is evaluated in a specified context and returns a value. The
+     * context of use of the expression must specify the context in which the
+     * expression is evaluated, and how the result of the expression is used.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * An expression that specifies the criteria for the population, typically the name
+     * of an expression in a library.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression
+     */
+    public function getCriteria(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression
+    {
+        return $this->criteria ?? null;
+    }
+
+    /**
+     * A expression that is evaluated in a specified context and returns a value. The
+     * context of use of the expression must specify the context in which the
+     * expression is evaluated, and how the result of the expression is used.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * An expression that specifies the criteria for the population, typically the name
+     * of an expression in a library.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression $criteria
+     * @return static
+     */
+    public function setCriteria(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExpression $criteria): self
+    {
+        if (null === $criteria) {
+            unset($this->criteria);
+            return $this;
+        }
+        $this->criteria = $criteria;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A Group resource that defines this population as a set of characteristics.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getGroupDefinition(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->groupDefinition ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A Group resource that defines this population as a set of characteristics.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $groupDefinition
+     * @return static
+     */
+    public function setGroupDefinition(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $groupDefinition): self
+    {
+        if (null === $groupDefinition) {
+            unset($this->groupDefinition);
+            return $this;
+        }
+        $this->groupDefinition = $groupDefinition;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The id of a population element in this measure that provides the input for this
+     * population criteria. In most cases, the scoring structure of the measure implies
+     * specific relationships (e.g. the Numerator uses the Denominator as the source in
+     * a proportion scoring). In some cases, however, multiple possible choices exist
+     * and must be resolved explicitly. For example in a ratio measure with multiple
+     * initial populations, the denominator must specify which population should be
+     * used as the starting point.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getInputPopulationId(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->inputPopulationId ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The id of a population element in this measure that provides the input for this
+     * population criteria. In most cases, the scoring structure of the measure implies
+     * specific relationships (e.g. the Numerator uses the Denominator as the source in
+     * a proportion scoring). In some cases, however, multiple possible choices exist
+     * and must be resolved explicitly. For example in a ratio measure with multiple
+     * initial populations, the denominator must specify which population should be
+     * used as the starting point.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $inputPopulationId
+     * @return static
+     */
+    public function setInputPopulationId($inputPopulationId): self
+    {
+        if (null === $inputPopulationId) {
+            unset($this->inputPopulationId);
+            return $this;
+        }
+        if (!($inputPopulationId instanceof FHIRString)) {
+            $inputPopulationId = new FHIRString(null, null, $inputPopulationId);
+        }
+        $this->inputPopulationId = $inputPopulationId;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Specifies which method should be used to aggregate measure observation values.
+     * For most scoring types, this is implied by scoring (e.g. a proportion measure
+     * counts members of the populations). For continuous variables, however, this
+     * information must be specified to ensure correct calculation.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getAggregateMethod(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->aggregateMethod ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Specifies which method should be used to aggregate measure observation values.
+     * For most scoring types, this is implied by scoring (e.g. a proportion measure
+     * counts members of the populations). For continuous variables, however, this
+     * information must be specified to ensure correct calculation.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $aggregateMethod
+     * @return static
+     */
+    public function setAggregateMethod(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $aggregateMethod): self
+    {
+        if (null === $aggregateMethod) {
+            unset($this->aggregateMethod);
+            return $this;
+        }
+        $this->aggregateMethod = $aggregateMethod;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param \SimpleXMLElement $element
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasure\FHIRMeasurePopulation $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasure\FHIRMeasurePopulation
+     * @throws \Exception
+     */
+    public static function xmlUnserialize(\SimpleXMLElement $element,
+                                          UnserializeConfig $config,
+                                          ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRMeasurePopulation)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ID === $cen) {
+                $va = $ce->attributes()[FHIRStringPrimitive::FIELD_VALUE] ?? null;
+                if (null !== $va) {
+                    $type->setId((string)$va);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_ATTRIBUTE);
+                } else {
+                    $type->setId((string)$ce);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_VALUE);
+                }
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LINK_ID === $cen) {
+                $type->setLinkId(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CODE === $cen) {
+                $type->setCode(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DESCRIPTION === $cen) {
+                $type->setDescription(FHIRMarkdown::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CRITERIA === $cen) {
+                $type->setCriteria(FHIRExpression::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_GROUP_DEFINITION === $cen) {
+                $type->setGroupDefinition(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_INPUT_POPULATION_ID === $cen) {
+                $type->setInputPopulationId(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_AGGREGATE_METHOD === $cen) {
+                $type->setAggregateMethod(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            $type->setId((string)$attributes[self::FIELD_ID]);
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_LINK_ID])) {
+            if (isset($type->linkId)) {
+                $type->linkId->setValue((string)$attributes[self::FIELD_LINK_ID]);
+            } else {
+                $type->setLinkId((string)$attributes[self::FIELD_LINK_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_LINK_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DESCRIPTION])) {
+            if (isset($type->description)) {
+                $type->description->setValue((string)$attributes[self::FIELD_DESCRIPTION]);
+            } else {
+                $type->setDescription((string)$attributes[self::FIELD_DESCRIPTION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DESCRIPTION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_INPUT_POPULATION_ID])) {
+            if (isset($type->inputPopulationId)) {
+                $type->inputPopulationId->setValue((string)$attributes[self::FIELD_INPUT_POPULATION_ID]);
+            } else {
+                $type->setInputPopulationId((string)$attributes[self::FIELD_INPUT_POPULATION_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_INPUT_POPULATION_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param \Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param \Romeldev\Fhir\Encoding\SerializeConfig $config
+     */
+    public function xmlSerialize(XMLWriter $xw,
+                                 SerializeConfig $config): void
+    {
+        if (isset($this->linkId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_LINK_ID]) {
+            $xw->writeAttribute(self::FIELD_LINK_ID, $this->linkId->_getValueAsString());
+        }
+        if (isset($this->description) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DESCRIPTION]) {
+            $xw->writeAttribute(self::FIELD_DESCRIPTION, $this->description->_getValueAsString());
+        }
+        if (isset($this->inputPopulationId) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_INPUT_POPULATION_ID]) {
+            $xw->writeAttribute(self::FIELD_INPUT_POPULATION_ID, $this->inputPopulationId->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->linkId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_LINK_ID]
+                || $this->linkId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_LINK_ID);
+            $this->linkId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_LINK_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->code)) {
+            $xw->startElement(self::FIELD_CODE);
+            $this->code->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->description)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DESCRIPTION]
+                || $this->description->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DESCRIPTION);
+            $this->description->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DESCRIPTION]);
+            $xw->endElement();
+        }
+        if (isset($this->criteria)) {
+            $xw->startElement(self::FIELD_CRITERIA);
+            $this->criteria->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->groupDefinition)) {
+            $xw->startElement(self::FIELD_GROUP_DEFINITION);
+            $this->groupDefinition->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->inputPopulationId)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_INPUT_POPULATION_ID]
+                || $this->inputPopulationId->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_INPUT_POPULATION_ID);
+            $this->inputPopulationId->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_INPUT_POPULATION_ID]);
+            $xw->endElement();
+        }
+        if (isset($this->aggregateMethod)) {
+            $xw->startElement(self::FIELD_AGGREGATE_METHOD);
+            $this->aggregateMethod->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+    }
+
+    /**
+     * @param \stdClass $decoded
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasure\FHIRMeasurePopulation $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasure\FHIRMeasurePopulation
+     * @throws \Exception
+     */
+    public static function jsonUnserialize(\stdClass $decoded,
+                                           UnserializeConfig $config,
+                                           ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRMeasurePopulation)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->linkId)
+            || isset($decoded->_linkId)
+            || property_exists($decoded, self::FIELD_LINK_ID)
+            || property_exists($decoded, self::FIELD_LINK_ID_EXT)) {
+            $v = $decoded->_linkId ?? new \stdClass();
+            $v->value = $decoded->linkId ?? null;
+            $type->setLinkId(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->code) || property_exists($decoded, self::FIELD_CODE)) {
+            if (is_array($decoded->code)) {
+                $type->setCode(FHIRCodeableConcept::jsonUnserialize(reset($decoded->code), $config));
+            } else {
+                $type->setCode(FHIRCodeableConcept::jsonUnserialize($decoded->code, $config));
+            }
+        }
+        if (isset($decoded->description)
+            || isset($decoded->_description)
+            || property_exists($decoded, self::FIELD_DESCRIPTION)
+            || property_exists($decoded, self::FIELD_DESCRIPTION_EXT)) {
+            $v = $decoded->_description ?? new \stdClass();
+            $v->value = $decoded->description ?? null;
+            $type->setDescription(FHIRMarkdown::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->criteria) || property_exists($decoded, self::FIELD_CRITERIA)) {
+            if (is_array($decoded->criteria)) {
+                $type->setCriteria(FHIRExpression::jsonUnserialize(reset($decoded->criteria), $config));
+            } else {
+                $type->setCriteria(FHIRExpression::jsonUnserialize($decoded->criteria, $config));
+            }
+        }
+        if (isset($decoded->groupDefinition) || property_exists($decoded, self::FIELD_GROUP_DEFINITION)) {
+            if (is_array($decoded->groupDefinition)) {
+                $type->setGroupDefinition(FHIRReference::jsonUnserialize(reset($decoded->groupDefinition), $config));
+            } else {
+                $type->setGroupDefinition(FHIRReference::jsonUnserialize($decoded->groupDefinition, $config));
+            }
+        }
+        if (isset($decoded->inputPopulationId)
+            || isset($decoded->_inputPopulationId)
+            || property_exists($decoded, self::FIELD_INPUT_POPULATION_ID)
+            || property_exists($decoded, self::FIELD_INPUT_POPULATION_ID_EXT)) {
+            $v = $decoded->_inputPopulationId ?? new \stdClass();
+            $v->value = $decoded->inputPopulationId ?? null;
+            $type->setInputPopulationId(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->aggregateMethod) || property_exists($decoded, self::FIELD_AGGREGATE_METHOD)) {
+            if (is_array($decoded->aggregateMethod)) {
+                $type->setAggregateMethod(FHIRCodeableConcept::jsonUnserialize(reset($decoded->aggregateMethod), $config));
+            } else {
+                $type->setAggregateMethod(FHIRCodeableConcept::jsonUnserialize($decoded->aggregateMethod, $config));
+            }
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->linkId)) {
+            if (null !== ($val = $this->linkId->getValue())) {
+                $out->linkId = $val;
+            }
+            if ($this->linkId->_nonValueFieldDefined()) {
+                $ext = $this->linkId->jsonSerialize();
+                unset($ext->value);
+                $out->_linkId = $ext;
+            }
+        }
+        if (isset($this->code)) {
+            $out->code = $this->code;
+        }
+        if (isset($this->description)) {
+            if (null !== ($val = $this->description->getValue())) {
+                $out->description = $val;
+            }
+            if ($this->description->_nonValueFieldDefined()) {
+                $ext = $this->description->jsonSerialize();
+                unset($ext->value);
+                $out->_description = $ext;
+            }
+        }
+        if (isset($this->criteria)) {
+            $out->criteria = $this->criteria;
+        }
+        if (isset($this->groupDefinition)) {
+            $out->groupDefinition = $this->groupDefinition;
+        }
+        if (isset($this->inputPopulationId)) {
+            if (null !== ($val = $this->inputPopulationId->getValue())) {
+                $out->inputPopulationId = $val;
+            }
+            if ($this->inputPopulationId->_nonValueFieldDefined()) {
+                $ext = $this->inputPopulationId->jsonSerialize();
+                unset($ext->value);
+                $out->_inputPopulationId = $ext;
+            }
+        }
+        if (isset($this->aggregateMethod)) {
+            $out->aggregateMethod = $this->aggregateMethod;
+        }
+        return $out;
+    }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.5/phpunit.xsd"
+         bootstrap="bootstrap.php"
+         colors="true"
+         stopOnFailure="false"
+         convertDeprecationsToExceptions="false">
+    <php>
+        <ini name="memory_limit" value="2048M"/>
+        <ini name="precision" value="17"/>
+        <env name="PHPFHIR_TEST_TARGET" value="R5"/>
+        <env name="PHPFHIR_TEST_SERVER_ADDR" value="http://127.0.0.1:8080/R5"/>
+    </php>
+    <testsuites>
+        <testsuite name="r5">
+            <directory>tests/Tests/Romeldev/Fhir</directory>
+        </testsuite>
+    </testsuites>
+</phpunit>

@@ -1,0 +1,3462 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Constants;
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\FHIRVersion;
+use Romeldev\Fhir\Types\ResourceTypeInterface;
+use Romeldev\Fhir\Validation\Rules\MinOccursRule;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRResourceContainer;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive;
+use Romeldev\Fhir\Versions\R5\Version;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+use Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface;
+use Romeldev\Fhir\Versions\R5\VersionTypeMap;
+
+/**
+ * A medicinal product, being a substance or combination of substances that is
+ * intended to treat, prevent or diagnose a disease, or to restore, correct or
+ * modify physiological functions by exerting a pharmacological, immunological or
+ * metabolic action. This resource is intended to define and detail such products
+ * and their properties, for uses other than direct patient care (e.g. regulatory
+ * use, or drug catalogs).
+ * If the element is present, it must have either a \@value, an \@id, or extensions
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRMedicinalProductDefinition extends FHIRDomainResource implements VersionContainedTypeInterface
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_MEDICINAL_PRODUCT_DEFINITION;
+
+    /* class_default.php:56 */
+    public const FIELD_IDENTIFIER = 'identifier';
+    public const FIELD_TYPE = 'type';
+    public const FIELD_DOMAIN = 'domain';
+    public const FIELD_VERSION = 'version';
+    public const FIELD_VERSION_EXT = '_version';
+    public const FIELD_STATUS = 'status';
+    public const FIELD_STATUS_DATE = 'statusDate';
+    public const FIELD_STATUS_DATE_EXT = '_statusDate';
+    public const FIELD_DESCRIPTION = 'description';
+    public const FIELD_DESCRIPTION_EXT = '_description';
+    public const FIELD_COMBINED_PHARMACEUTICAL_DOSE_FORM = 'combinedPharmaceuticalDoseForm';
+    public const FIELD_ROUTE = 'route';
+    public const FIELD_INDICATION = 'indication';
+    public const FIELD_INDICATION_EXT = '_indication';
+    public const FIELD_LEGAL_STATUS_OF_SUPPLY = 'legalStatusOfSupply';
+    public const FIELD_ADDITIONAL_MONITORING_INDICATOR = 'additionalMonitoringIndicator';
+    public const FIELD_SPECIAL_MEASURES = 'specialMeasures';
+    public const FIELD_PEDIATRIC_USE_INDICATOR = 'pediatricUseIndicator';
+    public const FIELD_CLASSIFICATION = 'classification';
+    public const FIELD_MARKETING_STATUS = 'marketingStatus';
+    public const FIELD_PACKAGED_MEDICINAL_PRODUCT = 'packagedMedicinalProduct';
+    public const FIELD_COMPRISED_OF = 'comprisedOf';
+    public const FIELD_INGREDIENT = 'ingredient';
+    public const FIELD_IMPURITY = 'impurity';
+    public const FIELD_ATTACHED_DOCUMENT = 'attachedDocument';
+    public const FIELD_MASTER_FILE = 'masterFile';
+    public const FIELD_CONTACT = 'contact';
+    public const FIELD_CLINICAL_TRIAL = 'clinicalTrial';
+    public const FIELD_CODE = 'code';
+    public const FIELD_NAME = 'name';
+    public const FIELD_CROSS_REFERENCE = 'crossReference';
+    public const FIELD_OPERATION = 'operation';
+    public const FIELD_CHARACTERISTIC = 'characteristic';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+        self::FIELD_NAME => [
+            MinOccursRule::NAME => 1,
+        ],
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_VERSION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_STATUS_DATE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DESCRIPTION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_INDICATION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Business identifier for this product. Could be an MPID. When in development or
+     * being regulated, products are typically referenced by official identifiers,
+     * assigned by a manufacturer or regulator, and unique to a product (which, when
+     * compared to a product instance being prescribed, is actually a product type).
+     * See also MedicinalProductDefinition.code.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier> 
+     */
+    protected array $identifier;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Regulatory type, e.g. Investigational or Authorized.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $type;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If this medicine applies to human or veterinary uses.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $domain;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * A business identifier relating to a specific version of the product, this is
+     * commonly used to support revisions to an existing product.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $version;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The status within the lifecycle of this product record. A high-level status,
+     * this is not intended to duplicate details carried elsewhere such as legal
+     * status, or authorization status.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $status;
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date at which the given status became applicable.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime 
+     */
+    protected FHIRDateTime $statusDate;
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * General description of this product.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown 
+     */
+    protected FHIRMarkdown $description;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The dose form for a single part product, or combined form of a multiple part
+     * product. This is one concept that describes all the components. It does not
+     * represent the form with components physically mixed, if that might be necessary,
+     * for which see (AdministrableProductDefinition.administrableDoseForm).
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $combinedPharmaceuticalDoseForm;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The path by which the product is taken into or makes contact with the body. In
+     * some regions this is referred to as the licenced or approved route. See also
+     * AdministrableProductDefinition resource. MedicinalProductDefinition.route is the
+     * same concept as AdministrableProductDefinition.routeOfAdministration.code, and
+     * they cannot be used together.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> 
+     */
+    protected array $route;
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Description of indication(s) for this product, used when structured indications
+     * are not required. In cases where structured indications are required, they are
+     * captured using the ClinicalUseDefinition resource. An indication is a medical
+     * situation for which using the product is appropriate.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown 
+     */
+    protected FHIRMarkdown $indication;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The legal status of supply of the medicinal product as classified by the
+     * regulator.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $legalStatusOfSupply;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to additional monitoring for regulatory
+     * reasons, such as heightened reporting requirements.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $additionalMonitoringIndicator;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to special measures for regulatory
+     * reasons, such as a requirement to conduct post-authorization studies.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> 
+     */
+    protected array $specialMeasures;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If authorised for use in children, or infants, neonates etc.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $pediatricUseIndicator;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Allows the product to be classified by various systems, commonly WHO ATC.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> 
+     */
+    protected array $classification;
+    /**
+     * The marketing status describes the date when a medicinal product is actually put
+     * on the market or the date as of which it is no longer available.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Marketing status of the medicinal product, in contrast to marketing
+     * authorization. This refers to the product being actually 'on the market' as
+     * opposed to being allowed to be on the market (which is an authorization).
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus> 
+     */
+    protected array $marketingStatus;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Package type for the product. See also the PackagedProductDefinition resource.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> 
+     */
+    protected array $packagedMedicinalProduct;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Types of medicinal manufactured items and/or devices that this product consists
+     * of, such as tablets, capsule, or syringes. Used as a direct link when the item's
+     * packaging is not being recorded (see also
+     * PackagedProductDefinition.package.containedItem.item).
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $comprisedOf;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The ingredients of this medicinal product - when not detailed in other
+     * resources. This is only needed if the ingredients are not specified by incoming
+     * references from the Ingredient resource, or indirectly via incoming
+     * AdministrableProductDefinition, PackagedProductDefinition or
+     * ManufacturedItemDefinition references. In cases where those levels of detail are
+     * not used, the ingredients may be specified directly here as codes.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> 
+     */
+    protected array $ingredient;
+    /**
+     * A reference to a resource (by instance), or instead, a reference to a concept
+     * defined in a terminology or ontology (by class).
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Any component of the drug product which is not the chemical entity defined as
+     * the drug substance, or an excipient in the drug product. This includes
+     * process-related impurities and contaminants, product-related impurities
+     * including degradation products.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference> 
+     */
+    protected array $impurity;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Additional information or supporting documentation about the medicinal product.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $attachedDocument;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A master file for the medicinal product (e.g. Pharmacovigilance System Master
+     * File). Drug master files (DMFs) are documents submitted to regulatory agencies
+     * to provide confidential detailed information about facilities, processes or
+     * articles used in the manufacturing, processing, packaging and storing of drug
+     * products.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $masterFile;
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A product specific contact, person (in a role), or an organization.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact> 
+     */
+    protected array $contact;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Clinical trials or studies that this product is involved in.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $clinicalTrial;
+    /**
+     * A reference to a code defined by a terminology system.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A code that this product is known by, usually within some formal terminology,
+     * perhaps assigned by a third party (i.e. not the manufacturer or regulator).
+     * Products (types of medications) tend to be known by identifiers during
+     * development and within regulatory process. However when they are prescribed they
+     * tend to be identified by codes. The same product may be have multiple codes,
+     * applied to it by multiple organizations.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding> 
+     */
+    protected array $code;
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * The product's name, including full name and possibly coded parts.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName> 
+     */
+    protected array $name;
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Reference to another product, e.g. for linking authorised to investigational
+     * product, or a virtual product.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference> 
+     */
+    protected array $crossReference;
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A manufacturing or administrative process or step associated with (or performed
+     * on) the medicinal product.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation> 
+     */
+    protected array $operation;
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Allows the key product features to be recorded, such as "sugar free", "modified
+     * release", "parallel import".
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic> 
+     */
+    protected array $characteristic;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRMedicinalProductDefinition Constructor
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $id
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta $meta
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $implicitRules
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode $language
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative $text
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRResourceContainer>|iterable<\Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface> $contained
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier> $identifier
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $type
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $domain
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $version
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $status
+     * @param null|string|\DateTimeInterface|\Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime $statusDate
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $combinedPharmaceuticalDoseForm
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> $route
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $indication
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $legalStatusOfSupply
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $additionalMonitoringIndicator
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> $specialMeasures
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $pediatricUseIndicator
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> $classification
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus> $marketingStatus
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> $packagedMedicinalProduct
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $comprisedOf
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept> $ingredient
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference> $impurity
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $attachedDocument
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $masterFile
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact> $contact
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $clinicalTrial
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding> $code
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName> $name
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference> $crossReference
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation> $operation
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic> $characteristic
+     * @param null|string[] $fhirComments
+     */
+    public function __construct($id = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta $meta = null,
+                                $implicitRules = null,
+                                $language = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative $text = null,
+                                ?iterable $contained = null,
+                                ?iterable $extension = null,
+                                ?iterable $modifierExtension = null,
+                                ?iterable $identifier = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $type = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $domain = null,
+                                $version = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $status = null,
+                                $statusDate = null,
+                                $description = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $combinedPharmaceuticalDoseForm = null,
+                                ?iterable $route = null,
+                                $indication = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $legalStatusOfSupply = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $additionalMonitoringIndicator = null,
+                                ?iterable $specialMeasures = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $pediatricUseIndicator = null,
+                                ?iterable $classification = null,
+                                ?iterable $marketingStatus = null,
+                                ?iterable $packagedMedicinalProduct = null,
+                                ?iterable $comprisedOf = null,
+                                ?iterable $ingredient = null,
+                                ?iterable $impurity = null,
+                                ?iterable $attachedDocument = null,
+                                ?iterable $masterFile = null,
+                                ?iterable $contact = null,
+                                ?iterable $clinicalTrial = null,
+                                ?iterable $code = null,
+                                ?iterable $name = null,
+                                ?iterable $crossReference = null,
+                                ?iterable $operation = null,
+                                ?iterable $characteristic = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($id,
+                            $meta,
+                            $implicitRules,
+                            $language,
+                            $text,
+                            $contained,
+                            $extension,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $identifier) {
+            $this->setIdentifier(...$identifier);
+        }
+        if (null !== $type) {
+            $this->setType($type);
+        }
+        if (null !== $domain) {
+            $this->setDomain($domain);
+        }
+        if (null !== $version) {
+            $this->setVersion($version);
+        }
+        if (null !== $status) {
+            $this->setStatus($status);
+        }
+        if (null !== $statusDate) {
+            $this->setStatusDate($statusDate);
+        }
+        if (null !== $description) {
+            $this->setDescription($description);
+        }
+        if (null !== $combinedPharmaceuticalDoseForm) {
+            $this->setCombinedPharmaceuticalDoseForm($combinedPharmaceuticalDoseForm);
+        }
+        if (null !== $route) {
+            $this->setRoute(...$route);
+        }
+        if (null !== $indication) {
+            $this->setIndication($indication);
+        }
+        if (null !== $legalStatusOfSupply) {
+            $this->setLegalStatusOfSupply($legalStatusOfSupply);
+        }
+        if (null !== $additionalMonitoringIndicator) {
+            $this->setAdditionalMonitoringIndicator($additionalMonitoringIndicator);
+        }
+        if (null !== $specialMeasures) {
+            $this->setSpecialMeasures(...$specialMeasures);
+        }
+        if (null !== $pediatricUseIndicator) {
+            $this->setPediatricUseIndicator($pediatricUseIndicator);
+        }
+        if (null !== $classification) {
+            $this->setClassification(...$classification);
+        }
+        if (null !== $marketingStatus) {
+            $this->setMarketingStatus(...$marketingStatus);
+        }
+        if (null !== $packagedMedicinalProduct) {
+            $this->setPackagedMedicinalProduct(...$packagedMedicinalProduct);
+        }
+        if (null !== $comprisedOf) {
+            $this->setComprisedOf(...$comprisedOf);
+        }
+        if (null !== $ingredient) {
+            $this->setIngredient(...$ingredient);
+        }
+        if (null !== $impurity) {
+            $this->setImpurity(...$impurity);
+        }
+        if (null !== $attachedDocument) {
+            $this->setAttachedDocument(...$attachedDocument);
+        }
+        if (null !== $masterFile) {
+            $this->setMasterFile(...$masterFile);
+        }
+        if (null !== $contact) {
+            $this->setContact(...$contact);
+        }
+        if (null !== $clinicalTrial) {
+            $this->setClinicalTrial(...$clinicalTrial);
+        }
+        if (null !== $code) {
+            $this->setCode(...$code);
+        }
+        if (null !== $name) {
+            $this->setName(...$name);
+        }
+        if (null !== $crossReference) {
+            $this->setCrossReference(...$crossReference);
+        }
+        if (null !== $operation) {
+            $this->setOperation(...$operation);
+        }
+        if (null !== $characteristic) {
+            $this->setCharacteristic(...$characteristic);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:163 */
+    public function _getResourceType(): string
+    {
+        return static::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Business identifier for this product. Could be an MPID. When in development or
+     * being regulated, products are typically referenced by official identifiers,
+     * assigned by a manufacturer or regulator, and unique to a product (which, when
+     * compared to a product instance being prescribed, is actually a product type).
+     * See also MedicinalProductDefinition.code.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier>
+     */
+    public function getIdentifier(): array
+    {
+        return $this->identifier ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier>
+     */
+    public function getIdentifierIterator(): iterable
+    {
+        if (!isset($this->identifier)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->identifier);
+    }
+
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Business identifier for this product. Could be an MPID. When in development or
+     * being regulated, products are typically referenced by official identifiers,
+     * assigned by a manufacturer or regulator, and unique to a product (which, when
+     * compared to a product instance being prescribed, is actually a product type).
+     * See also MedicinalProductDefinition.code.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier $identifier
+     * @return static
+     */
+    public function addIdentifier(FHIRIdentifier $identifier): self
+    {
+        if (!isset($this->identifier)) {
+            $this->identifier = [];
+        }
+        $this->identifier[] = $identifier;
+        return $this;
+    }
+
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Business identifier for this product. Could be an MPID. When in development or
+     * being regulated, products are typically referenced by official identifiers,
+     * assigned by a manufacturer or regulator, and unique to a product (which, when
+     * compared to a product instance being prescribed, is actually a product type).
+     * See also MedicinalProductDefinition.code.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier ...$identifier
+     * @return static
+     */
+    public function setIdentifier(FHIRIdentifier ...$identifier): self
+    {
+        if ([] === $identifier) {
+            unset($this->identifier);
+            return $this;
+        }
+        $this->identifier = $identifier;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Regulatory type, e.g. Investigational or Authorized.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getType(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->type ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Regulatory type, e.g. Investigational or Authorized.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $type
+     * @return static
+     */
+    public function setType(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $type): self
+    {
+        if (null === $type) {
+            unset($this->type);
+            return $this;
+        }
+        $this->type = $type;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If this medicine applies to human or veterinary uses.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getDomain(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->domain ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If this medicine applies to human or veterinary uses.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $domain
+     * @return static
+     */
+    public function setDomain(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $domain): self
+    {
+        if (null === $domain) {
+            unset($this->domain);
+            return $this;
+        }
+        $this->domain = $domain;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * A business identifier relating to a specific version of the product, this is
+     * commonly used to support revisions to an existing product.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getVersion(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->version ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * A business identifier relating to a specific version of the product, this is
+     * commonly used to support revisions to an existing product.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $version
+     * @return static
+     */
+    public function setVersion($version): self
+    {
+        if (null === $version) {
+            unset($this->version);
+            return $this;
+        }
+        if (!($version instanceof FHIRString)) {
+            $version = new FHIRString(null, null, $version);
+        }
+        $this->version = $version;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The status within the lifecycle of this product record. A high-level status,
+     * this is not intended to duplicate details carried elsewhere such as legal
+     * status, or authorization status.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getStatus(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->status ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The status within the lifecycle of this product record. A high-level status,
+     * this is not intended to duplicate details carried elsewhere such as legal
+     * status, or authorization status.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $status
+     * @return static
+     */
+    public function setStatus(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $status): self
+    {
+        if (null === $status) {
+            unset($this->status);
+            return $this;
+        }
+        $this->status = $status;
+        return $this;
+    }
+
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date at which the given status became applicable.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime
+     */
+    public function getStatusDate(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime
+    {
+        return $this->statusDate ?? null;
+    }
+
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date at which the given status became applicable.
+     *
+     * @param null|string|\DateTimeInterface|\Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime $statusDate
+     * @return static
+     */
+    public function setStatusDate($statusDate): self
+    {
+        if (null === $statusDate) {
+            unset($this->statusDate);
+            return $this;
+        }
+        if (!($statusDate instanceof FHIRDateTime)) {
+            $statusDate = new FHIRDateTime(null, null, $statusDate);
+        }
+        $this->statusDate = $statusDate;
+        return $this;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * General description of this product.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+     */
+    public function getDescription(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+    {
+        return $this->description ?? null;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * General description of this product.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @return static
+     */
+    public function setDescription($description): self
+    {
+        if (null === $description) {
+            unset($this->description);
+            return $this;
+        }
+        if (!($description instanceof FHIRMarkdown)) {
+            $description = new FHIRMarkdown(null, null, $description);
+        }
+        $this->description = $description;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The dose form for a single part product, or combined form of a multiple part
+     * product. This is one concept that describes all the components. It does not
+     * represent the form with components physically mixed, if that might be necessary,
+     * for which see (AdministrableProductDefinition.administrableDoseForm).
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getCombinedPharmaceuticalDoseForm(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->combinedPharmaceuticalDoseForm ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The dose form for a single part product, or combined form of a multiple part
+     * product. This is one concept that describes all the components. It does not
+     * represent the form with components physically mixed, if that might be necessary,
+     * for which see (AdministrableProductDefinition.administrableDoseForm).
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $combinedPharmaceuticalDoseForm
+     * @return static
+     */
+    public function setCombinedPharmaceuticalDoseForm(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $combinedPharmaceuticalDoseForm): self
+    {
+        if (null === $combinedPharmaceuticalDoseForm) {
+            unset($this->combinedPharmaceuticalDoseForm);
+            return $this;
+        }
+        $this->combinedPharmaceuticalDoseForm = $combinedPharmaceuticalDoseForm;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The path by which the product is taken into or makes contact with the body. In
+     * some regions this is referred to as the licenced or approved route. See also
+     * AdministrableProductDefinition resource. MedicinalProductDefinition.route is the
+     * same concept as AdministrableProductDefinition.routeOfAdministration.code, and
+     * they cannot be used together.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getRoute(): array
+    {
+        return $this->route ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getRouteIterator(): iterable
+    {
+        if (!isset($this->route)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->route);
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The path by which the product is taken into or makes contact with the body. In
+     * some regions this is referred to as the licenced or approved route. See also
+     * AdministrableProductDefinition resource. MedicinalProductDefinition.route is the
+     * same concept as AdministrableProductDefinition.routeOfAdministration.code, and
+     * they cannot be used together.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $route
+     * @return static
+     */
+    public function addRoute(FHIRCodeableConcept $route): self
+    {
+        if (!isset($this->route)) {
+            $this->route = [];
+        }
+        $this->route[] = $route;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The path by which the product is taken into or makes contact with the body. In
+     * some regions this is referred to as the licenced or approved route. See also
+     * AdministrableProductDefinition resource. MedicinalProductDefinition.route is the
+     * same concept as AdministrableProductDefinition.routeOfAdministration.code, and
+     * they cannot be used together.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept ...$route
+     * @return static
+     */
+    public function setRoute(FHIRCodeableConcept ...$route): self
+    {
+        if ([] === $route) {
+            unset($this->route);
+            return $this;
+        }
+        $this->route = $route;
+        return $this;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Description of indication(s) for this product, used when structured indications
+     * are not required. In cases where structured indications are required, they are
+     * captured using the ClinicalUseDefinition resource. An indication is a medical
+     * situation for which using the product is appropriate.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+     */
+    public function getIndication(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+    {
+        return $this->indication ?? null;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * Description of indication(s) for this product, used when structured indications
+     * are not required. In cases where structured indications are required, they are
+     * captured using the ClinicalUseDefinition resource. An indication is a medical
+     * situation for which using the product is appropriate.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $indication
+     * @return static
+     */
+    public function setIndication($indication): self
+    {
+        if (null === $indication) {
+            unset($this->indication);
+            return $this;
+        }
+        if (!($indication instanceof FHIRMarkdown)) {
+            $indication = new FHIRMarkdown(null, null, $indication);
+        }
+        $this->indication = $indication;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The legal status of supply of the medicinal product as classified by the
+     * regulator.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getLegalStatusOfSupply(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->legalStatusOfSupply ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The legal status of supply of the medicinal product as classified by the
+     * regulator.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $legalStatusOfSupply
+     * @return static
+     */
+    public function setLegalStatusOfSupply(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $legalStatusOfSupply): self
+    {
+        if (null === $legalStatusOfSupply) {
+            unset($this->legalStatusOfSupply);
+            return $this;
+        }
+        $this->legalStatusOfSupply = $legalStatusOfSupply;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to additional monitoring for regulatory
+     * reasons, such as heightened reporting requirements.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getAdditionalMonitoringIndicator(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->additionalMonitoringIndicator ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to additional monitoring for regulatory
+     * reasons, such as heightened reporting requirements.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $additionalMonitoringIndicator
+     * @return static
+     */
+    public function setAdditionalMonitoringIndicator(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $additionalMonitoringIndicator): self
+    {
+        if (null === $additionalMonitoringIndicator) {
+            unset($this->additionalMonitoringIndicator);
+            return $this;
+        }
+        $this->additionalMonitoringIndicator = $additionalMonitoringIndicator;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to special measures for regulatory
+     * reasons, such as a requirement to conduct post-authorization studies.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getSpecialMeasures(): array
+    {
+        return $this->specialMeasures ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getSpecialMeasuresIterator(): iterable
+    {
+        if (!isset($this->specialMeasures)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->specialMeasures);
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to special measures for regulatory
+     * reasons, such as a requirement to conduct post-authorization studies.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $specialMeasures
+     * @return static
+     */
+    public function addSpecialMeasures(FHIRCodeableConcept $specialMeasures): self
+    {
+        if (!isset($this->specialMeasures)) {
+            $this->specialMeasures = [];
+        }
+        $this->specialMeasures[] = $specialMeasures;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether the Medicinal Product is subject to special measures for regulatory
+     * reasons, such as a requirement to conduct post-authorization studies.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept ...$specialMeasures
+     * @return static
+     */
+    public function setSpecialMeasures(FHIRCodeableConcept ...$specialMeasures): self
+    {
+        if ([] === $specialMeasures) {
+            unset($this->specialMeasures);
+            return $this;
+        }
+        $this->specialMeasures = $specialMeasures;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If authorised for use in children, or infants, neonates etc.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getPediatricUseIndicator(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->pediatricUseIndicator ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * If authorised for use in children, or infants, neonates etc.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $pediatricUseIndicator
+     * @return static
+     */
+    public function setPediatricUseIndicator(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $pediatricUseIndicator): self
+    {
+        if (null === $pediatricUseIndicator) {
+            unset($this->pediatricUseIndicator);
+            return $this;
+        }
+        $this->pediatricUseIndicator = $pediatricUseIndicator;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Allows the product to be classified by various systems, commonly WHO ATC.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getClassification(): array
+    {
+        return $this->classification ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getClassificationIterator(): iterable
+    {
+        if (!isset($this->classification)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->classification);
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Allows the product to be classified by various systems, commonly WHO ATC.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $classification
+     * @return static
+     */
+    public function addClassification(FHIRCodeableConcept $classification): self
+    {
+        if (!isset($this->classification)) {
+            $this->classification = [];
+        }
+        $this->classification[] = $classification;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Allows the product to be classified by various systems, commonly WHO ATC.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept ...$classification
+     * @return static
+     */
+    public function setClassification(FHIRCodeableConcept ...$classification): self
+    {
+        if ([] === $classification) {
+            unset($this->classification);
+            return $this;
+        }
+        $this->classification = $classification;
+        return $this;
+    }
+
+    /**
+     * The marketing status describes the date when a medicinal product is actually put
+     * on the market or the date as of which it is no longer available.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Marketing status of the medicinal product, in contrast to marketing
+     * authorization. This refers to the product being actually 'on the market' as
+     * opposed to being allowed to be on the market (which is an authorization).
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus>
+     */
+    public function getMarketingStatus(): array
+    {
+        return $this->marketingStatus ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus>
+     */
+    public function getMarketingStatusIterator(): iterable
+    {
+        if (!isset($this->marketingStatus)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->marketingStatus);
+    }
+
+    /**
+     * The marketing status describes the date when a medicinal product is actually put
+     * on the market or the date as of which it is no longer available.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Marketing status of the medicinal product, in contrast to marketing
+     * authorization. This refers to the product being actually 'on the market' as
+     * opposed to being allowed to be on the market (which is an authorization).
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus $marketingStatus
+     * @return static
+     */
+    public function addMarketingStatus(FHIRMarketingStatus $marketingStatus): self
+    {
+        if (!isset($this->marketingStatus)) {
+            $this->marketingStatus = [];
+        }
+        $this->marketingStatus[] = $marketingStatus;
+        return $this;
+    }
+
+    /**
+     * The marketing status describes the date when a medicinal product is actually put
+     * on the market or the date as of which it is no longer available.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Marketing status of the medicinal product, in contrast to marketing
+     * authorization. This refers to the product being actually 'on the market' as
+     * opposed to being allowed to be on the market (which is an authorization).
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRBackboneType\FHIRMarketingStatus ...$marketingStatus
+     * @return static
+     */
+    public function setMarketingStatus(FHIRMarketingStatus ...$marketingStatus): self
+    {
+        if ([] === $marketingStatus) {
+            unset($this->marketingStatus);
+            return $this;
+        }
+        $this->marketingStatus = $marketingStatus;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Package type for the product. See also the PackagedProductDefinition resource.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getPackagedMedicinalProduct(): array
+    {
+        return $this->packagedMedicinalProduct ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getPackagedMedicinalProductIterator(): iterable
+    {
+        if (!isset($this->packagedMedicinalProduct)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->packagedMedicinalProduct);
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Package type for the product. See also the PackagedProductDefinition resource.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $packagedMedicinalProduct
+     * @return static
+     */
+    public function addPackagedMedicinalProduct(FHIRCodeableConcept $packagedMedicinalProduct): self
+    {
+        if (!isset($this->packagedMedicinalProduct)) {
+            $this->packagedMedicinalProduct = [];
+        }
+        $this->packagedMedicinalProduct[] = $packagedMedicinalProduct;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Package type for the product. See also the PackagedProductDefinition resource.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept ...$packagedMedicinalProduct
+     * @return static
+     */
+    public function setPackagedMedicinalProduct(FHIRCodeableConcept ...$packagedMedicinalProduct): self
+    {
+        if ([] === $packagedMedicinalProduct) {
+            unset($this->packagedMedicinalProduct);
+            return $this;
+        }
+        $this->packagedMedicinalProduct = $packagedMedicinalProduct;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Types of medicinal manufactured items and/or devices that this product consists
+     * of, such as tablets, capsule, or syringes. Used as a direct link when the item's
+     * packaging is not being recorded (see also
+     * PackagedProductDefinition.package.containedItem.item).
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getComprisedOf(): array
+    {
+        return $this->comprisedOf ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getComprisedOfIterator(): iterable
+    {
+        if (!isset($this->comprisedOf)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->comprisedOf);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Types of medicinal manufactured items and/or devices that this product consists
+     * of, such as tablets, capsule, or syringes. Used as a direct link when the item's
+     * packaging is not being recorded (see also
+     * PackagedProductDefinition.package.containedItem.item).
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $comprisedOf
+     * @return static
+     */
+    public function addComprisedOf(FHIRReference $comprisedOf): self
+    {
+        if (!isset($this->comprisedOf)) {
+            $this->comprisedOf = [];
+        }
+        $this->comprisedOf[] = $comprisedOf;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Types of medicinal manufactured items and/or devices that this product consists
+     * of, such as tablets, capsule, or syringes. Used as a direct link when the item's
+     * packaging is not being recorded (see also
+     * PackagedProductDefinition.package.containedItem.item).
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$comprisedOf
+     * @return static
+     */
+    public function setComprisedOf(FHIRReference ...$comprisedOf): self
+    {
+        if ([] === $comprisedOf) {
+            unset($this->comprisedOf);
+            return $this;
+        }
+        $this->comprisedOf = $comprisedOf;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The ingredients of this medicinal product - when not detailed in other
+     * resources. This is only needed if the ingredients are not specified by incoming
+     * references from the Ingredient resource, or indirectly via incoming
+     * AdministrableProductDefinition, PackagedProductDefinition or
+     * ManufacturedItemDefinition references. In cases where those levels of detail are
+     * not used, the ingredients may be specified directly here as codes.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getIngredient(): array
+    {
+        return $this->ingredient ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept>
+     */
+    public function getIngredientIterator(): iterable
+    {
+        if (!isset($this->ingredient)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->ingredient);
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The ingredients of this medicinal product - when not detailed in other
+     * resources. This is only needed if the ingredients are not specified by incoming
+     * references from the Ingredient resource, or indirectly via incoming
+     * AdministrableProductDefinition, PackagedProductDefinition or
+     * ManufacturedItemDefinition references. In cases where those levels of detail are
+     * not used, the ingredients may be specified directly here as codes.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $ingredient
+     * @return static
+     */
+    public function addIngredient(FHIRCodeableConcept $ingredient): self
+    {
+        if (!isset($this->ingredient)) {
+            $this->ingredient = [];
+        }
+        $this->ingredient[] = $ingredient;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The ingredients of this medicinal product - when not detailed in other
+     * resources. This is only needed if the ingredients are not specified by incoming
+     * references from the Ingredient resource, or indirectly via incoming
+     * AdministrableProductDefinition, PackagedProductDefinition or
+     * ManufacturedItemDefinition references. In cases where those levels of detail are
+     * not used, the ingredients may be specified directly here as codes.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept ...$ingredient
+     * @return static
+     */
+    public function setIngredient(FHIRCodeableConcept ...$ingredient): self
+    {
+        if ([] === $ingredient) {
+            unset($this->ingredient);
+            return $this;
+        }
+        $this->ingredient = $ingredient;
+        return $this;
+    }
+
+    /**
+     * A reference to a resource (by instance), or instead, a reference to a concept
+     * defined in a terminology or ontology (by class).
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Any component of the drug product which is not the chemical entity defined as
+     * the drug substance, or an excipient in the drug product. This includes
+     * process-related impurities and contaminants, product-related impurities
+     * including degradation products.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference>
+     */
+    public function getImpurity(): array
+    {
+        return $this->impurity ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference>
+     */
+    public function getImpurityIterator(): iterable
+    {
+        if (!isset($this->impurity)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->impurity);
+    }
+
+    /**
+     * A reference to a resource (by instance), or instead, a reference to a concept
+     * defined in a terminology or ontology (by class).
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Any component of the drug product which is not the chemical entity defined as
+     * the drug substance, or an excipient in the drug product. This includes
+     * process-related impurities and contaminants, product-related impurities
+     * including degradation products.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference $impurity
+     * @return static
+     */
+    public function addImpurity(FHIRCodeableReference $impurity): self
+    {
+        if (!isset($this->impurity)) {
+            $this->impurity = [];
+        }
+        $this->impurity[] = $impurity;
+        return $this;
+    }
+
+    /**
+     * A reference to a resource (by instance), or instead, a reference to a concept
+     * defined in a terminology or ontology (by class).
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Any component of the drug product which is not the chemical entity defined as
+     * the drug substance, or an excipient in the drug product. This includes
+     * process-related impurities and contaminants, product-related impurities
+     * including degradation products.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableReference ...$impurity
+     * @return static
+     */
+    public function setImpurity(FHIRCodeableReference ...$impurity): self
+    {
+        if ([] === $impurity) {
+            unset($this->impurity);
+            return $this;
+        }
+        $this->impurity = $impurity;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Additional information or supporting documentation about the medicinal product.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getAttachedDocument(): array
+    {
+        return $this->attachedDocument ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getAttachedDocumentIterator(): iterable
+    {
+        if (!isset($this->attachedDocument)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->attachedDocument);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Additional information or supporting documentation about the medicinal product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $attachedDocument
+     * @return static
+     */
+    public function addAttachedDocument(FHIRReference $attachedDocument): self
+    {
+        if (!isset($this->attachedDocument)) {
+            $this->attachedDocument = [];
+        }
+        $this->attachedDocument[] = $attachedDocument;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Additional information or supporting documentation about the medicinal product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$attachedDocument
+     * @return static
+     */
+    public function setAttachedDocument(FHIRReference ...$attachedDocument): self
+    {
+        if ([] === $attachedDocument) {
+            unset($this->attachedDocument);
+            return $this;
+        }
+        $this->attachedDocument = $attachedDocument;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A master file for the medicinal product (e.g. Pharmacovigilance System Master
+     * File). Drug master files (DMFs) are documents submitted to regulatory agencies
+     * to provide confidential detailed information about facilities, processes or
+     * articles used in the manufacturing, processing, packaging and storing of drug
+     * products.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getMasterFile(): array
+    {
+        return $this->masterFile ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getMasterFileIterator(): iterable
+    {
+        if (!isset($this->masterFile)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->masterFile);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A master file for the medicinal product (e.g. Pharmacovigilance System Master
+     * File). Drug master files (DMFs) are documents submitted to regulatory agencies
+     * to provide confidential detailed information about facilities, processes or
+     * articles used in the manufacturing, processing, packaging and storing of drug
+     * products.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $masterFile
+     * @return static
+     */
+    public function addMasterFile(FHIRReference $masterFile): self
+    {
+        if (!isset($this->masterFile)) {
+            $this->masterFile = [];
+        }
+        $this->masterFile[] = $masterFile;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A master file for the medicinal product (e.g. Pharmacovigilance System Master
+     * File). Drug master files (DMFs) are documents submitted to regulatory agencies
+     * to provide confidential detailed information about facilities, processes or
+     * articles used in the manufacturing, processing, packaging and storing of drug
+     * products.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$masterFile
+     * @return static
+     */
+    public function setMasterFile(FHIRReference ...$masterFile): self
+    {
+        if ([] === $masterFile) {
+            unset($this->masterFile);
+            return $this;
+        }
+        $this->masterFile = $masterFile;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A product specific contact, person (in a role), or an organization.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact>
+     */
+    public function getContact(): array
+    {
+        return $this->contact ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact>
+     */
+    public function getContactIterator(): iterable
+    {
+        if (!isset($this->contact)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->contact);
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A product specific contact, person (in a role), or an organization.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact $contact
+     * @return static
+     */
+    public function addContact(FHIRMedicinalProductDefinitionContact $contact): self
+    {
+        if (!isset($this->contact)) {
+            $this->contact = [];
+        }
+        $this->contact[] = $contact;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A product specific contact, person (in a role), or an organization.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionContact ...$contact
+     * @return static
+     */
+    public function setContact(FHIRMedicinalProductDefinitionContact ...$contact): self
+    {
+        if ([] === $contact) {
+            unset($this->contact);
+            return $this;
+        }
+        $this->contact = $contact;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Clinical trials or studies that this product is involved in.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getClinicalTrial(): array
+    {
+        return $this->clinicalTrial ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getClinicalTrialIterator(): iterable
+    {
+        if (!isset($this->clinicalTrial)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->clinicalTrial);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Clinical trials or studies that this product is involved in.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $clinicalTrial
+     * @return static
+     */
+    public function addClinicalTrial(FHIRReference $clinicalTrial): self
+    {
+        if (!isset($this->clinicalTrial)) {
+            $this->clinicalTrial = [];
+        }
+        $this->clinicalTrial[] = $clinicalTrial;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Clinical trials or studies that this product is involved in.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$clinicalTrial
+     * @return static
+     */
+    public function setClinicalTrial(FHIRReference ...$clinicalTrial): self
+    {
+        if ([] === $clinicalTrial) {
+            unset($this->clinicalTrial);
+            return $this;
+        }
+        $this->clinicalTrial = $clinicalTrial;
+        return $this;
+    }
+
+    /**
+     * A reference to a code defined by a terminology system.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A code that this product is known by, usually within some formal terminology,
+     * perhaps assigned by a third party (i.e. not the manufacturer or regulator).
+     * Products (types of medications) tend to be known by identifiers during
+     * development and within regulatory process. However when they are prescribed they
+     * tend to be identified by codes. The same product may be have multiple codes,
+     * applied to it by multiple organizations.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding>
+     */
+    public function getCode(): array
+    {
+        return $this->code ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding>
+     */
+    public function getCodeIterator(): iterable
+    {
+        if (!isset($this->code)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->code);
+    }
+
+    /**
+     * A reference to a code defined by a terminology system.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A code that this product is known by, usually within some formal terminology,
+     * perhaps assigned by a third party (i.e. not the manufacturer or regulator).
+     * Products (types of medications) tend to be known by identifiers during
+     * development and within regulatory process. However when they are prescribed they
+     * tend to be identified by codes. The same product may be have multiple codes,
+     * applied to it by multiple organizations.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding $code
+     * @return static
+     */
+    public function addCode(FHIRCoding $code): self
+    {
+        if (!isset($this->code)) {
+            $this->code = [];
+        }
+        $this->code[] = $code;
+        return $this;
+    }
+
+    /**
+     * A reference to a code defined by a terminology system.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A code that this product is known by, usually within some formal terminology,
+     * perhaps assigned by a third party (i.e. not the manufacturer or regulator).
+     * Products (types of medications) tend to be known by identifiers during
+     * development and within regulatory process. However when they are prescribed they
+     * tend to be identified by codes. The same product may be have multiple codes,
+     * applied to it by multiple organizations.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCoding ...$code
+     * @return static
+     */
+    public function setCode(FHIRCoding ...$code): self
+    {
+        if ([] === $code) {
+            unset($this->code);
+            return $this;
+        }
+        $this->code = $code;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * The product's name, including full name and possibly coded parts.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName>
+     */
+    public function getName(): array
+    {
+        return $this->name ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName>
+     */
+    public function getNameIterator(): iterable
+    {
+        if (!isset($this->name)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->name);
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * The product's name, including full name and possibly coded parts.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName $name
+     * @return static
+     */
+    public function addName(FHIRMedicinalProductDefinitionName $name): self
+    {
+        if (!isset($this->name)) {
+            $this->name = [];
+        }
+        $this->name[] = $name;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * The product's name, including full name and possibly coded parts.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionName ...$name
+     * @return static
+     */
+    public function setName(FHIRMedicinalProductDefinitionName ...$name): self
+    {
+        if ([] === $name) {
+            unset($this->name);
+            return $this;
+        }
+        $this->name = $name;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Reference to another product, e.g. for linking authorised to investigational
+     * product, or a virtual product.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference>
+     */
+    public function getCrossReference(): array
+    {
+        return $this->crossReference ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference>
+     */
+    public function getCrossReferenceIterator(): iterable
+    {
+        if (!isset($this->crossReference)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->crossReference);
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Reference to another product, e.g. for linking authorised to investigational
+     * product, or a virtual product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference $crossReference
+     * @return static
+     */
+    public function addCrossReference(FHIRMedicinalProductDefinitionCrossReference $crossReference): self
+    {
+        if (!isset($this->crossReference)) {
+            $this->crossReference = [];
+        }
+        $this->crossReference[] = $crossReference;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Reference to another product, e.g. for linking authorised to investigational
+     * product, or a virtual product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCrossReference ...$crossReference
+     * @return static
+     */
+    public function setCrossReference(FHIRMedicinalProductDefinitionCrossReference ...$crossReference): self
+    {
+        if ([] === $crossReference) {
+            unset($this->crossReference);
+            return $this;
+        }
+        $this->crossReference = $crossReference;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A manufacturing or administrative process or step associated with (or performed
+     * on) the medicinal product.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation>
+     */
+    public function getOperation(): array
+    {
+        return $this->operation ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation>
+     */
+    public function getOperationIterator(): iterable
+    {
+        if (!isset($this->operation)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->operation);
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A manufacturing or administrative process or step associated with (or performed
+     * on) the medicinal product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation $operation
+     * @return static
+     */
+    public function addOperation(FHIRMedicinalProductDefinitionOperation $operation): self
+    {
+        if (!isset($this->operation)) {
+            $this->operation = [];
+        }
+        $this->operation[] = $operation;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * A manufacturing or administrative process or step associated with (or performed
+     * on) the medicinal product.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionOperation ...$operation
+     * @return static
+     */
+    public function setOperation(FHIRMedicinalProductDefinitionOperation ...$operation): self
+    {
+        if ([] === $operation) {
+            unset($this->operation);
+            return $this;
+        }
+        $this->operation = $operation;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Allows the key product features to be recorded, such as "sugar free", "modified
+     * release", "parallel import".
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic>
+     */
+    public function getCharacteristic(): array
+    {
+        return $this->characteristic ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic>
+     */
+    public function getCharacteristicIterator(): iterable
+    {
+        if (!isset($this->characteristic)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->characteristic);
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Allows the key product features to be recorded, such as "sugar free", "modified
+     * release", "parallel import".
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic $characteristic
+     * @return static
+     */
+    public function addCharacteristic(FHIRMedicinalProductDefinitionCharacteristic $characteristic): self
+    {
+        if (!isset($this->characteristic)) {
+            $this->characteristic = [];
+        }
+        $this->characteristic[] = $characteristic;
+        return $this;
+    }
+
+    /**
+     * A medicinal product, being a substance or combination of substances that is
+     * intended to treat, prevent or diagnose a disease, or to restore, correct or
+     * modify physiological functions by exerting a pharmacological, immunological or
+     * metabolic action. This resource is intended to define and detail such products
+     * and their properties, for uses other than direct patient care (e.g. regulatory
+     * use, or drug catalogs).
+     *
+     * Allows the key product features to be recorded, such as "sugar free", "modified
+     * release", "parallel import".
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMedicinalProductDefinition\FHIRMedicinalProductDefinitionCharacteristic ...$characteristic
+     * @return static
+     */
+    public function setCharacteristic(FHIRMedicinalProductDefinitionCharacteristic ...$characteristic): self
+    {
+        if ([] === $characteristic) {
+            unset($this->characteristic);
+            return $this;
+        }
+        $this->characteristic = $characteristic;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param string|\SimpleXMLElement $element
+     * @param null|\Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMedicinalProductDefinition $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMedicinalProductDefinition
+     * @throws \Exception
+     */
+    public static function xmlUnserialize($element,
+                                          ?\Romeldev\Fhir\Encoding\UnserializeConfig $config = null,
+                                          ?\Romeldev\Fhir\Types\ResourceTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRMedicinalProductDefinition)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getUnserializeConfig();
+        }
+        if (is_string($element)) {
+            $element = new \SimpleXMLElement($element, $config->getLibxmlOpts());
+        }
+        if (null !== ($ns = $element->getNamespaces()[''] ?? null)) {
+            $type->_setSourceXMLNS((string)$ns);
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_ID === $cen) {
+                $type->setId(FHIRId::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_META === $cen) {
+                $type->setMeta(FHIRMeta::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IMPLICIT_RULES === $cen) {
+                $type->setImplicitRules(FHIRUri::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LANGUAGE === $cen) {
+                $type->setLanguage(FHIRCode::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_TEXT === $cen) {
+                $type->setText(FHIRNarrative::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CONTAINED === $cen) {
+                foreach ($ce->children() as $cen) {
+                    /** @var \Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface $cn */
+                    $cn = VersionTypeMap::mustGetContainedTypeClassnameFromXML($cen);
+                    $type->addContained($cn::xmlUnserialize($cen, $config));
+                }
+            } else if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IDENTIFIER === $cen) {
+                $type->addIdentifier(FHIRIdentifier::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_TYPE === $cen) {
+                $type->setType(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DOMAIN === $cen) {
+                $type->setDomain(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_VERSION === $cen) {
+                $type->setVersion(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_STATUS === $cen) {
+                $type->setStatus(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_STATUS_DATE === $cen) {
+                $type->setStatusDate(FHIRDateTime::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DESCRIPTION === $cen) {
+                $type->setDescription(FHIRMarkdown::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_COMBINED_PHARMACEUTICAL_DOSE_FORM === $cen) {
+                $type->setCombinedPharmaceuticalDoseForm(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ROUTE === $cen) {
+                $type->addRoute(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_INDICATION === $cen) {
+                $type->setIndication(FHIRMarkdown::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LEGAL_STATUS_OF_SUPPLY === $cen) {
+                $type->setLegalStatusOfSupply(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ADDITIONAL_MONITORING_INDICATOR === $cen) {
+                $type->setAdditionalMonitoringIndicator(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SPECIAL_MEASURES === $cen) {
+                $type->addSpecialMeasures(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_PEDIATRIC_USE_INDICATOR === $cen) {
+                $type->setPediatricUseIndicator(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CLASSIFICATION === $cen) {
+                $type->addClassification(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MARKETING_STATUS === $cen) {
+                $type->addMarketingStatus(FHIRMarketingStatus::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_PACKAGED_MEDICINAL_PRODUCT === $cen) {
+                $type->addPackagedMedicinalProduct(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_COMPRISED_OF === $cen) {
+                $type->addComprisedOf(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_INGREDIENT === $cen) {
+                $type->addIngredient(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IMPURITY === $cen) {
+                $type->addImpurity(FHIRCodeableReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ATTACHED_DOCUMENT === $cen) {
+                $type->addAttachedDocument(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MASTER_FILE === $cen) {
+                $type->addMasterFile(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CONTACT === $cen) {
+                $type->addContact(FHIRMedicinalProductDefinitionContact::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CLINICAL_TRIAL === $cen) {
+                $type->addClinicalTrial(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CODE === $cen) {
+                $type->addCode(FHIRCoding::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_NAME === $cen) {
+                $type->addName(FHIRMedicinalProductDefinitionName::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CROSS_REFERENCE === $cen) {
+                $type->addCrossReference(FHIRMedicinalProductDefinitionCrossReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_OPERATION === $cen) {
+                $type->addOperation(FHIRMedicinalProductDefinitionOperation::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CHARACTERISTIC === $cen) {
+                $type->addCharacteristic(FHIRMedicinalProductDefinitionCharacteristic::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            if (isset($type->id)) {
+                $type->id->setValue((string)$attributes[self::FIELD_ID]);
+            } else {
+                $type->setId((string)$attributes[self::FIELD_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_IMPLICIT_RULES])) {
+            if (isset($type->implicitRules)) {
+                $type->implicitRules->setValue((string)$attributes[self::FIELD_IMPLICIT_RULES]);
+            } else {
+                $type->setImplicitRules((string)$attributes[self::FIELD_IMPLICIT_RULES]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_IMPLICIT_RULES, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_LANGUAGE])) {
+            if (isset($type->language)) {
+                $type->language->setValue((string)$attributes[self::FIELD_LANGUAGE]);
+            } else {
+                $type->setLanguage((string)$attributes[self::FIELD_LANGUAGE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_LANGUAGE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_VERSION])) {
+            if (isset($type->version)) {
+                $type->version->setValue((string)$attributes[self::FIELD_VERSION]);
+            } else {
+                $type->setVersion((string)$attributes[self::FIELD_VERSION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_VERSION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_STATUS_DATE])) {
+            if (isset($type->statusDate)) {
+                $type->statusDate->setValue((string)$attributes[self::FIELD_STATUS_DATE]);
+            } else {
+                $type->setStatusDate((string)$attributes[self::FIELD_STATUS_DATE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_STATUS_DATE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DESCRIPTION])) {
+            if (isset($type->description)) {
+                $type->description->setValue((string)$attributes[self::FIELD_DESCRIPTION]);
+            } else {
+                $type->setDescription((string)$attributes[self::FIELD_DESCRIPTION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DESCRIPTION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_INDICATION])) {
+            if (isset($type->indication)) {
+                $type->indication->setValue((string)$attributes[self::FIELD_INDICATION]);
+            } else {
+                $type->setIndication((string)$attributes[self::FIELD_INDICATION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_INDICATION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param null|\Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param null|\Romeldev\Fhir\Encoding\SerializeConfig $config
+     * @return \Romeldev\Fhir\Encoding\XMLWriter
+     */
+    public function xmlSerialize(?\Romeldev\Fhir\Encoding\XMLWriter $xw = null,
+                                 ?\Romeldev\Fhir\Encoding\SerializeConfig $config = null): XMLWriter
+    {
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getSerializeConfig();
+        }
+        if (null === $xw) {
+            $xw = new XMLWriter($config);
+        }
+        if (!$xw->isOpen()) {
+            $xw->openMemory();
+        }
+        if (!$xw->isDocStarted()) {
+            $docStarted = true;
+            $xw->startDocument();
+        }
+        if (!$xw->isRootOpen()) {
+            $rootOpened = true;
+            $xw->openRootNode('MedicinalProductDefinition', $this->_getSourceXMLNS());
+        }
+        if (isset($this->version) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_VERSION]) {
+            $xw->writeAttribute(self::FIELD_VERSION, $this->version->_getValueAsString());
+        }
+        if (isset($this->statusDate) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_STATUS_DATE]) {
+            $xw->writeAttribute(self::FIELD_STATUS_DATE, $this->statusDate->_getValueAsString());
+        }
+        if (isset($this->description) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DESCRIPTION]) {
+            $xw->writeAttribute(self::FIELD_DESCRIPTION, $this->description->_getValueAsString());
+        }
+        if (isset($this->indication) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_INDICATION]) {
+            $xw->writeAttribute(self::FIELD_INDICATION, $this->indication->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->identifier)) {
+            foreach ($this->identifier as $v) {
+                $xw->startElement(self::FIELD_IDENTIFIER);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->type)) {
+            $xw->startElement(self::FIELD_TYPE);
+            $this->type->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->domain)) {
+            $xw->startElement(self::FIELD_DOMAIN);
+            $this->domain->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->version)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_VERSION]
+                || $this->version->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_VERSION);
+            $this->version->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_VERSION]);
+            $xw->endElement();
+        }
+        if (isset($this->status)) {
+            $xw->startElement(self::FIELD_STATUS);
+            $this->status->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->statusDate)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_STATUS_DATE]
+                || $this->statusDate->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_STATUS_DATE);
+            $this->statusDate->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_STATUS_DATE]);
+            $xw->endElement();
+        }
+        if (isset($this->description)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DESCRIPTION]
+                || $this->description->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DESCRIPTION);
+            $this->description->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DESCRIPTION]);
+            $xw->endElement();
+        }
+        if (isset($this->combinedPharmaceuticalDoseForm)) {
+            $xw->startElement(self::FIELD_COMBINED_PHARMACEUTICAL_DOSE_FORM);
+            $this->combinedPharmaceuticalDoseForm->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->route)) {
+            foreach ($this->route as $v) {
+                $xw->startElement(self::FIELD_ROUTE);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->indication)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_INDICATION]
+                || $this->indication->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_INDICATION);
+            $this->indication->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_INDICATION]);
+            $xw->endElement();
+        }
+        if (isset($this->legalStatusOfSupply)) {
+            $xw->startElement(self::FIELD_LEGAL_STATUS_OF_SUPPLY);
+            $this->legalStatusOfSupply->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->additionalMonitoringIndicator)) {
+            $xw->startElement(self::FIELD_ADDITIONAL_MONITORING_INDICATOR);
+            $this->additionalMonitoringIndicator->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->specialMeasures)) {
+            foreach ($this->specialMeasures as $v) {
+                $xw->startElement(self::FIELD_SPECIAL_MEASURES);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->pediatricUseIndicator)) {
+            $xw->startElement(self::FIELD_PEDIATRIC_USE_INDICATOR);
+            $this->pediatricUseIndicator->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->classification)) {
+            foreach ($this->classification as $v) {
+                $xw->startElement(self::FIELD_CLASSIFICATION);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->marketingStatus)) {
+            foreach ($this->marketingStatus as $v) {
+                $xw->startElement(self::FIELD_MARKETING_STATUS);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->packagedMedicinalProduct)) {
+            foreach ($this->packagedMedicinalProduct as $v) {
+                $xw->startElement(self::FIELD_PACKAGED_MEDICINAL_PRODUCT);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->comprisedOf)) {
+            foreach ($this->comprisedOf as $v) {
+                $xw->startElement(self::FIELD_COMPRISED_OF);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->ingredient)) {
+            foreach ($this->ingredient as $v) {
+                $xw->startElement(self::FIELD_INGREDIENT);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->impurity)) {
+            foreach ($this->impurity as $v) {
+                $xw->startElement(self::FIELD_IMPURITY);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->attachedDocument)) {
+            foreach ($this->attachedDocument as $v) {
+                $xw->startElement(self::FIELD_ATTACHED_DOCUMENT);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->masterFile)) {
+            foreach ($this->masterFile as $v) {
+                $xw->startElement(self::FIELD_MASTER_FILE);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->contact)) {
+            foreach ($this->contact as $v) {
+                $xw->startElement(self::FIELD_CONTACT);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->clinicalTrial)) {
+            foreach ($this->clinicalTrial as $v) {
+                $xw->startElement(self::FIELD_CLINICAL_TRIAL);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->code)) {
+            foreach ($this->code as $v) {
+                $xw->startElement(self::FIELD_CODE);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->name)) {
+            foreach ($this->name as $v) {
+                $xw->startElement(self::FIELD_NAME);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->crossReference)) {
+            foreach ($this->crossReference as $v) {
+                $xw->startElement(self::FIELD_CROSS_REFERENCE);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->operation)) {
+            foreach ($this->operation as $v) {
+                $xw->startElement(self::FIELD_OPERATION);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->characteristic)) {
+            foreach ($this->characteristic as $v) {
+                $xw->startElement(self::FIELD_CHARACTERISTIC);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if ($rootOpened ?? false) {
+            $xw->endElement();
+        }
+        if ($docStarted ?? false) {
+            $xw->endDocument();
+        }
+        return $xw;
+    }
+
+    /**
+     * @param string|\stdClass $decoded
+     * @param null|\Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMedicinalProductDefinition $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMedicinalProductDefinition
+     * @throws \Exception
+     */
+    public static function jsonUnserialize($decoded,
+                                           ?\Romeldev\Fhir\Encoding\UnserializeConfig $config = null,
+                                           ?\Romeldev\Fhir\Types\ResourceTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRMedicinalProductDefinition)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getUnserializeConfig();
+        }
+        if (is_string($decoded)) {
+            $decoded = json_decode($decoded,
+                                false,
+                                $config->getJSONDecodeMaxDepth(),
+                                $config->getJSONDecodeOpts());
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->identifier) || property_exists($decoded, self::FIELD_IDENTIFIER)) {
+            if (is_object($decoded->identifier)) {
+                $vals = [$decoded->identifier];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_IDENTIFIER, true);
+            } else {
+                $vals = $decoded->identifier;
+            }
+            foreach($vals as $v) {
+                $type->addIdentifier(FHIRIdentifier::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->type) || property_exists($decoded, self::FIELD_TYPE)) {
+            if (is_array($decoded->type)) {
+                $type->setType(FHIRCodeableConcept::jsonUnserialize(reset($decoded->type), $config));
+            } else {
+                $type->setType(FHIRCodeableConcept::jsonUnserialize($decoded->type, $config));
+            }
+        }
+        if (isset($decoded->domain) || property_exists($decoded, self::FIELD_DOMAIN)) {
+            if (is_array($decoded->domain)) {
+                $type->setDomain(FHIRCodeableConcept::jsonUnserialize(reset($decoded->domain), $config));
+            } else {
+                $type->setDomain(FHIRCodeableConcept::jsonUnserialize($decoded->domain, $config));
+            }
+        }
+        if (isset($decoded->version)
+            || isset($decoded->_version)
+            || property_exists($decoded, self::FIELD_VERSION)
+            || property_exists($decoded, self::FIELD_VERSION_EXT)) {
+            $v = $decoded->_version ?? new \stdClass();
+            $v->value = $decoded->version ?? null;
+            $type->setVersion(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->status) || property_exists($decoded, self::FIELD_STATUS)) {
+            if (is_array($decoded->status)) {
+                $type->setStatus(FHIRCodeableConcept::jsonUnserialize(reset($decoded->status), $config));
+            } else {
+                $type->setStatus(FHIRCodeableConcept::jsonUnserialize($decoded->status, $config));
+            }
+        }
+        if (isset($decoded->statusDate)
+            || isset($decoded->_statusDate)
+            || property_exists($decoded, self::FIELD_STATUS_DATE)
+            || property_exists($decoded, self::FIELD_STATUS_DATE_EXT)) {
+            $v = $decoded->_statusDate ?? new \stdClass();
+            $v->value = $decoded->statusDate ?? null;
+            $type->setStatusDate(FHIRDateTime::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->description)
+            || isset($decoded->_description)
+            || property_exists($decoded, self::FIELD_DESCRIPTION)
+            || property_exists($decoded, self::FIELD_DESCRIPTION_EXT)) {
+            $v = $decoded->_description ?? new \stdClass();
+            $v->value = $decoded->description ?? null;
+            $type->setDescription(FHIRMarkdown::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->combinedPharmaceuticalDoseForm) || property_exists($decoded, self::FIELD_COMBINED_PHARMACEUTICAL_DOSE_FORM)) {
+            if (is_array($decoded->combinedPharmaceuticalDoseForm)) {
+                $type->setCombinedPharmaceuticalDoseForm(FHIRCodeableConcept::jsonUnserialize(reset($decoded->combinedPharmaceuticalDoseForm), $config));
+            } else {
+                $type->setCombinedPharmaceuticalDoseForm(FHIRCodeableConcept::jsonUnserialize($decoded->combinedPharmaceuticalDoseForm, $config));
+            }
+        }
+        if (isset($decoded->route) || property_exists($decoded, self::FIELD_ROUTE)) {
+            if (is_object($decoded->route)) {
+                $vals = [$decoded->route];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_ROUTE, true);
+            } else {
+                $vals = $decoded->route;
+            }
+            foreach($vals as $v) {
+                $type->addRoute(FHIRCodeableConcept::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->indication)
+            || isset($decoded->_indication)
+            || property_exists($decoded, self::FIELD_INDICATION)
+            || property_exists($decoded, self::FIELD_INDICATION_EXT)) {
+            $v = $decoded->_indication ?? new \stdClass();
+            $v->value = $decoded->indication ?? null;
+            $type->setIndication(FHIRMarkdown::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->legalStatusOfSupply) || property_exists($decoded, self::FIELD_LEGAL_STATUS_OF_SUPPLY)) {
+            if (is_array($decoded->legalStatusOfSupply)) {
+                $type->setLegalStatusOfSupply(FHIRCodeableConcept::jsonUnserialize(reset($decoded->legalStatusOfSupply), $config));
+            } else {
+                $type->setLegalStatusOfSupply(FHIRCodeableConcept::jsonUnserialize($decoded->legalStatusOfSupply, $config));
+            }
+        }
+        if (isset($decoded->additionalMonitoringIndicator) || property_exists($decoded, self::FIELD_ADDITIONAL_MONITORING_INDICATOR)) {
+            if (is_array($decoded->additionalMonitoringIndicator)) {
+                $type->setAdditionalMonitoringIndicator(FHIRCodeableConcept::jsonUnserialize(reset($decoded->additionalMonitoringIndicator), $config));
+            } else {
+                $type->setAdditionalMonitoringIndicator(FHIRCodeableConcept::jsonUnserialize($decoded->additionalMonitoringIndicator, $config));
+            }
+        }
+        if (isset($decoded->specialMeasures) || property_exists($decoded, self::FIELD_SPECIAL_MEASURES)) {
+            if (is_object($decoded->specialMeasures)) {
+                $vals = [$decoded->specialMeasures];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_SPECIAL_MEASURES, true);
+            } else {
+                $vals = $decoded->specialMeasures;
+            }
+            foreach($vals as $v) {
+                $type->addSpecialMeasures(FHIRCodeableConcept::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->pediatricUseIndicator) || property_exists($decoded, self::FIELD_PEDIATRIC_USE_INDICATOR)) {
+            if (is_array($decoded->pediatricUseIndicator)) {
+                $type->setPediatricUseIndicator(FHIRCodeableConcept::jsonUnserialize(reset($decoded->pediatricUseIndicator), $config));
+            } else {
+                $type->setPediatricUseIndicator(FHIRCodeableConcept::jsonUnserialize($decoded->pediatricUseIndicator, $config));
+            }
+        }
+        if (isset($decoded->classification) || property_exists($decoded, self::FIELD_CLASSIFICATION)) {
+            if (is_object($decoded->classification)) {
+                $vals = [$decoded->classification];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CLASSIFICATION, true);
+            } else {
+                $vals = $decoded->classification;
+            }
+            foreach($vals as $v) {
+                $type->addClassification(FHIRCodeableConcept::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->marketingStatus) || property_exists($decoded, self::FIELD_MARKETING_STATUS)) {
+            if (is_object($decoded->marketingStatus)) {
+                $vals = [$decoded->marketingStatus];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_MARKETING_STATUS, true);
+            } else {
+                $vals = $decoded->marketingStatus;
+            }
+            foreach($vals as $v) {
+                $type->addMarketingStatus(FHIRMarketingStatus::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->packagedMedicinalProduct) || property_exists($decoded, self::FIELD_PACKAGED_MEDICINAL_PRODUCT)) {
+            if (is_object($decoded->packagedMedicinalProduct)) {
+                $vals = [$decoded->packagedMedicinalProduct];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_PACKAGED_MEDICINAL_PRODUCT, true);
+            } else {
+                $vals = $decoded->packagedMedicinalProduct;
+            }
+            foreach($vals as $v) {
+                $type->addPackagedMedicinalProduct(FHIRCodeableConcept::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->comprisedOf) || property_exists($decoded, self::FIELD_COMPRISED_OF)) {
+            if (is_object($decoded->comprisedOf)) {
+                $vals = [$decoded->comprisedOf];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_COMPRISED_OF, true);
+            } else {
+                $vals = $decoded->comprisedOf;
+            }
+            foreach($vals as $v) {
+                $type->addComprisedOf(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->ingredient) || property_exists($decoded, self::FIELD_INGREDIENT)) {
+            if (is_object($decoded->ingredient)) {
+                $vals = [$decoded->ingredient];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_INGREDIENT, true);
+            } else {
+                $vals = $decoded->ingredient;
+            }
+            foreach($vals as $v) {
+                $type->addIngredient(FHIRCodeableConcept::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->impurity) || property_exists($decoded, self::FIELD_IMPURITY)) {
+            if (is_object($decoded->impurity)) {
+                $vals = [$decoded->impurity];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_IMPURITY, true);
+            } else {
+                $vals = $decoded->impurity;
+            }
+            foreach($vals as $v) {
+                $type->addImpurity(FHIRCodeableReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->attachedDocument) || property_exists($decoded, self::FIELD_ATTACHED_DOCUMENT)) {
+            if (is_object($decoded->attachedDocument)) {
+                $vals = [$decoded->attachedDocument];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_ATTACHED_DOCUMENT, true);
+            } else {
+                $vals = $decoded->attachedDocument;
+            }
+            foreach($vals as $v) {
+                $type->addAttachedDocument(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->masterFile) || property_exists($decoded, self::FIELD_MASTER_FILE)) {
+            if (is_object($decoded->masterFile)) {
+                $vals = [$decoded->masterFile];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_MASTER_FILE, true);
+            } else {
+                $vals = $decoded->masterFile;
+            }
+            foreach($vals as $v) {
+                $type->addMasterFile(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->contact) || property_exists($decoded, self::FIELD_CONTACT)) {
+            if (is_object($decoded->contact)) {
+                $vals = [$decoded->contact];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CONTACT, true);
+            } else {
+                $vals = $decoded->contact;
+            }
+            foreach($vals as $v) {
+                $type->addContact(FHIRMedicinalProductDefinitionContact::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->clinicalTrial) || property_exists($decoded, self::FIELD_CLINICAL_TRIAL)) {
+            if (is_object($decoded->clinicalTrial)) {
+                $vals = [$decoded->clinicalTrial];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CLINICAL_TRIAL, true);
+            } else {
+                $vals = $decoded->clinicalTrial;
+            }
+            foreach($vals as $v) {
+                $type->addClinicalTrial(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->code) || property_exists($decoded, self::FIELD_CODE)) {
+            if (is_object($decoded->code)) {
+                $vals = [$decoded->code];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CODE, true);
+            } else {
+                $vals = $decoded->code;
+            }
+            foreach($vals as $v) {
+                $type->addCode(FHIRCoding::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->name) || property_exists($decoded, self::FIELD_NAME)) {
+            if (is_object($decoded->name)) {
+                $vals = [$decoded->name];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_NAME, true);
+            } else {
+                $vals = $decoded->name;
+            }
+            foreach($vals as $v) {
+                $type->addName(FHIRMedicinalProductDefinitionName::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->crossReference) || property_exists($decoded, self::FIELD_CROSS_REFERENCE)) {
+            if (is_object($decoded->crossReference)) {
+                $vals = [$decoded->crossReference];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CROSS_REFERENCE, true);
+            } else {
+                $vals = $decoded->crossReference;
+            }
+            foreach($vals as $v) {
+                $type->addCrossReference(FHIRMedicinalProductDefinitionCrossReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->operation) || property_exists($decoded, self::FIELD_OPERATION)) {
+            if (is_object($decoded->operation)) {
+                $vals = [$decoded->operation];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_OPERATION, true);
+            } else {
+                $vals = $decoded->operation;
+            }
+            foreach($vals as $v) {
+                $type->addOperation(FHIRMedicinalProductDefinitionOperation::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->characteristic) || property_exists($decoded, self::FIELD_CHARACTERISTIC)) {
+            if (is_object($decoded->characteristic)) {
+                $vals = [$decoded->characteristic];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_CHARACTERISTIC, true);
+            } else {
+                $vals = $decoded->characteristic;
+            }
+            foreach($vals as $v) {
+                $type->addCharacteristic(FHIRMedicinalProductDefinitionCharacteristic::jsonUnserialize($v, $config));
+            }
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->identifier) && [] !== $this->identifier) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_IDENTIFIER) && 1 === count($this->identifier)) {
+                $out->identifier = $this->identifier[0];
+            } else {
+                $out->identifier = $this->identifier;
+            }
+        }
+        if (isset($this->type)) {
+            $out->type = $this->type;
+        }
+        if (isset($this->domain)) {
+            $out->domain = $this->domain;
+        }
+        if (isset($this->version)) {
+            if (null !== ($val = $this->version->getValue())) {
+                $out->version = $val;
+            }
+            if ($this->version->_nonValueFieldDefined()) {
+                $ext = $this->version->jsonSerialize();
+                unset($ext->value);
+                $out->_version = $ext;
+            }
+        }
+        if (isset($this->status)) {
+            $out->status = $this->status;
+        }
+        if (isset($this->statusDate)) {
+            if (null !== ($val = $this->statusDate->getValue())) {
+                $out->statusDate = $val;
+            }
+            if ($this->statusDate->_nonValueFieldDefined()) {
+                $ext = $this->statusDate->jsonSerialize();
+                unset($ext->value);
+                $out->_statusDate = $ext;
+            }
+        }
+        if (isset($this->description)) {
+            if (null !== ($val = $this->description->getValue())) {
+                $out->description = $val;
+            }
+            if ($this->description->_nonValueFieldDefined()) {
+                $ext = $this->description->jsonSerialize();
+                unset($ext->value);
+                $out->_description = $ext;
+            }
+        }
+        if (isset($this->combinedPharmaceuticalDoseForm)) {
+            $out->combinedPharmaceuticalDoseForm = $this->combinedPharmaceuticalDoseForm;
+        }
+        if (isset($this->route) && [] !== $this->route) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_ROUTE) && 1 === count($this->route)) {
+                $out->route = $this->route[0];
+            } else {
+                $out->route = $this->route;
+            }
+        }
+        if (isset($this->indication)) {
+            if (null !== ($val = $this->indication->getValue())) {
+                $out->indication = $val;
+            }
+            if ($this->indication->_nonValueFieldDefined()) {
+                $ext = $this->indication->jsonSerialize();
+                unset($ext->value);
+                $out->_indication = $ext;
+            }
+        }
+        if (isset($this->legalStatusOfSupply)) {
+            $out->legalStatusOfSupply = $this->legalStatusOfSupply;
+        }
+        if (isset($this->additionalMonitoringIndicator)) {
+            $out->additionalMonitoringIndicator = $this->additionalMonitoringIndicator;
+        }
+        if (isset($this->specialMeasures) && [] !== $this->specialMeasures) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_SPECIAL_MEASURES) && 1 === count($this->specialMeasures)) {
+                $out->specialMeasures = $this->specialMeasures[0];
+            } else {
+                $out->specialMeasures = $this->specialMeasures;
+            }
+        }
+        if (isset($this->pediatricUseIndicator)) {
+            $out->pediatricUseIndicator = $this->pediatricUseIndicator;
+        }
+        if (isset($this->classification) && [] !== $this->classification) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CLASSIFICATION) && 1 === count($this->classification)) {
+                $out->classification = $this->classification[0];
+            } else {
+                $out->classification = $this->classification;
+            }
+        }
+        if (isset($this->marketingStatus) && [] !== $this->marketingStatus) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_MARKETING_STATUS) && 1 === count($this->marketingStatus)) {
+                $out->marketingStatus = $this->marketingStatus[0];
+            } else {
+                $out->marketingStatus = $this->marketingStatus;
+            }
+        }
+        if (isset($this->packagedMedicinalProduct) && [] !== $this->packagedMedicinalProduct) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_PACKAGED_MEDICINAL_PRODUCT) && 1 === count($this->packagedMedicinalProduct)) {
+                $out->packagedMedicinalProduct = $this->packagedMedicinalProduct[0];
+            } else {
+                $out->packagedMedicinalProduct = $this->packagedMedicinalProduct;
+            }
+        }
+        if (isset($this->comprisedOf) && [] !== $this->comprisedOf) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_COMPRISED_OF) && 1 === count($this->comprisedOf)) {
+                $out->comprisedOf = $this->comprisedOf[0];
+            } else {
+                $out->comprisedOf = $this->comprisedOf;
+            }
+        }
+        if (isset($this->ingredient) && [] !== $this->ingredient) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_INGREDIENT) && 1 === count($this->ingredient)) {
+                $out->ingredient = $this->ingredient[0];
+            } else {
+                $out->ingredient = $this->ingredient;
+            }
+        }
+        if (isset($this->impurity) && [] !== $this->impurity) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_IMPURITY) && 1 === count($this->impurity)) {
+                $out->impurity = $this->impurity[0];
+            } else {
+                $out->impurity = $this->impurity;
+            }
+        }
+        if (isset($this->attachedDocument) && [] !== $this->attachedDocument) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_ATTACHED_DOCUMENT) && 1 === count($this->attachedDocument)) {
+                $out->attachedDocument = $this->attachedDocument[0];
+            } else {
+                $out->attachedDocument = $this->attachedDocument;
+            }
+        }
+        if (isset($this->masterFile) && [] !== $this->masterFile) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_MASTER_FILE) && 1 === count($this->masterFile)) {
+                $out->masterFile = $this->masterFile[0];
+            } else {
+                $out->masterFile = $this->masterFile;
+            }
+        }
+        if (isset($this->contact) && [] !== $this->contact) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CONTACT) && 1 === count($this->contact)) {
+                $out->contact = $this->contact[0];
+            } else {
+                $out->contact = $this->contact;
+            }
+        }
+        if (isset($this->clinicalTrial) && [] !== $this->clinicalTrial) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CLINICAL_TRIAL) && 1 === count($this->clinicalTrial)) {
+                $out->clinicalTrial = $this->clinicalTrial[0];
+            } else {
+                $out->clinicalTrial = $this->clinicalTrial;
+            }
+        }
+        if (isset($this->code) && [] !== $this->code) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CODE) && 1 === count($this->code)) {
+                $out->code = $this->code[0];
+            } else {
+                $out->code = $this->code;
+            }
+        }
+        if (isset($this->name) && [] !== $this->name) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_NAME) && 1 === count($this->name)) {
+                $out->name = $this->name[0];
+            } else {
+                $out->name = $this->name;
+            }
+        }
+        if (isset($this->crossReference) && [] !== $this->crossReference) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CROSS_REFERENCE) && 1 === count($this->crossReference)) {
+                $out->crossReference = $this->crossReference[0];
+            } else {
+                $out->crossReference = $this->crossReference;
+            }
+        }
+        if (isset($this->operation) && [] !== $this->operation) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_OPERATION) && 1 === count($this->operation)) {
+                $out->operation = $this->operation[0];
+            } else {
+                $out->operation = $this->operation;
+            }
+        }
+        if (isset($this->characteristic) && [] !== $this->characteristic) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_CHARACTERISTIC) && 1 === count($this->characteristic)) {
+                $out->characteristic = $this->characteristic[0];
+            } else {
+                $out->characteristic = $this->characteristic;
+            }
+        }
+        $out->resourceType = $this->_getResourceType();
+        return $out;
+    }
+}

@@ -1,0 +1,554 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRSubscriptionTopic;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Constants;
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\Types\ElementTypeInterface;
+use Romeldev\Fhir\Validation\Rules\MinOccursRule;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri;
+use Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+
+/**
+ * Describes a stream of resource state changes or events and annotated with labels
+ * useful to filter projections from this topic.
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRSubscriptionTopicEventTrigger extends FHIRBackboneElement
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_SUBSCRIPTION_TOPIC_DOT_EVENT_TRIGGER;
+
+    /* class_default.php:56 */
+    public const FIELD_DESCRIPTION = 'description';
+    public const FIELD_DESCRIPTION_EXT = '_description';
+    public const FIELD_EVENT = 'event';
+    public const FIELD_RESOURCE = 'resource';
+    public const FIELD_RESOURCE_EXT = '_resource';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+        self::FIELD_EVENT => [
+            MinOccursRule::NAME => 1,
+        ],
+        self::FIELD_RESOURCE => [
+            MinOccursRule::NAME => 1,
+        ],
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_DESCRIPTION => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_RESOURCE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of an event to trigger a notification for the
+     * SubscriptionTopic - for example, "Patient Admission, as defined in HL7v2 via
+     * message ADT^A01". Multiple values are considered OR joined (e.g., matching any
+     * single event listed).
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown 
+     */
+    protected FHIRMarkdown $description;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A well-defined event which can be used to trigger notifications from the
+     * SubscriptionTopic.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $event;
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * URL of the Resource that is the focus type used in this event trigger. Relative
+     * URLs are relative to the StructureDefinition root of the implemented FHIR
+     * version (e.g., http://hl7.org/fhir/StructureDefinition). For example, "Patient"
+     * maps to http://hl7.org/fhir/StructureDefinition/Patient. For more information,
+     * see <a
+     * href="elementdefinition-definitions.html#ElementDefinition.type.code">ElementDefinition.type.code</a>.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri 
+     */
+    protected FHIRUri $resource;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRSubscriptionTopicEventTrigger Constructor
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive $id
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $event
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $resource
+     * @param null|string[] $fhirComments
+     */
+    public function __construct(?iterable $extension = null,
+                                $id = null,
+                                ?iterable $modifierExtension = null,
+                                $description = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $event = null,
+                                $resource = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($extension,
+                            $id,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $description) {
+            $this->setDescription($description);
+        }
+        if (null !== $event) {
+            $this->setEvent($event);
+        }
+        if (null !== $resource) {
+            $this->setResource($resource);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of an event to trigger a notification for the
+     * SubscriptionTopic - for example, "Patient Admission, as defined in HL7v2 via
+     * message ADT^A01". Multiple values are considered OR joined (e.g., matching any
+     * single event listed).
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+     */
+    public function getDescription(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown
+    {
+        return $this->description ?? null;
+    }
+
+    /**
+     * A string that may contain Github Flavored Markdown syntax for optional
+     * processing by a mark down presentation engine
+     * Systems are not required to have markdown support, so the text should be
+     * readable without markdown processing. The markdown syntax is GFM - see
+     * https://github.github.com/gfm/
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The human readable description of an event to trigger a notification for the
+     * SubscriptionTopic - for example, "Patient Admission, as defined in HL7v2 via
+     * message ADT^A01". Multiple values are considered OR joined (e.g., matching any
+     * single event listed).
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRMarkdownPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMarkdown $description
+     * @return static
+     */
+    public function setDescription($description): self
+    {
+        if (null === $description) {
+            unset($this->description);
+            return $this;
+        }
+        if (!($description instanceof FHIRMarkdown)) {
+            $description = new FHIRMarkdown(null, null, $description);
+        }
+        $this->description = $description;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A well-defined event which can be used to trigger notifications from the
+     * SubscriptionTopic.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getEvent(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->event ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A well-defined event which can be used to trigger notifications from the
+     * SubscriptionTopic.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $event
+     * @return static
+     */
+    public function setEvent(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $event): self
+    {
+        if (null === $event) {
+            unset($this->event);
+            return $this;
+        }
+        $this->event = $event;
+        return $this;
+    }
+
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * URL of the Resource that is the focus type used in this event trigger. Relative
+     * URLs are relative to the StructureDefinition root of the implemented FHIR
+     * version (e.g., http://hl7.org/fhir/StructureDefinition). For example, "Patient"
+     * maps to http://hl7.org/fhir/StructureDefinition/Patient. For more information,
+     * see <a
+     * href="elementdefinition-definitions.html#ElementDefinition.type.code">ElementDefinition.type.code</a>.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri
+     */
+    public function getResource(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri
+    {
+        return $this->resource ?? null;
+    }
+
+    /**
+     * String of characters used to identify a name or a resource
+     * see http://en.wikipedia.org/wiki/Uniform_resource_identifier
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * URL of the Resource that is the focus type used in this event trigger. Relative
+     * URLs are relative to the StructureDefinition root of the implemented FHIR
+     * version (e.g., http://hl7.org/fhir/StructureDefinition). For example, "Patient"
+     * maps to http://hl7.org/fhir/StructureDefinition/Patient. For more information,
+     * see <a
+     * href="elementdefinition-definitions.html#ElementDefinition.type.code">ElementDefinition.type.code</a>.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $resource
+     * @return static
+     */
+    public function setResource($resource): self
+    {
+        if (null === $resource) {
+            unset($this->resource);
+            return $this;
+        }
+        if (!($resource instanceof FHIRUri)) {
+            $resource = new FHIRUri(null, null, $resource);
+        }
+        $this->resource = $resource;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param \SimpleXMLElement $element
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRSubscriptionTopic\FHIRSubscriptionTopicEventTrigger $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRSubscriptionTopic\FHIRSubscriptionTopicEventTrigger
+     * @throws \Exception
+     */
+    public static function xmlUnserialize(\SimpleXMLElement $element,
+                                          UnserializeConfig $config,
+                                          ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRSubscriptionTopicEventTrigger)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ID === $cen) {
+                $va = $ce->attributes()[FHIRStringPrimitive::FIELD_VALUE] ?? null;
+                if (null !== $va) {
+                    $type->setId((string)$va);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_ATTRIBUTE);
+                } else {
+                    $type->setId((string)$ce);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_VALUE);
+                }
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DESCRIPTION === $cen) {
+                $type->setDescription(FHIRMarkdown::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_EVENT === $cen) {
+                $type->setEvent(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_RESOURCE === $cen) {
+                $type->setResource(FHIRUri::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            $type->setId((string)$attributes[self::FIELD_ID]);
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DESCRIPTION])) {
+            if (isset($type->description)) {
+                $type->description->setValue((string)$attributes[self::FIELD_DESCRIPTION]);
+            } else {
+                $type->setDescription((string)$attributes[self::FIELD_DESCRIPTION]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DESCRIPTION, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_RESOURCE])) {
+            if (isset($type->resource)) {
+                $type->resource->setValue((string)$attributes[self::FIELD_RESOURCE]);
+            } else {
+                $type->setResource((string)$attributes[self::FIELD_RESOURCE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_RESOURCE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param \Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param \Romeldev\Fhir\Encoding\SerializeConfig $config
+     */
+    public function xmlSerialize(XMLWriter $xw,
+                                 SerializeConfig $config): void
+    {
+        if (isset($this->description) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DESCRIPTION]) {
+            $xw->writeAttribute(self::FIELD_DESCRIPTION, $this->description->_getValueAsString());
+        }
+        if (isset($this->resource) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_RESOURCE]) {
+            $xw->writeAttribute(self::FIELD_RESOURCE, $this->resource->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->description)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DESCRIPTION]
+                || $this->description->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DESCRIPTION);
+            $this->description->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DESCRIPTION]);
+            $xw->endElement();
+        }
+        if (isset($this->event)) {
+            $xw->startElement(self::FIELD_EVENT);
+            $this->event->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->resource)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_RESOURCE]
+                || $this->resource->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_RESOURCE);
+            $this->resource->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_RESOURCE]);
+            $xw->endElement();
+        }
+    }
+
+    /**
+     * @param \stdClass $decoded
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRSubscriptionTopic\FHIRSubscriptionTopicEventTrigger $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRSubscriptionTopic\FHIRSubscriptionTopicEventTrigger
+     * @throws \Exception
+     */
+    public static function jsonUnserialize(\stdClass $decoded,
+                                           UnserializeConfig $config,
+                                           ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRSubscriptionTopicEventTrigger)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->description)
+            || isset($decoded->_description)
+            || property_exists($decoded, self::FIELD_DESCRIPTION)
+            || property_exists($decoded, self::FIELD_DESCRIPTION_EXT)) {
+            $v = $decoded->_description ?? new \stdClass();
+            $v->value = $decoded->description ?? null;
+            $type->setDescription(FHIRMarkdown::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->event) || property_exists($decoded, self::FIELD_EVENT)) {
+            if (is_array($decoded->event)) {
+                $type->setEvent(FHIRCodeableConcept::jsonUnserialize(reset($decoded->event), $config));
+            } else {
+                $type->setEvent(FHIRCodeableConcept::jsonUnserialize($decoded->event, $config));
+            }
+        }
+        if (isset($decoded->resource)
+            || isset($decoded->_resource)
+            || property_exists($decoded, self::FIELD_RESOURCE)
+            || property_exists($decoded, self::FIELD_RESOURCE_EXT)) {
+            $v = $decoded->_resource ?? new \stdClass();
+            $v->value = $decoded->resource ?? null;
+            $type->setResource(FHIRUri::jsonUnserialize($v, $config));
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->description)) {
+            if (null !== ($val = $this->description->getValue())) {
+                $out->description = $val;
+            }
+            if ($this->description->_nonValueFieldDefined()) {
+                $ext = $this->description->jsonSerialize();
+                unset($ext->value);
+                $out->_description = $ext;
+            }
+        }
+        if (isset($this->event)) {
+            $out->event = $this->event;
+        }
+        if (isset($this->resource)) {
+            if (null !== ($val = $this->resource->getValue())) {
+                $out->resource = $val;
+            }
+            if ($this->resource->_nonValueFieldDefined()) {
+                $ext = $this->resource->jsonSerialize();
+                unset($ext->value);
+                $out->_resource = $ext;
+            }
+        }
+        return $out;
+    }
+}

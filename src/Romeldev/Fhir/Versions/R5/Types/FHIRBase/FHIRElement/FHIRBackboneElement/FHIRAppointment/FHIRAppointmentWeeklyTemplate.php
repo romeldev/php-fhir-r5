@@ -1,0 +1,983 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRAppointment;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\Types\ElementTypeInterface;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRPositiveIntPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+
+/**
+ * A booking of a healthcare event among patient(s), practitioner(s), related
+ * person(s) and/or device(s) for a specific date/time. This may result in one or
+ * more Encounter(s).
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRAppointmentWeeklyTemplate extends FHIRBackboneElement
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_APPOINTMENT_DOT_WEEKLY_TEMPLATE;
+
+    /* class_default.php:56 */
+    public const FIELD_MONDAY = 'monday';
+    public const FIELD_MONDAY_EXT = '_monday';
+    public const FIELD_TUESDAY = 'tuesday';
+    public const FIELD_TUESDAY_EXT = '_tuesday';
+    public const FIELD_WEDNESDAY = 'wednesday';
+    public const FIELD_WEDNESDAY_EXT = '_wednesday';
+    public const FIELD_THURSDAY = 'thursday';
+    public const FIELD_THURSDAY_EXT = '_thursday';
+    public const FIELD_FRIDAY = 'friday';
+    public const FIELD_FRIDAY_EXT = '_friday';
+    public const FIELD_SATURDAY = 'saturday';
+    public const FIELD_SATURDAY_EXT = '_saturday';
+    public const FIELD_SUNDAY = 'sunday';
+    public const FIELD_SUNDAY_EXT = '_sunday';
+    public const FIELD_WEEK_INTERVAL = 'weekInterval';
+    public const FIELD_WEEK_INTERVAL_EXT = '_weekInterval';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_MONDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_TUESDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_WEDNESDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_THURSDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_FRIDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_SATURDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_SUNDAY => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_WEEK_INTERVAL => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Mondays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $monday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Tuesdays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $tuesday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Wednesdays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $wednesday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Thursdays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $thursday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Fridays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $friday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Saturdays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $saturday;
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Sundays.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean 
+     */
+    protected FHIRBoolean $sunday;
+    /**
+     * An integer with a value that is positive (e.g. >0)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The interval defines if the recurrence is every nth week. The default is every
+     * week, so it is expected that this value will be 2 or more. e.g. For recurring
+     * every second week this interval would be 2, or every third week the interval
+     * would be 3.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt 
+     */
+    protected FHIRPositiveInt $weekInterval;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRAppointmentWeeklyTemplate Constructor
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive $id
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $monday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $tuesday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $wednesday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $thursday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $friday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $saturday
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $sunday
+     * @param null|string|float|\Romeldev\Fhir\Versions\R5\Types\FHIRPositiveIntPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt $weekInterval
+     * @param null|string[] $fhirComments
+     */
+    public function __construct(?iterable $extension = null,
+                                $id = null,
+                                ?iterable $modifierExtension = null,
+                                $monday = null,
+                                $tuesday = null,
+                                $wednesday = null,
+                                $thursday = null,
+                                $friday = null,
+                                $saturday = null,
+                                $sunday = null,
+                                $weekInterval = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($extension,
+                            $id,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $monday) {
+            $this->setMonday($monday);
+        }
+        if (null !== $tuesday) {
+            $this->setTuesday($tuesday);
+        }
+        if (null !== $wednesday) {
+            $this->setWednesday($wednesday);
+        }
+        if (null !== $thursday) {
+            $this->setThursday($thursday);
+        }
+        if (null !== $friday) {
+            $this->setFriday($friday);
+        }
+        if (null !== $saturday) {
+            $this->setSaturday($saturday);
+        }
+        if (null !== $sunday) {
+            $this->setSunday($sunday);
+        }
+        if (null !== $weekInterval) {
+            $this->setWeekInterval($weekInterval);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Mondays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getMonday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->monday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Mondays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $monday
+     * @return static
+     */
+    public function setMonday($monday): self
+    {
+        if (null === $monday) {
+            unset($this->monday);
+            return $this;
+        }
+        if (!($monday instanceof FHIRBoolean)) {
+            $monday = new FHIRBoolean(null, null, $monday);
+        }
+        $this->monday = $monday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Tuesdays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getTuesday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->tuesday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Tuesdays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $tuesday
+     * @return static
+     */
+    public function setTuesday($tuesday): self
+    {
+        if (null === $tuesday) {
+            unset($this->tuesday);
+            return $this;
+        }
+        if (!($tuesday instanceof FHIRBoolean)) {
+            $tuesday = new FHIRBoolean(null, null, $tuesday);
+        }
+        $this->tuesday = $tuesday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Wednesdays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getWednesday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->wednesday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Wednesdays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $wednesday
+     * @return static
+     */
+    public function setWednesday($wednesday): self
+    {
+        if (null === $wednesday) {
+            unset($this->wednesday);
+            return $this;
+        }
+        if (!($wednesday instanceof FHIRBoolean)) {
+            $wednesday = new FHIRBoolean(null, null, $wednesday);
+        }
+        $this->wednesday = $wednesday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Thursdays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getThursday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->thursday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Thursdays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $thursday
+     * @return static
+     */
+    public function setThursday($thursday): self
+    {
+        if (null === $thursday) {
+            unset($this->thursday);
+            return $this;
+        }
+        if (!($thursday instanceof FHIRBoolean)) {
+            $thursday = new FHIRBoolean(null, null, $thursday);
+        }
+        $this->thursday = $thursday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Fridays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getFriday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->friday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Fridays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $friday
+     * @return static
+     */
+    public function setFriday($friday): self
+    {
+        if (null === $friday) {
+            unset($this->friday);
+            return $this;
+        }
+        if (!($friday instanceof FHIRBoolean)) {
+            $friday = new FHIRBoolean(null, null, $friday);
+        }
+        $this->friday = $friday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Saturdays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getSaturday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->saturday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Saturdays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $saturday
+     * @return static
+     */
+    public function setSaturday($saturday): self
+    {
+        if (null === $saturday) {
+            unset($this->saturday);
+            return $this;
+        }
+        if (!($saturday instanceof FHIRBoolean)) {
+            $saturday = new FHIRBoolean(null, null, $saturday);
+        }
+        $this->saturday = $saturday;
+        return $this;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Sundays.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+     */
+    public function getSunday(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean
+    {
+        return $this->sunday ?? null;
+    }
+
+    /**
+     * Value of "true" or "false"
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates that recurring appointments should occur on Sundays.
+     *
+     * @param null|string|bool|\Romeldev\Fhir\Versions\R5\Types\FHIRBooleanPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBoolean $sunday
+     * @return static
+     */
+    public function setSunday($sunday): self
+    {
+        if (null === $sunday) {
+            unset($this->sunday);
+            return $this;
+        }
+        if (!($sunday instanceof FHIRBoolean)) {
+            $sunday = new FHIRBoolean(null, null, $sunday);
+        }
+        $this->sunday = $sunday;
+        return $this;
+    }
+
+    /**
+     * An integer with a value that is positive (e.g. >0)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The interval defines if the recurrence is every nth week. The default is every
+     * week, so it is expected that this value will be 2 or more. e.g. For recurring
+     * every second week this interval would be 2, or every third week the interval
+     * would be 3.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt
+     */
+    public function getWeekInterval(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt
+    {
+        return $this->weekInterval ?? null;
+    }
+
+    /**
+     * An integer with a value that is positive (e.g. >0)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * The interval defines if the recurrence is every nth week. The default is every
+     * week, so it is expected that this value will be 2 or more. e.g. For recurring
+     * every second week this interval would be 2, or every third week the interval
+     * would be 3.
+     *
+     * @param null|string|float|\Romeldev\Fhir\Versions\R5\Types\FHIRPositiveIntPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRPositiveInt $weekInterval
+     * @return static
+     */
+    public function setWeekInterval($weekInterval): self
+    {
+        if (null === $weekInterval) {
+            unset($this->weekInterval);
+            return $this;
+        }
+        if (!($weekInterval instanceof FHIRPositiveInt)) {
+            $weekInterval = new FHIRPositiveInt(null, null, $weekInterval);
+        }
+        $this->weekInterval = $weekInterval;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param \SimpleXMLElement $element
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRAppointment\FHIRAppointmentWeeklyTemplate $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRAppointment\FHIRAppointmentWeeklyTemplate
+     * @throws \Exception
+     */
+    public static function xmlUnserialize(\SimpleXMLElement $element,
+                                          UnserializeConfig $config,
+                                          ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRAppointmentWeeklyTemplate)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ID === $cen) {
+                $va = $ce->attributes()[FHIRStringPrimitive::FIELD_VALUE] ?? null;
+                if (null !== $va) {
+                    $type->setId((string)$va);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_ATTRIBUTE);
+                } else {
+                    $type->setId((string)$ce);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_VALUE);
+                }
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MONDAY === $cen) {
+                $type->setMonday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_TUESDAY === $cen) {
+                $type->setTuesday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_WEDNESDAY === $cen) {
+                $type->setWednesday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_THURSDAY === $cen) {
+                $type->setThursday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_FRIDAY === $cen) {
+                $type->setFriday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SATURDAY === $cen) {
+                $type->setSaturday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SUNDAY === $cen) {
+                $type->setSunday(FHIRBoolean::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_WEEK_INTERVAL === $cen) {
+                $type->setWeekInterval(FHIRPositiveInt::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            $type->setId((string)$attributes[self::FIELD_ID]);
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_MONDAY])) {
+            if (isset($type->monday)) {
+                $type->monday->setValue((string)$attributes[self::FIELD_MONDAY]);
+            } else {
+                $type->setMonday((string)$attributes[self::FIELD_MONDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_MONDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_TUESDAY])) {
+            if (isset($type->tuesday)) {
+                $type->tuesday->setValue((string)$attributes[self::FIELD_TUESDAY]);
+            } else {
+                $type->setTuesday((string)$attributes[self::FIELD_TUESDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_TUESDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_WEDNESDAY])) {
+            if (isset($type->wednesday)) {
+                $type->wednesday->setValue((string)$attributes[self::FIELD_WEDNESDAY]);
+            } else {
+                $type->setWednesday((string)$attributes[self::FIELD_WEDNESDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_WEDNESDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_THURSDAY])) {
+            if (isset($type->thursday)) {
+                $type->thursday->setValue((string)$attributes[self::FIELD_THURSDAY]);
+            } else {
+                $type->setThursday((string)$attributes[self::FIELD_THURSDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_THURSDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_FRIDAY])) {
+            if (isset($type->friday)) {
+                $type->friday->setValue((string)$attributes[self::FIELD_FRIDAY]);
+            } else {
+                $type->setFriday((string)$attributes[self::FIELD_FRIDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_FRIDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_SATURDAY])) {
+            if (isset($type->saturday)) {
+                $type->saturday->setValue((string)$attributes[self::FIELD_SATURDAY]);
+            } else {
+                $type->setSaturday((string)$attributes[self::FIELD_SATURDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_SATURDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_SUNDAY])) {
+            if (isset($type->sunday)) {
+                $type->sunday->setValue((string)$attributes[self::FIELD_SUNDAY]);
+            } else {
+                $type->setSunday((string)$attributes[self::FIELD_SUNDAY]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_SUNDAY, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_WEEK_INTERVAL])) {
+            if (isset($type->weekInterval)) {
+                $type->weekInterval->setValue((string)$attributes[self::FIELD_WEEK_INTERVAL]);
+            } else {
+                $type->setWeekInterval((string)$attributes[self::FIELD_WEEK_INTERVAL]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_WEEK_INTERVAL, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param \Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param \Romeldev\Fhir\Encoding\SerializeConfig $config
+     */
+    public function xmlSerialize(XMLWriter $xw,
+                                 SerializeConfig $config): void
+    {
+        if (isset($this->monday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_MONDAY]) {
+            $xw->writeAttribute(self::FIELD_MONDAY, $this->monday->_getValueAsString());
+        }
+        if (isset($this->tuesday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_TUESDAY]) {
+            $xw->writeAttribute(self::FIELD_TUESDAY, $this->tuesday->_getValueAsString());
+        }
+        if (isset($this->wednesday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_WEDNESDAY]) {
+            $xw->writeAttribute(self::FIELD_WEDNESDAY, $this->wednesday->_getValueAsString());
+        }
+        if (isset($this->thursday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_THURSDAY]) {
+            $xw->writeAttribute(self::FIELD_THURSDAY, $this->thursday->_getValueAsString());
+        }
+        if (isset($this->friday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_FRIDAY]) {
+            $xw->writeAttribute(self::FIELD_FRIDAY, $this->friday->_getValueAsString());
+        }
+        if (isset($this->saturday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_SATURDAY]) {
+            $xw->writeAttribute(self::FIELD_SATURDAY, $this->saturday->_getValueAsString());
+        }
+        if (isset($this->sunday) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_SUNDAY]) {
+            $xw->writeAttribute(self::FIELD_SUNDAY, $this->sunday->_getValueAsString());
+        }
+        if (isset($this->weekInterval) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_WEEK_INTERVAL]) {
+            $xw->writeAttribute(self::FIELD_WEEK_INTERVAL, $this->weekInterval->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->monday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_MONDAY]
+                || $this->monday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_MONDAY);
+            $this->monday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_MONDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->tuesday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_TUESDAY]
+                || $this->tuesday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_TUESDAY);
+            $this->tuesday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_TUESDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->wednesday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_WEDNESDAY]
+                || $this->wednesday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_WEDNESDAY);
+            $this->wednesday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_WEDNESDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->thursday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_THURSDAY]
+                || $this->thursday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_THURSDAY);
+            $this->thursday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_THURSDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->friday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_FRIDAY]
+                || $this->friday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_FRIDAY);
+            $this->friday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_FRIDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->saturday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_SATURDAY]
+                || $this->saturday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_SATURDAY);
+            $this->saturday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_SATURDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->sunday)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_SUNDAY]
+                || $this->sunday->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_SUNDAY);
+            $this->sunday->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_SUNDAY]);
+            $xw->endElement();
+        }
+        if (isset($this->weekInterval)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_WEEK_INTERVAL]
+                || $this->weekInterval->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_WEEK_INTERVAL);
+            $this->weekInterval->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_WEEK_INTERVAL]);
+            $xw->endElement();
+        }
+    }
+
+    /**
+     * @param \stdClass $decoded
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRAppointment\FHIRAppointmentWeeklyTemplate $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRAppointment\FHIRAppointmentWeeklyTemplate
+     * @throws \Exception
+     */
+    public static function jsonUnserialize(\stdClass $decoded,
+                                           UnserializeConfig $config,
+                                           ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRAppointmentWeeklyTemplate)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->monday)
+            || isset($decoded->_monday)
+            || property_exists($decoded, self::FIELD_MONDAY)
+            || property_exists($decoded, self::FIELD_MONDAY_EXT)) {
+            $v = $decoded->_monday ?? new \stdClass();
+            $v->value = $decoded->monday ?? null;
+            $type->setMonday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->tuesday)
+            || isset($decoded->_tuesday)
+            || property_exists($decoded, self::FIELD_TUESDAY)
+            || property_exists($decoded, self::FIELD_TUESDAY_EXT)) {
+            $v = $decoded->_tuesday ?? new \stdClass();
+            $v->value = $decoded->tuesday ?? null;
+            $type->setTuesday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->wednesday)
+            || isset($decoded->_wednesday)
+            || property_exists($decoded, self::FIELD_WEDNESDAY)
+            || property_exists($decoded, self::FIELD_WEDNESDAY_EXT)) {
+            $v = $decoded->_wednesday ?? new \stdClass();
+            $v->value = $decoded->wednesday ?? null;
+            $type->setWednesday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->thursday)
+            || isset($decoded->_thursday)
+            || property_exists($decoded, self::FIELD_THURSDAY)
+            || property_exists($decoded, self::FIELD_THURSDAY_EXT)) {
+            $v = $decoded->_thursday ?? new \stdClass();
+            $v->value = $decoded->thursday ?? null;
+            $type->setThursday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->friday)
+            || isset($decoded->_friday)
+            || property_exists($decoded, self::FIELD_FRIDAY)
+            || property_exists($decoded, self::FIELD_FRIDAY_EXT)) {
+            $v = $decoded->_friday ?? new \stdClass();
+            $v->value = $decoded->friday ?? null;
+            $type->setFriday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->saturday)
+            || isset($decoded->_saturday)
+            || property_exists($decoded, self::FIELD_SATURDAY)
+            || property_exists($decoded, self::FIELD_SATURDAY_EXT)) {
+            $v = $decoded->_saturday ?? new \stdClass();
+            $v->value = $decoded->saturday ?? null;
+            $type->setSaturday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->sunday)
+            || isset($decoded->_sunday)
+            || property_exists($decoded, self::FIELD_SUNDAY)
+            || property_exists($decoded, self::FIELD_SUNDAY_EXT)) {
+            $v = $decoded->_sunday ?? new \stdClass();
+            $v->value = $decoded->sunday ?? null;
+            $type->setSunday(FHIRBoolean::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->weekInterval)
+            || isset($decoded->_weekInterval)
+            || property_exists($decoded, self::FIELD_WEEK_INTERVAL)
+            || property_exists($decoded, self::FIELD_WEEK_INTERVAL_EXT)) {
+            $v = $decoded->_weekInterval ?? new \stdClass();
+            $v->value = $decoded->weekInterval ?? null;
+            $type->setWeekInterval(FHIRPositiveInt::jsonUnserialize($v, $config));
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->monday)) {
+            if (null !== ($val = $this->monday->getValue())) {
+                $out->monday = $val;
+            }
+            if ($this->monday->_nonValueFieldDefined()) {
+                $ext = $this->monday->jsonSerialize();
+                unset($ext->value);
+                $out->_monday = $ext;
+            }
+        }
+        if (isset($this->tuesday)) {
+            if (null !== ($val = $this->tuesday->getValue())) {
+                $out->tuesday = $val;
+            }
+            if ($this->tuesday->_nonValueFieldDefined()) {
+                $ext = $this->tuesday->jsonSerialize();
+                unset($ext->value);
+                $out->_tuesday = $ext;
+            }
+        }
+        if (isset($this->wednesday)) {
+            if (null !== ($val = $this->wednesday->getValue())) {
+                $out->wednesday = $val;
+            }
+            if ($this->wednesday->_nonValueFieldDefined()) {
+                $ext = $this->wednesday->jsonSerialize();
+                unset($ext->value);
+                $out->_wednesday = $ext;
+            }
+        }
+        if (isset($this->thursday)) {
+            if (null !== ($val = $this->thursday->getValue())) {
+                $out->thursday = $val;
+            }
+            if ($this->thursday->_nonValueFieldDefined()) {
+                $ext = $this->thursday->jsonSerialize();
+                unset($ext->value);
+                $out->_thursday = $ext;
+            }
+        }
+        if (isset($this->friday)) {
+            if (null !== ($val = $this->friday->getValue())) {
+                $out->friday = $val;
+            }
+            if ($this->friday->_nonValueFieldDefined()) {
+                $ext = $this->friday->jsonSerialize();
+                unset($ext->value);
+                $out->_friday = $ext;
+            }
+        }
+        if (isset($this->saturday)) {
+            if (null !== ($val = $this->saturday->getValue())) {
+                $out->saturday = $val;
+            }
+            if ($this->saturday->_nonValueFieldDefined()) {
+                $ext = $this->saturday->jsonSerialize();
+                unset($ext->value);
+                $out->_saturday = $ext;
+            }
+        }
+        if (isset($this->sunday)) {
+            if (null !== ($val = $this->sunday->getValue())) {
+                $out->sunday = $val;
+            }
+            if ($this->sunday->_nonValueFieldDefined()) {
+                $ext = $this->sunday->jsonSerialize();
+                unset($ext->value);
+                $out->_sunday = $ext;
+            }
+        }
+        if (isset($this->weekInterval)) {
+            if (null !== ($val = $this->weekInterval->getValue())) {
+                $out->weekInterval = $val;
+            }
+            if ($this->weekInterval->_nonValueFieldDefined()) {
+                $ext = $this->weekInterval->jsonSerialize();
+                unset($ext->value);
+                $out->_weekInterval = $ext;
+            }
+        }
+        return $out;
+    }
+}

@@ -1,0 +1,1907 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Constants;
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\FHIRVersion;
+use Romeldev\Fhir\Types\ResourceTypeInterface;
+use Romeldev\Fhir\Validation\Rules\MinOccursRule;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCanonicalPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportStatusEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportTypeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRSubmitDataUpdateTypeEnum;
+use Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive;
+use Romeldev\Fhir\Versions\R5\Types\FHIRResourceContainer;
+use Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive;
+use Romeldev\Fhir\Versions\R5\Version;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+use Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface;
+use Romeldev\Fhir\Versions\R5\VersionTypeMap;
+
+/**
+ * The MeasureReport resource contains the results of the calculation of a measure;
+ * and optionally a reference to the resources involved in that calculation.
+ * If the element is present, it must have either a \@value, an \@id, or extensions
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRMeasureReport extends FHIRDomainResource implements VersionContainedTypeInterface
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_MEASURE_REPORT;
+
+    /* class_default.php:56 */
+    public const FIELD_IDENTIFIER = 'identifier';
+    public const FIELD_STATUS = 'status';
+    public const FIELD_STATUS_EXT = '_status';
+    public const FIELD_TYPE = 'type';
+    public const FIELD_TYPE_EXT = '_type';
+    public const FIELD_DATA_UPDATE_TYPE = 'dataUpdateType';
+    public const FIELD_DATA_UPDATE_TYPE_EXT = '_dataUpdateType';
+    public const FIELD_MEASURE = 'measure';
+    public const FIELD_MEASURE_EXT = '_measure';
+    public const FIELD_SUBJECT = 'subject';
+    public const FIELD_DATE = 'date';
+    public const FIELD_DATE_EXT = '_date';
+    public const FIELD_REPORTER = 'reporter';
+    public const FIELD_REPORTING_VENDOR = 'reportingVendor';
+    public const FIELD_LOCATION = 'location';
+    public const FIELD_PERIOD = 'period';
+    public const FIELD_INPUT_PARAMETERS = 'inputParameters';
+    public const FIELD_SCORING = 'scoring';
+    public const FIELD_IMPROVEMENT_NOTATION = 'improvementNotation';
+    public const FIELD_GROUP = 'group';
+    public const FIELD_SUPPLEMENTAL_DATA = 'supplementalData';
+    public const FIELD_EVALUATED_RESOURCE = 'evaluatedResource';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+        self::FIELD_STATUS => [
+            MinOccursRule::NAME => 1,
+        ],
+        self::FIELD_TYPE => [
+            MinOccursRule::NAME => 1,
+        ],
+        self::FIELD_PERIOD => [
+            MinOccursRule::NAME => 1,
+        ],
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_STATUS => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_TYPE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DATA_UPDATE_TYPE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_MEASURE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_DATE => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A formal identifier that is used to identify this MeasureReport when it is
+     * represented in other formats or referenced in a specification, model, design or
+     * an instance.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier> 
+     */
+    protected array $identifier;
+    /**
+     * The status of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The MeasureReport status. No data will be available until the MeasureReport
+     * status is complete.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus 
+     */
+    protected FHIRMeasureReportStatus $status;
+    /**
+     * The type of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of measure report. This may be an individual report, which provides the
+     * score for the measure for an individual member of the population; a
+     * subject-listing, which returns the list of members that meet the various
+     * criteria in the measure; a summary report, which returns a population count for
+     * each of the criteria in the measure; or a data-collection, which enables the
+     * MeasureReport to be used to exchange the data-of-interest for a quality measure.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType 
+     */
+    protected FHIRMeasureReportType $type;
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates whether the data submitted in a data-exchange report represents a
+     * snapshot or incremental update. A snapshot update replaces all previously
+     * submitted data for the receiver, whereas an incremental update represents only
+     * updated and/or changed data and should be applied as a differential update to
+     * the existing submitted data for the receiver.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType 
+     */
+    protected FHIRSubmitDataUpdateType $dataUpdateType;
+    /**
+     * A URI that is a reference to a canonical URL on a FHIR resource
+     * see [Canonical References](references.html#canonical)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * A reference to the Measure that was calculated to produce this report.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical 
+     */
+    protected FHIRCanonical $measure;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Optional subject identifying the individual or individuals the report is for.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $subject;
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date this measure was calculated.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime 
+     */
+    protected FHIRDateTime $date;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The individual or organization that is reporting the data.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $reporter;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the vendor who queried the data, calculated results and/or
+     * generated the report. The ‘reporting vendor’ is intended to represent the
+     * submitting entity when it is not the same as the reporting entity. This
+     * extension is used when the Receiver is interested in getting vendor information
+     * in the report.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $reportingVendor;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the location for which the data is being reported.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $location;
+    /**
+     * A time period defined by a start and end date and optionally time.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The reporting period for which the report was calculated.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod 
+     */
+    protected FHIRPeriod $period;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Parameters resource (typically represented using a contained
+     * resource) that represents any input parameters that were provided to the
+     * operation that generated the report.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference 
+     */
+    protected FHIRReference $inputParameters;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Indicates how the calculation is performed for the measure, including
+     * proportion, ratio, continuous-variable, and cohort. The value set is extensible,
+     * allowing additional measure scoring types to be represented. It is expected to
+     * be the same as the scoring element on the referenced Measure.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $scoring;
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether improvement in the measure is noted by an increase or decrease in the
+     * measure score.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept 
+     */
+    protected FHIRCodeableConcept $improvementNotation;
+    /**
+     * The MeasureReport resource contains the results of the calculation of a measure;
+     * and optionally a reference to the resources involved in that calculation.
+     *
+     * The results of the calculation, one for each population group in the measure.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup> 
+     */
+    protected array $group;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Resource that represents additional information collected for
+     * the report. If the value of the supplemental data is not a Resource (i.e.
+     * evaluating the supplementalData expression for this case in the measure results
+     * in a value that is not a FHIR Resource), it is reported as a reference to a
+     * contained Observation resource.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $supplementalData;
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Evaluated resources are used to capture what data was involved in the
+     * calculation of a measure. This usage is only allowed for individual reports to
+     * ensure that the size of the MeasureReport resource is bounded.
+     *
+     * @var iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> 
+     */
+    protected array $evaluatedResource;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRMeasureReport Constructor
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRIdPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRId $id
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta $meta
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRUriPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRUri $implicitRules
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCode $language
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative $text
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRResourceContainer>|iterable<\Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface> $contained
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier> $identifier
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportStatusEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus $status
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType $type
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRSubmitDataUpdateTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType $dataUpdateType
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCanonicalPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical $measure
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $subject
+     * @param null|string|\DateTimeInterface|\Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime $date
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reporter
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reportingVendor
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $location
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod $period
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $inputParameters
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $scoring
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $improvementNotation
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup> $group
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $supplementalData
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference> $evaluatedResource
+     * @param null|string[] $fhirComments
+     */
+    public function __construct($id = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRMeta $meta = null,
+                                $implicitRules = null,
+                                $language = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRNarrative $text = null,
+                                ?iterable $contained = null,
+                                ?iterable $extension = null,
+                                ?iterable $modifierExtension = null,
+                                ?iterable $identifier = null,
+                                $status = null,
+                                $type = null,
+                                $dataUpdateType = null,
+                                $measure = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $subject = null,
+                                $date = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reporter = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reportingVendor = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $location = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod $period = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $inputParameters = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $scoring = null,
+                                ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $improvementNotation = null,
+                                ?iterable $group = null,
+                                ?iterable $supplementalData = null,
+                                ?iterable $evaluatedResource = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($id,
+                            $meta,
+                            $implicitRules,
+                            $language,
+                            $text,
+                            $contained,
+                            $extension,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $identifier) {
+            $this->setIdentifier(...$identifier);
+        }
+        if (null !== $status) {
+            $this->setStatus($status);
+        }
+        if (null !== $type) {
+            $this->setType($type);
+        }
+        if (null !== $dataUpdateType) {
+            $this->setDataUpdateType($dataUpdateType);
+        }
+        if (null !== $measure) {
+            $this->setMeasure($measure);
+        }
+        if (null !== $subject) {
+            $this->setSubject($subject);
+        }
+        if (null !== $date) {
+            $this->setDate($date);
+        }
+        if (null !== $reporter) {
+            $this->setReporter($reporter);
+        }
+        if (null !== $reportingVendor) {
+            $this->setReportingVendor($reportingVendor);
+        }
+        if (null !== $location) {
+            $this->setLocation($location);
+        }
+        if (null !== $period) {
+            $this->setPeriod($period);
+        }
+        if (null !== $inputParameters) {
+            $this->setInputParameters($inputParameters);
+        }
+        if (null !== $scoring) {
+            $this->setScoring($scoring);
+        }
+        if (null !== $improvementNotation) {
+            $this->setImprovementNotation($improvementNotation);
+        }
+        if (null !== $group) {
+            $this->setGroup(...$group);
+        }
+        if (null !== $supplementalData) {
+            $this->setSupplementalData(...$supplementalData);
+        }
+        if (null !== $evaluatedResource) {
+            $this->setEvaluatedResource(...$evaluatedResource);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:163 */
+    public function _getResourceType(): string
+    {
+        return static::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A formal identifier that is used to identify this MeasureReport when it is
+     * represented in other formats or referenced in a specification, model, design or
+     * an instance.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier>
+     */
+    public function getIdentifier(): array
+    {
+        return $this->identifier ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier>
+     */
+    public function getIdentifierIterator(): iterable
+    {
+        if (!isset($this->identifier)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->identifier);
+    }
+
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A formal identifier that is used to identify this MeasureReport when it is
+     * represented in other formats or referenced in a specification, model, design or
+     * an instance.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier $identifier
+     * @return static
+     */
+    public function addIdentifier(FHIRIdentifier $identifier): self
+    {
+        if (!isset($this->identifier)) {
+            $this->identifier = [];
+        }
+        $this->identifier[] = $identifier;
+        return $this;
+    }
+
+    /**
+     * An identifier - identifies some entity uniquely and unambiguously. Typically
+     * this is used for business identifiers.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A formal identifier that is used to identify this MeasureReport when it is
+     * represented in other formats or referenced in a specification, model, design or
+     * an instance.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRIdentifier ...$identifier
+     * @return static
+     */
+    public function setIdentifier(FHIRIdentifier ...$identifier): self
+    {
+        if ([] === $identifier) {
+            unset($this->identifier);
+            return $this;
+        }
+        $this->identifier = $identifier;
+        return $this;
+    }
+
+    /**
+     * The status of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The MeasureReport status. No data will be available until the MeasureReport
+     * status is complete.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus
+     */
+    public function getStatus(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus
+    {
+        return $this->status ?? null;
+    }
+
+    /**
+     * The status of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The MeasureReport status. No data will be available until the MeasureReport
+     * status is complete.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportStatusEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportStatus $status
+     * @return static
+     */
+    public function setStatus($status): self
+    {
+        if (null === $status) {
+            unset($this->status);
+            return $this;
+        }
+        if (!($status instanceof FHIRMeasureReportStatus)) {
+            $status = new FHIRMeasureReportStatus(null, null, $status);
+        }
+        $this->status = $status;
+        return $this;
+    }
+
+    /**
+     * The type of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of measure report. This may be an individual report, which provides the
+     * score for the measure for an individual member of the population; a
+     * subject-listing, which returns the list of members that meet the various
+     * criteria in the measure; a summary report, which returns a population count for
+     * each of the criteria in the measure; or a data-collection, which enables the
+     * MeasureReport to be used to exchange the data-of-interest for a quality measure.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType
+     */
+    public function getType(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType
+    {
+        return $this->type ?? null;
+    }
+
+    /**
+     * The type of the measure report.
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The type of measure report. This may be an individual report, which provides the
+     * score for the measure for an individual member of the population; a
+     * subject-listing, which returns the list of members that meet the various
+     * criteria in the measure; a summary report, which returns a population count for
+     * each of the criteria in the measure; or a data-collection, which enables the
+     * MeasureReport to be used to exchange the data-of-interest for a quality measure.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRMeasureReportTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRMeasureReportType $type
+     * @return static
+     */
+    public function setType($type): self
+    {
+        if (null === $type) {
+            unset($this->type);
+            return $this;
+        }
+        if (!($type instanceof FHIRMeasureReportType)) {
+            $type = new FHIRMeasureReportType(null, null, $type);
+        }
+        $this->type = $type;
+        return $this;
+    }
+
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates whether the data submitted in a data-exchange report represents a
+     * snapshot or incremental update. A snapshot update replaces all previously
+     * submitted data for the receiver, whereas an incremental update represents only
+     * updated and/or changed data and should be applied as a differential update to
+     * the existing submitted data for the receiver.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType
+     */
+    public function getDataUpdateType(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType
+    {
+        return $this->dataUpdateType ?? null;
+    }
+
+    /**
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Indicates whether the data submitted in a data-exchange report represents a
+     * snapshot or incremental update. A snapshot update replaces all previously
+     * submitted data for the receiver, whereas an incremental update represents only
+     * updated and/or changed data and should be applied as a differential update to
+     * the existing submitted data for the receiver.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCodePrimitive\FHIRSubmitDataUpdateTypeEnum|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRSubmitDataUpdateType $dataUpdateType
+     * @return static
+     */
+    public function setDataUpdateType($dataUpdateType): self
+    {
+        if (null === $dataUpdateType) {
+            unset($this->dataUpdateType);
+            return $this;
+        }
+        if (!($dataUpdateType instanceof FHIRSubmitDataUpdateType)) {
+            $dataUpdateType = new FHIRSubmitDataUpdateType(null, null, $dataUpdateType);
+        }
+        $this->dataUpdateType = $dataUpdateType;
+        return $this;
+    }
+
+    /**
+     * A URI that is a reference to a canonical URL on a FHIR resource
+     * see [Canonical References](references.html#canonical)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * A reference to the Measure that was calculated to produce this report.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical
+     */
+    public function getMeasure(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical
+    {
+        return $this->measure ?? null;
+    }
+
+    /**
+     * A URI that is a reference to a canonical URL on a FHIR resource
+     * see [Canonical References](references.html#canonical)
+     * If the element is present, it must have either a \@value, an \@id referenced from
+     * the Narrative, or extensions
+     *
+     * A reference to the Measure that was calculated to produce this report.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRCanonicalPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRCanonical $measure
+     * @return static
+     */
+    public function setMeasure($measure): self
+    {
+        if (null === $measure) {
+            unset($this->measure);
+            return $this;
+        }
+        if (!($measure instanceof FHIRCanonical)) {
+            $measure = new FHIRCanonical(null, null, $measure);
+        }
+        $this->measure = $measure;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Optional subject identifying the individual or individuals the report is for.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getSubject(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->subject ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Optional subject identifying the individual or individuals the report is for.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $subject
+     * @return static
+     */
+    public function setSubject(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $subject): self
+    {
+        if (null === $subject) {
+            unset($this->subject);
+            return $this;
+        }
+        $this->subject = $subject;
+        return $this;
+    }
+
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date this measure was calculated.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime
+     */
+    public function getDate(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime
+    {
+        return $this->date ?? null;
+    }
+
+    /**
+     * A date, date-time or partial date (e.g. just year or year + month). If hours and
+     * minutes are specified, a UTC offset SHALL be populated. The format is a union of
+     * the schema types gYear, gYearMonth, date and dateTime. Seconds must be provided
+     * due to schema type constraints but may be zero-filled and may be ignored. Dates
+     * SHALL be valid dates.
+     * UTC offset is allowed for dates and partial dates
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * The date this measure was calculated.
+     *
+     * @param null|string|\DateTimeInterface|\Romeldev\Fhir\Versions\R5\Types\FHIRDateTimePrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDateTime $date
+     * @return static
+     */
+    public function setDate($date): self
+    {
+        if (null === $date) {
+            unset($this->date);
+            return $this;
+        }
+        if (!($date instanceof FHIRDateTime)) {
+            $date = new FHIRDateTime(null, null, $date);
+        }
+        $this->date = $date;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The individual or organization that is reporting the data.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getReporter(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->reporter ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The individual or organization that is reporting the data.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reporter
+     * @return static
+     */
+    public function setReporter(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reporter): self
+    {
+        if (null === $reporter) {
+            unset($this->reporter);
+            return $this;
+        }
+        $this->reporter = $reporter;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the vendor who queried the data, calculated results and/or
+     * generated the report. The ‘reporting vendor’ is intended to represent the
+     * submitting entity when it is not the same as the reporting entity. This
+     * extension is used when the Receiver is interested in getting vendor information
+     * in the report.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getReportingVendor(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->reportingVendor ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the vendor who queried the data, calculated results and/or
+     * generated the report. The ‘reporting vendor’ is intended to represent the
+     * submitting entity when it is not the same as the reporting entity. This
+     * extension is used when the Receiver is interested in getting vendor information
+     * in the report.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reportingVendor
+     * @return static
+     */
+    public function setReportingVendor(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $reportingVendor): self
+    {
+        if (null === $reportingVendor) {
+            unset($this->reportingVendor);
+            return $this;
+        }
+        $this->reportingVendor = $reportingVendor;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the location for which the data is being reported.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getLocation(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->location ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to the location for which the data is being reported.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $location
+     * @return static
+     */
+    public function setLocation(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $location): self
+    {
+        if (null === $location) {
+            unset($this->location);
+            return $this;
+        }
+        $this->location = $location;
+        return $this;
+    }
+
+    /**
+     * A time period defined by a start and end date and optionally time.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The reporting period for which the report was calculated.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod
+     */
+    public function getPeriod(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod
+    {
+        return $this->period ?? null;
+    }
+
+    /**
+     * A time period defined by a start and end date and optionally time.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * The reporting period for which the report was calculated.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod $period
+     * @return static
+     */
+    public function setPeriod(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRPeriod $period): self
+    {
+        if (null === $period) {
+            unset($this->period);
+            return $this;
+        }
+        $this->period = $period;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Parameters resource (typically represented using a contained
+     * resource) that represents any input parameters that were provided to the
+     * operation that generated the report.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+     */
+    public function getInputParameters(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference
+    {
+        return $this->inputParameters ?? null;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Parameters resource (typically represented using a contained
+     * resource) that represents any input parameters that were provided to the
+     * operation that generated the report.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $inputParameters
+     * @return static
+     */
+    public function setInputParameters(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $inputParameters): self
+    {
+        if (null === $inputParameters) {
+            unset($this->inputParameters);
+            return $this;
+        }
+        $this->inputParameters = $inputParameters;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Indicates how the calculation is performed for the measure, including
+     * proportion, ratio, continuous-variable, and cohort. The value set is extensible,
+     * allowing additional measure scoring types to be represented. It is expected to
+     * be the same as the scoring element on the referenced Measure.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getScoring(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->scoring ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Indicates how the calculation is performed for the measure, including
+     * proportion, ratio, continuous-variable, and cohort. The value set is extensible,
+     * allowing additional measure scoring types to be represented. It is expected to
+     * be the same as the scoring element on the referenced Measure.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $scoring
+     * @return static
+     */
+    public function setScoring(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $scoring): self
+    {
+        if (null === $scoring) {
+            unset($this->scoring);
+            return $this;
+        }
+        $this->scoring = $scoring;
+        return $this;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether improvement in the measure is noted by an increase or decrease in the
+     * measure score.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+     */
+    public function getImprovementNotation(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept
+    {
+        return $this->improvementNotation ?? null;
+    }
+
+    /**
+     * A concept that may be defined by a formal reference to a terminology or ontology
+     * or may be provided by text.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Whether improvement in the measure is noted by an increase or decrease in the
+     * measure score.
+     *
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $improvementNotation
+     * @return static
+     */
+    public function setImprovementNotation(?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRCodeableConcept $improvementNotation): self
+    {
+        if (null === $improvementNotation) {
+            unset($this->improvementNotation);
+            return $this;
+        }
+        $this->improvementNotation = $improvementNotation;
+        return $this;
+    }
+
+    /**
+     * The MeasureReport resource contains the results of the calculation of a measure;
+     * and optionally a reference to the resources involved in that calculation.
+     *
+     * The results of the calculation, one for each population group in the measure.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup>
+     */
+    public function getGroup(): array
+    {
+        return $this->group ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup>
+     */
+    public function getGroupIterator(): iterable
+    {
+        if (!isset($this->group)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->group);
+    }
+
+    /**
+     * The MeasureReport resource contains the results of the calculation of a measure;
+     * and optionally a reference to the resources involved in that calculation.
+     *
+     * The results of the calculation, one for each population group in the measure.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup $group
+     * @return static
+     */
+    public function addGroup(FHIRMeasureReportGroup $group): self
+    {
+        if (!isset($this->group)) {
+            $this->group = [];
+        }
+        $this->group[] = $group;
+        return $this;
+    }
+
+    /**
+     * The MeasureReport resource contains the results of the calculation of a measure;
+     * and optionally a reference to the resources involved in that calculation.
+     *
+     * The results of the calculation, one for each population group in the measure.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRMeasureReport\FHIRMeasureReportGroup ...$group
+     * @return static
+     */
+    public function setGroup(FHIRMeasureReportGroup ...$group): self
+    {
+        if ([] === $group) {
+            unset($this->group);
+            return $this;
+        }
+        $this->group = $group;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Resource that represents additional information collected for
+     * the report. If the value of the supplemental data is not a Resource (i.e.
+     * evaluating the supplementalData expression for this case in the measure results
+     * in a value that is not a FHIR Resource), it is reported as a reference to a
+     * contained Observation resource.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getSupplementalData(): array
+    {
+        return $this->supplementalData ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getSupplementalDataIterator(): iterable
+    {
+        if (!isset($this->supplementalData)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->supplementalData);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Resource that represents additional information collected for
+     * the report. If the value of the supplemental data is not a Resource (i.e.
+     * evaluating the supplementalData expression for this case in the measure results
+     * in a value that is not a FHIR Resource), it is reported as a reference to a
+     * contained Observation resource.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $supplementalData
+     * @return static
+     */
+    public function addSupplementalData(FHIRReference $supplementalData): self
+    {
+        if (!isset($this->supplementalData)) {
+            $this->supplementalData = [];
+        }
+        $this->supplementalData[] = $supplementalData;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * A reference to a Resource that represents additional information collected for
+     * the report. If the value of the supplemental data is not a Resource (i.e.
+     * evaluating the supplementalData expression for this case in the measure results
+     * in a value that is not a FHIR Resource), it is reported as a reference to a
+     * contained Observation resource.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$supplementalData
+     * @return static
+     */
+    public function setSupplementalData(FHIRReference ...$supplementalData): self
+    {
+        if ([] === $supplementalData) {
+            unset($this->supplementalData);
+            return $this;
+        }
+        $this->supplementalData = $supplementalData;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Evaluated resources are used to capture what data was involved in the
+     * calculation of a measure. This usage is only allowed for individual reports to
+     * ensure that the size of the MeasureReport resource is bounded.
+     *
+     * @return iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getEvaluatedResource(): array
+    {
+        return $this->evaluatedResource ?? [];
+    }
+
+    /**
+     * @return \ArrayIterator<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference>
+     */
+    public function getEvaluatedResourceIterator(): iterable
+    {
+        if (!isset($this->evaluatedResource)) {
+            return new \EmptyIterator();
+        }
+        return new \ArrayIterator($this->evaluatedResource);
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Evaluated resources are used to capture what data was involved in the
+     * calculation of a measure. This usage is only allowed for individual reports to
+     * ensure that the size of the MeasureReport resource is bounded.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference $evaluatedResource
+     * @return static
+     */
+    public function addEvaluatedResource(FHIRReference $evaluatedResource): self
+    {
+        if (!isset($this->evaluatedResource)) {
+            $this->evaluatedResource = [];
+        }
+        $this->evaluatedResource[] = $evaluatedResource;
+        return $this;
+    }
+
+    /**
+     * A reference from one resource to another.
+     * If the element is present, it must have a value for at least one of the defined
+     * elements, an \@id referenced from the Narrative, or extensions
+     *
+     * Evaluated resources are used to capture what data was involved in the
+     * calculation of a measure. This usage is only allowed for individual reports to
+     * ensure that the size of the MeasureReport resource is bounded.
+     *
+     * @param \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRReference ...$evaluatedResource
+     * @return static
+     */
+    public function setEvaluatedResource(FHIRReference ...$evaluatedResource): self
+    {
+        if ([] === $evaluatedResource) {
+            unset($this->evaluatedResource);
+            return $this;
+        }
+        $this->evaluatedResource = $evaluatedResource;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param string|\SimpleXMLElement $element
+     * @param null|\Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMeasureReport $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMeasureReport
+     * @throws \Exception
+     */
+    public static function xmlUnserialize($element,
+                                          ?\Romeldev\Fhir\Encoding\UnserializeConfig $config = null,
+                                          ?\Romeldev\Fhir\Types\ResourceTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRMeasureReport)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getUnserializeConfig();
+        }
+        if (is_string($element)) {
+            $element = new \SimpleXMLElement($element, $config->getLibxmlOpts());
+        }
+        if (null !== ($ns = $element->getNamespaces()[''] ?? null)) {
+            $type->_setSourceXMLNS((string)$ns);
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_ID === $cen) {
+                $type->setId(FHIRId::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_META === $cen) {
+                $type->setMeta(FHIRMeta::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IMPLICIT_RULES === $cen) {
+                $type->setImplicitRules(FHIRUri::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LANGUAGE === $cen) {
+                $type->setLanguage(FHIRCode::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_TEXT === $cen) {
+                $type->setText(FHIRNarrative::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_CONTAINED === $cen) {
+                foreach ($ce->children() as $cen) {
+                    /** @var \Romeldev\Fhir\Versions\R5\VersionContainedTypeInterface $cn */
+                    $cn = VersionTypeMap::mustGetContainedTypeClassnameFromXML($cen);
+                    $type->addContained($cn::xmlUnserialize($cen, $config));
+                }
+            } else if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IDENTIFIER === $cen) {
+                $type->addIdentifier(FHIRIdentifier::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_STATUS === $cen) {
+                $type->setStatus(FHIRMeasureReportStatus::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_TYPE === $cen) {
+                $type->setType(FHIRMeasureReportType::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DATA_UPDATE_TYPE === $cen) {
+                $type->setDataUpdateType(FHIRSubmitDataUpdateType::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_MEASURE === $cen) {
+                $type->setMeasure(FHIRCanonical::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SUBJECT === $cen) {
+                $type->setSubject(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_DATE === $cen) {
+                $type->setDate(FHIRDateTime::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_REPORTER === $cen) {
+                $type->setReporter(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_REPORTING_VENDOR === $cen) {
+                $type->setReportingVendor(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_LOCATION === $cen) {
+                $type->setLocation(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_PERIOD === $cen) {
+                $type->setPeriod(FHIRPeriod::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_INPUT_PARAMETERS === $cen) {
+                $type->setInputParameters(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SCORING === $cen) {
+                $type->setScoring(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_IMPROVEMENT_NOTATION === $cen) {
+                $type->setImprovementNotation(FHIRCodeableConcept::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_GROUP === $cen) {
+                $type->addGroup(FHIRMeasureReportGroup::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_SUPPLEMENTAL_DATA === $cen) {
+                $type->addSupplementalData(FHIRReference::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_EVALUATED_RESOURCE === $cen) {
+                $type->addEvaluatedResource(FHIRReference::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            if (isset($type->id)) {
+                $type->id->setValue((string)$attributes[self::FIELD_ID]);
+            } else {
+                $type->setId((string)$attributes[self::FIELD_ID]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_IMPLICIT_RULES])) {
+            if (isset($type->implicitRules)) {
+                $type->implicitRules->setValue((string)$attributes[self::FIELD_IMPLICIT_RULES]);
+            } else {
+                $type->setImplicitRules((string)$attributes[self::FIELD_IMPLICIT_RULES]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_IMPLICIT_RULES, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_LANGUAGE])) {
+            if (isset($type->language)) {
+                $type->language->setValue((string)$attributes[self::FIELD_LANGUAGE]);
+            } else {
+                $type->setLanguage((string)$attributes[self::FIELD_LANGUAGE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_LANGUAGE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_STATUS])) {
+            if (isset($type->status)) {
+                $type->status->setValue((string)$attributes[self::FIELD_STATUS]);
+            } else {
+                $type->setStatus((string)$attributes[self::FIELD_STATUS]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_STATUS, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_TYPE])) {
+            if (isset($type->type)) {
+                $type->type->setValue((string)$attributes[self::FIELD_TYPE]);
+            } else {
+                $type->setType((string)$attributes[self::FIELD_TYPE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_TYPE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DATA_UPDATE_TYPE])) {
+            if (isset($type->dataUpdateType)) {
+                $type->dataUpdateType->setValue((string)$attributes[self::FIELD_DATA_UPDATE_TYPE]);
+            } else {
+                $type->setDataUpdateType((string)$attributes[self::FIELD_DATA_UPDATE_TYPE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DATA_UPDATE_TYPE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_MEASURE])) {
+            if (isset($type->measure)) {
+                $type->measure->setValue((string)$attributes[self::FIELD_MEASURE]);
+            } else {
+                $type->setMeasure((string)$attributes[self::FIELD_MEASURE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_MEASURE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_DATE])) {
+            if (isset($type->date)) {
+                $type->date->setValue((string)$attributes[self::FIELD_DATE]);
+            } else {
+                $type->setDate((string)$attributes[self::FIELD_DATE]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_DATE, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param null|\Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param null|\Romeldev\Fhir\Encoding\SerializeConfig $config
+     * @return \Romeldev\Fhir\Encoding\XMLWriter
+     */
+    public function xmlSerialize(?\Romeldev\Fhir\Encoding\XMLWriter $xw = null,
+                                 ?\Romeldev\Fhir\Encoding\SerializeConfig $config = null): XMLWriter
+    {
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getSerializeConfig();
+        }
+        if (null === $xw) {
+            $xw = new XMLWriter($config);
+        }
+        if (!$xw->isOpen()) {
+            $xw->openMemory();
+        }
+        if (!$xw->isDocStarted()) {
+            $docStarted = true;
+            $xw->startDocument();
+        }
+        if (!$xw->isRootOpen()) {
+            $rootOpened = true;
+            $xw->openRootNode('MeasureReport', $this->_getSourceXMLNS());
+        }
+        if (isset($this->status) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_STATUS]) {
+            $xw->writeAttribute(self::FIELD_STATUS, $this->status->_getValueAsString());
+        }
+        if (isset($this->type) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_TYPE]) {
+            $xw->writeAttribute(self::FIELD_TYPE, $this->type->_getValueAsString());
+        }
+        if (isset($this->dataUpdateType) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DATA_UPDATE_TYPE]) {
+            $xw->writeAttribute(self::FIELD_DATA_UPDATE_TYPE, $this->dataUpdateType->_getValueAsString());
+        }
+        if (isset($this->measure) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_MEASURE]) {
+            $xw->writeAttribute(self::FIELD_MEASURE, $this->measure->_getValueAsString());
+        }
+        if (isset($this->date) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_DATE]) {
+            $xw->writeAttribute(self::FIELD_DATE, $this->date->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->identifier)) {
+            foreach ($this->identifier as $v) {
+                $xw->startElement(self::FIELD_IDENTIFIER);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->status)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_STATUS]
+                || $this->status->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_STATUS);
+            $this->status->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_STATUS]);
+            $xw->endElement();
+        }
+        if (isset($this->type)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_TYPE]
+                || $this->type->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_TYPE);
+            $this->type->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_TYPE]);
+            $xw->endElement();
+        }
+        if (isset($this->dataUpdateType)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DATA_UPDATE_TYPE]
+                || $this->dataUpdateType->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DATA_UPDATE_TYPE);
+            $this->dataUpdateType->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DATA_UPDATE_TYPE]);
+            $xw->endElement();
+        }
+        if (isset($this->measure)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_MEASURE]
+                || $this->measure->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_MEASURE);
+            $this->measure->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_MEASURE]);
+            $xw->endElement();
+        }
+        if (isset($this->subject)) {
+            $xw->startElement(self::FIELD_SUBJECT);
+            $this->subject->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->date)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_DATE]
+                || $this->date->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_DATE);
+            $this->date->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_DATE]);
+            $xw->endElement();
+        }
+        if (isset($this->reporter)) {
+            $xw->startElement(self::FIELD_REPORTER);
+            $this->reporter->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->reportingVendor)) {
+            $xw->startElement(self::FIELD_REPORTING_VENDOR);
+            $this->reportingVendor->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->location)) {
+            $xw->startElement(self::FIELD_LOCATION);
+            $this->location->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->period)) {
+            $xw->startElement(self::FIELD_PERIOD);
+            $this->period->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->inputParameters)) {
+            $xw->startElement(self::FIELD_INPUT_PARAMETERS);
+            $this->inputParameters->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->scoring)) {
+            $xw->startElement(self::FIELD_SCORING);
+            $this->scoring->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->improvementNotation)) {
+            $xw->startElement(self::FIELD_IMPROVEMENT_NOTATION);
+            $this->improvementNotation->xmlSerialize($xw, $config);
+            $xw->endElement();
+        }
+        if (isset($this->group)) {
+            foreach ($this->group as $v) {
+                $xw->startElement(self::FIELD_GROUP);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->supplementalData)) {
+            foreach ($this->supplementalData as $v) {
+                $xw->startElement(self::FIELD_SUPPLEMENTAL_DATA);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if (isset($this->evaluatedResource)) {
+            foreach ($this->evaluatedResource as $v) {
+                $xw->startElement(self::FIELD_EVALUATED_RESOURCE);
+                $v->xmlSerialize($xw, $config);
+                $xw->endElement();
+            }
+        }
+        if ($rootOpened ?? false) {
+            $xw->endElement();
+        }
+        if ($docStarted ?? false) {
+            $xw->endDocument();
+        }
+        return $xw;
+    }
+
+    /**
+     * @param string|\stdClass $decoded
+     * @param null|\Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMeasureReport $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRResource\FHIRDomainResource\FHIRMeasureReport
+     * @throws \Exception
+     */
+    public static function jsonUnserialize($decoded,
+                                           ?\Romeldev\Fhir\Encoding\UnserializeConfig $config = null,
+                                           ?\Romeldev\Fhir\Types\ResourceTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRMeasureReport)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        if (null === $config) {
+            $config = (new Version())->getConfig()->getUnserializeConfig();
+        }
+        if (is_string($decoded)) {
+            $decoded = json_decode($decoded,
+                                false,
+                                $config->getJSONDecodeMaxDepth(),
+                                $config->getJSONDecodeOpts());
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->identifier) || property_exists($decoded, self::FIELD_IDENTIFIER)) {
+            if (is_object($decoded->identifier)) {
+                $vals = [$decoded->identifier];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_IDENTIFIER, true);
+            } else {
+                $vals = $decoded->identifier;
+            }
+            foreach($vals as $v) {
+                $type->addIdentifier(FHIRIdentifier::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->status)
+            || isset($decoded->_status)
+            || property_exists($decoded, self::FIELD_STATUS)
+            || property_exists($decoded, self::FIELD_STATUS_EXT)) {
+            $v = $decoded->_status ?? new \stdClass();
+            $v->value = $decoded->status ?? null;
+            $type->setStatus(FHIRMeasureReportStatus::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->type)
+            || isset($decoded->_type)
+            || property_exists($decoded, self::FIELD_TYPE)
+            || property_exists($decoded, self::FIELD_TYPE_EXT)) {
+            $v = $decoded->_type ?? new \stdClass();
+            $v->value = $decoded->type ?? null;
+            $type->setType(FHIRMeasureReportType::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->dataUpdateType)
+            || isset($decoded->_dataUpdateType)
+            || property_exists($decoded, self::FIELD_DATA_UPDATE_TYPE)
+            || property_exists($decoded, self::FIELD_DATA_UPDATE_TYPE_EXT)) {
+            $v = $decoded->_dataUpdateType ?? new \stdClass();
+            $v->value = $decoded->dataUpdateType ?? null;
+            $type->setDataUpdateType(FHIRSubmitDataUpdateType::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->measure)
+            || isset($decoded->_measure)
+            || property_exists($decoded, self::FIELD_MEASURE)
+            || property_exists($decoded, self::FIELD_MEASURE_EXT)) {
+            $v = $decoded->_measure ?? new \stdClass();
+            $v->value = $decoded->measure ?? null;
+            $type->setMeasure(FHIRCanonical::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->subject) || property_exists($decoded, self::FIELD_SUBJECT)) {
+            if (is_array($decoded->subject)) {
+                $type->setSubject(FHIRReference::jsonUnserialize(reset($decoded->subject), $config));
+            } else {
+                $type->setSubject(FHIRReference::jsonUnserialize($decoded->subject, $config));
+            }
+        }
+        if (isset($decoded->date)
+            || isset($decoded->_date)
+            || property_exists($decoded, self::FIELD_DATE)
+            || property_exists($decoded, self::FIELD_DATE_EXT)) {
+            $v = $decoded->_date ?? new \stdClass();
+            $v->value = $decoded->date ?? null;
+            $type->setDate(FHIRDateTime::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->reporter) || property_exists($decoded, self::FIELD_REPORTER)) {
+            if (is_array($decoded->reporter)) {
+                $type->setReporter(FHIRReference::jsonUnserialize(reset($decoded->reporter), $config));
+            } else {
+                $type->setReporter(FHIRReference::jsonUnserialize($decoded->reporter, $config));
+            }
+        }
+        if (isset($decoded->reportingVendor) || property_exists($decoded, self::FIELD_REPORTING_VENDOR)) {
+            if (is_array($decoded->reportingVendor)) {
+                $type->setReportingVendor(FHIRReference::jsonUnserialize(reset($decoded->reportingVendor), $config));
+            } else {
+                $type->setReportingVendor(FHIRReference::jsonUnserialize($decoded->reportingVendor, $config));
+            }
+        }
+        if (isset($decoded->location) || property_exists($decoded, self::FIELD_LOCATION)) {
+            if (is_array($decoded->location)) {
+                $type->setLocation(FHIRReference::jsonUnserialize(reset($decoded->location), $config));
+            } else {
+                $type->setLocation(FHIRReference::jsonUnserialize($decoded->location, $config));
+            }
+        }
+        if (isset($decoded->period) || property_exists($decoded, self::FIELD_PERIOD)) {
+            if (is_array($decoded->period)) {
+                $type->setPeriod(FHIRPeriod::jsonUnserialize(reset($decoded->period), $config));
+            } else {
+                $type->setPeriod(FHIRPeriod::jsonUnserialize($decoded->period, $config));
+            }
+        }
+        if (isset($decoded->inputParameters) || property_exists($decoded, self::FIELD_INPUT_PARAMETERS)) {
+            if (is_array($decoded->inputParameters)) {
+                $type->setInputParameters(FHIRReference::jsonUnserialize(reset($decoded->inputParameters), $config));
+            } else {
+                $type->setInputParameters(FHIRReference::jsonUnserialize($decoded->inputParameters, $config));
+            }
+        }
+        if (isset($decoded->scoring) || property_exists($decoded, self::FIELD_SCORING)) {
+            if (is_array($decoded->scoring)) {
+                $type->setScoring(FHIRCodeableConcept::jsonUnserialize(reset($decoded->scoring), $config));
+            } else {
+                $type->setScoring(FHIRCodeableConcept::jsonUnserialize($decoded->scoring, $config));
+            }
+        }
+        if (isset($decoded->improvementNotation) || property_exists($decoded, self::FIELD_IMPROVEMENT_NOTATION)) {
+            if (is_array($decoded->improvementNotation)) {
+                $type->setImprovementNotation(FHIRCodeableConcept::jsonUnserialize(reset($decoded->improvementNotation), $config));
+            } else {
+                $type->setImprovementNotation(FHIRCodeableConcept::jsonUnserialize($decoded->improvementNotation, $config));
+            }
+        }
+        if (isset($decoded->group) || property_exists($decoded, self::FIELD_GROUP)) {
+            if (is_object($decoded->group)) {
+                $vals = [$decoded->group];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_GROUP, true);
+            } else {
+                $vals = $decoded->group;
+            }
+            foreach($vals as $v) {
+                $type->addGroup(FHIRMeasureReportGroup::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->supplementalData) || property_exists($decoded, self::FIELD_SUPPLEMENTAL_DATA)) {
+            if (is_object($decoded->supplementalData)) {
+                $vals = [$decoded->supplementalData];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_SUPPLEMENTAL_DATA, true);
+            } else {
+                $vals = $decoded->supplementalData;
+            }
+            foreach($vals as $v) {
+                $type->addSupplementalData(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        if (isset($decoded->evaluatedResource) || property_exists($decoded, self::FIELD_EVALUATED_RESOURCE)) {
+            if (is_object($decoded->evaluatedResource)) {
+                $vals = [$decoded->evaluatedResource];
+                $type->_setJSONFieldElideSingletonArray(self::FIELD_EVALUATED_RESOURCE, true);
+            } else {
+                $vals = $decoded->evaluatedResource;
+            }
+            foreach($vals as $v) {
+                $type->addEvaluatedResource(FHIRReference::jsonUnserialize($v, $config));
+            }
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->identifier) && [] !== $this->identifier) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_IDENTIFIER) && 1 === count($this->identifier)) {
+                $out->identifier = $this->identifier[0];
+            } else {
+                $out->identifier = $this->identifier;
+            }
+        }
+        if (isset($this->status)) {
+            if (null !== ($val = $this->status->getValue())) {
+                $out->status = $val;
+            }
+            if ($this->status->_nonValueFieldDefined()) {
+                $ext = $this->status->jsonSerialize();
+                unset($ext->value);
+                $out->_status = $ext;
+            }
+        }
+        if (isset($this->type)) {
+            if (null !== ($val = $this->type->getValue())) {
+                $out->type = $val;
+            }
+            if ($this->type->_nonValueFieldDefined()) {
+                $ext = $this->type->jsonSerialize();
+                unset($ext->value);
+                $out->_type = $ext;
+            }
+        }
+        if (isset($this->dataUpdateType)) {
+            if (null !== ($val = $this->dataUpdateType->getValue())) {
+                $out->dataUpdateType = $val;
+            }
+            if ($this->dataUpdateType->_nonValueFieldDefined()) {
+                $ext = $this->dataUpdateType->jsonSerialize();
+                unset($ext->value);
+                $out->_dataUpdateType = $ext;
+            }
+        }
+        if (isset($this->measure)) {
+            if (null !== ($val = $this->measure->getValue())) {
+                $out->measure = $val;
+            }
+            if ($this->measure->_nonValueFieldDefined()) {
+                $ext = $this->measure->jsonSerialize();
+                unset($ext->value);
+                $out->_measure = $ext;
+            }
+        }
+        if (isset($this->subject)) {
+            $out->subject = $this->subject;
+        }
+        if (isset($this->date)) {
+            if (null !== ($val = $this->date->getValue())) {
+                $out->date = $val;
+            }
+            if ($this->date->_nonValueFieldDefined()) {
+                $ext = $this->date->jsonSerialize();
+                unset($ext->value);
+                $out->_date = $ext;
+            }
+        }
+        if (isset($this->reporter)) {
+            $out->reporter = $this->reporter;
+        }
+        if (isset($this->reportingVendor)) {
+            $out->reportingVendor = $this->reportingVendor;
+        }
+        if (isset($this->location)) {
+            $out->location = $this->location;
+        }
+        if (isset($this->period)) {
+            $out->period = $this->period;
+        }
+        if (isset($this->inputParameters)) {
+            $out->inputParameters = $this->inputParameters;
+        }
+        if (isset($this->scoring)) {
+            $out->scoring = $this->scoring;
+        }
+        if (isset($this->improvementNotation)) {
+            $out->improvementNotation = $this->improvementNotation;
+        }
+        if (isset($this->group) && [] !== $this->group) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_GROUP) && 1 === count($this->group)) {
+                $out->group = $this->group[0];
+            } else {
+                $out->group = $this->group;
+            }
+        }
+        if (isset($this->supplementalData) && [] !== $this->supplementalData) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_SUPPLEMENTAL_DATA) && 1 === count($this->supplementalData)) {
+                $out->supplementalData = $this->supplementalData[0];
+            } else {
+                $out->supplementalData = $this->supplementalData;
+            }
+        }
+        if (isset($this->evaluatedResource) && [] !== $this->evaluatedResource) {
+            if ($this->_getJSONFieldElideSingletonArray(self::FIELD_EVALUATED_RESOURCE) && 1 === count($this->evaluatedResource)) {
+                $out->evaluatedResource = $this->evaluatedResource[0];
+            } else {
+                $out->evaluatedResource = $this->evaluatedResource;
+            }
+        }
+        $out->resourceType = $this->_getResourceType();
+        return $out;
+    }
+}

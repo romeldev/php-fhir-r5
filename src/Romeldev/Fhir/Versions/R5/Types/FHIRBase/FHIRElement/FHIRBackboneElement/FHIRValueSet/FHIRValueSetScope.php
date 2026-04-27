@@ -1,0 +1,435 @@
+<?php declare(strict_types=1);
+
+namespace Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRValueSet;
+
+/*!
+ * This class was generated with the PHPFHIR library (https://github.com/dcarbone/php-fhir) using
+ * class definitions from HL7 FHIR (https://www.hl7.org/fhir/)
+ * 
+ * Class creation date: April 24th, 2026 21:30+0000
+ * 
+ * PHPFHIR Copyright:
+ * 
+ * Copyright 2016-2026 Daniel Carbone (daniel.p.carbone@gmail.com)
+ * 
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ * 
+ *        http://www.apache.org/licenses/LICENSE-2.0
+ * 
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ * 
+ *
+ * FHIR Copyright Notice:
+ *
+ *  * #%L
+ *  * org.hl7.fhir.r5
+ *  * %%
+ *  * Copyright (C) 2014 - 2019 Health Level 7
+ *  * %%
+ *  * Licensed under the Apache License, Version 2.0 (the "License");
+ *  * you may not use this file except in compliance with the License.
+ *  * You may obtain a copy of the License at
+ *  *
+ *  *      http://www.apache.org/licenses/LICENSE-2.0
+ *  *
+ *  * Unless required by applicable law or agreed to in writing, software
+ *  * distributed under the License is distributed on an "AS IS" BASIS,
+ *  * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ *  * See the License for the specific language governing permissions and
+ *  * limitations under the License.
+ *  * #L%
+ *  
+ * 
+ * 
+ *   Copyright (c) 2011+, HL7, Inc.
+ *   All rights reserved.
+ * 
+ *   Redistribution and use in source and binary forms, with or without modification,
+ *   are permitted provided that the following conditions are met:
+ * 
+ *    * Redistributions of source code must retain the above copyright notice, this
+ *      list of conditions and the following disclaimer.
+ *    * Redistributions in binary form must reproduce the above copyright notice,
+ *      this list of conditions and the following disclaimer in the documentation
+ *      and/or other materials provided with the distribution.
+ *    * Neither the name of HL7 nor the names of its contributors may be used to
+ *      endorse or promote products derived from this software without specific
+ *      prior written permission.
+ * 
+ *   THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ *   ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+ *   WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
+ *   IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT,
+ *   INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT
+ *   NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
+ *   PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+ *   WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
+ *   ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
+ *   POSSIBILITY OF SUCH DAMAGE.
+ * 
+ * 
+ *   Generated on Sun, Mar 26, 2023 15:21+1100 for FHIR v5.0.0
+ * 
+ *   Note: the schemas & schematrons do not contain all of the rules about what makes resources
+ *   valid. Implementers will still need to be familiar with the content of the specification and with
+ *   any profiles that apply to the resources in order to make a conformant implementation.
+ * 
+ */
+use Romeldev\Fhir\Encoding\JSONSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\SerializeConfig;
+use Romeldev\Fhir\Encoding\UnserializeConfig;
+use Romeldev\Fhir\Encoding\ValueXMLLocationEnum;
+use Romeldev\Fhir\Encoding\XMLSerializationOptionsTrait;
+use Romeldev\Fhir\Encoding\XMLWriter;
+use Romeldev\Fhir\Types\ElementTypeInterface;
+use Romeldev\Fhir\Validation\TypeValidationsTrait;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension;
+use Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString;
+use Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive;
+use Romeldev\Fhir\Versions\R5\VersionConstants;
+
+/**
+ * A ValueSet resource instance specifies a set of codes drawn from one or more
+ * code systems, intended for use in a particular context. Value sets link between
+ * [CodeSystem](codesystem.html) definitions and their use in [coded
+ * elements](terminologies.html).
+ */
+#[\Attribute(\Attribute::TARGET_PROPERTY)]
+class FHIRValueSetScope extends FHIRBackboneElement
+{
+    use TypeValidationsTrait,
+        JSONSerializationOptionsTrait,
+        XMLSerializationOptionsTrait;
+
+    // name of FHIR type this class describes
+    public const FHIR_TYPE_NAME = VersionConstants::TYPE_NAME_VALUE_SET_DOT_SCOPE;
+
+    /* class_default.php:56 */
+    public const FIELD_INCLUSION_CRITERIA = 'inclusionCriteria';
+    public const FIELD_INCLUSION_CRITERIA_EXT = '_inclusionCriteria';
+    public const FIELD_EXCLUSION_CRITERIA = 'exclusionCriteria';
+    public const FIELD_EXCLUSION_CRITERIA_EXT = '_exclusionCriteria';
+
+    /* class_default.php:75 */
+    private const _FHIR_VALIDATION_RULES = [
+    ];
+
+    /* class_default.php:96 */
+    private array $_valueXMLLocations = [
+        self::FIELD_INCLUSION_CRITERIA => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+        self::FIELD_EXCLUSION_CRITERIA => ValueXMLLocationEnum::CONTAINER_ATTRIBUTE,
+    ];
+
+    /* class_default.php:112 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be included and why.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $inclusionCriteria;
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be excluded and why.
+     *
+     * @var \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString 
+     */
+    protected FHIRString $exclusionCriteria;
+
+    /* constructor.php:61 */
+    /**
+     * FHIRValueSetScope Constructor
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $extension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive $id
+     * @param null|iterable<\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRDataType\FHIRExtension> $modifierExtension
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $inclusionCriteria
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $exclusionCriteria
+     * @param null|string[] $fhirComments
+     */
+    public function __construct(?iterable $extension = null,
+                                $id = null,
+                                ?iterable $modifierExtension = null,
+                                $inclusionCriteria = null,
+                                $exclusionCriteria = null,
+                                ?iterable $fhirComments = null)
+    {
+        parent::__construct($extension,
+                            $id,
+                            $modifierExtension,
+                            $fhirComments);
+        if (null !== $inclusionCriteria) {
+            $this->setInclusionCriteria($inclusionCriteria);
+        }
+        if (null !== $exclusionCriteria) {
+            $this->setExclusionCriteria($exclusionCriteria);
+        }
+    }
+
+    /* class_default.php:145 */
+    public function _getFHIRTypeName(): string
+    {
+        return self::FHIR_TYPE_NAME;
+    }
+
+    /* class_default.php:174 */
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be included and why.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getInclusionCriteria(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->inclusionCriteria ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be included and why.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $inclusionCriteria
+     * @return static
+     */
+    public function setInclusionCriteria($inclusionCriteria): self
+    {
+        if (null === $inclusionCriteria) {
+            unset($this->inclusionCriteria);
+            return $this;
+        }
+        if (!($inclusionCriteria instanceof FHIRString)) {
+            $inclusionCriteria = new FHIRString(null, null, $inclusionCriteria);
+        }
+        $this->inclusionCriteria = $inclusionCriteria;
+        return $this;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be excluded and why.
+     *
+     * @return null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+     */
+    public function getExclusionCriteria(): ?\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString
+    {
+        return $this->exclusionCriteria ?? null;
+    }
+
+    /**
+     * A sequence of Unicode characters
+     * Note that FHIR strings SHALL NOT exceed 1,048,576 (1024*1024) characters in size
+     * If the element is present, it must have either a \@value, an \@id, or extensions
+     *
+     * Criteria describing which concepts or codes should be excluded and why.
+     *
+     * @param null|string|\Romeldev\Fhir\Versions\R5\Types\FHIRStringPrimitive|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRString $exclusionCriteria
+     * @return static
+     */
+    public function setExclusionCriteria($exclusionCriteria): self
+    {
+        if (null === $exclusionCriteria) {
+            unset($this->exclusionCriteria);
+            return $this;
+        }
+        if (!($exclusionCriteria instanceof FHIRString)) {
+            $exclusionCriteria = new FHIRString(null, null, $exclusionCriteria);
+        }
+        $this->exclusionCriteria = $exclusionCriteria;
+        return $this;
+    }
+
+    /* class_default.php:201 */
+    /**
+     * @param \SimpleXMLElement $element
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRValueSet\FHIRValueSetScope $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRValueSet\FHIRValueSetScope
+     * @throws \Exception
+     */
+    public static function xmlUnserialize(\SimpleXMLElement $element,
+                                          UnserializeConfig $config,
+                                          ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            $type = new static();
+        } else if (!($type instanceof FHIRValueSetScope)) {
+            throw new \RuntimeException(sprintf(
+                '%s::xmlUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        foreach ($element->children() as $ce) {
+            $cen = $ce->getName();
+            if (self::FIELD_EXTENSION === $cen) {
+                $type->addExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_ID === $cen) {
+                $va = $ce->attributes()[FHIRStringPrimitive::FIELD_VALUE] ?? null;
+                if (null !== $va) {
+                    $type->setId((string)$va);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_ATTRIBUTE);
+                } else {
+                    $type->setId((string)$ce);
+                    $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::ELEMENT_VALUE);
+                }
+            } else if (self::FIELD_MODIFIER_EXTENSION === $cen) {
+                $type->addModifierExtension(FHIRExtension::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_INCLUSION_CRITERIA === $cen) {
+                $type->setInclusionCriteria(FHIRString::xmlUnserialize($ce, $config));
+            } else if (self::FIELD_EXCLUSION_CRITERIA === $cen) {
+                $type->setExclusionCriteria(FHIRString::xmlUnserialize($ce, $config));
+            }
+        }
+        $attributes = $element->attributes();
+        if (isset($attributes[self::FIELD_ID])) {
+            $type->setId((string)$attributes[self::FIELD_ID]);
+            $type->_setXMLFieldValueLocation(self::FIELD_ID, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_INCLUSION_CRITERIA])) {
+            if (isset($type->inclusionCriteria)) {
+                $type->inclusionCriteria->setValue((string)$attributes[self::FIELD_INCLUSION_CRITERIA]);
+            } else {
+                $type->setInclusionCriteria((string)$attributes[self::FIELD_INCLUSION_CRITERIA]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_INCLUSION_CRITERIA, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        if (isset($attributes[self::FIELD_EXCLUSION_CRITERIA])) {
+            if (isset($type->exclusionCriteria)) {
+                $type->exclusionCriteria->setValue((string)$attributes[self::FIELD_EXCLUSION_CRITERIA]);
+            } else {
+                $type->setExclusionCriteria((string)$attributes[self::FIELD_EXCLUSION_CRITERIA]);
+            }
+            $type->_setXMLFieldValueLocation(self::FIELD_EXCLUSION_CRITERIA, ValueXMLLocationEnum::PARENT_ATTRIBUTE);
+        }
+        return $type;
+    }
+
+    /**
+     * @param \Romeldev\Fhir\Encoding\XMLWriter $xw
+     * @param \Romeldev\Fhir\Encoding\SerializeConfig $config
+     */
+    public function xmlSerialize(XMLWriter $xw,
+                                 SerializeConfig $config): void
+    {
+        if (isset($this->inclusionCriteria) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_INCLUSION_CRITERIA]) {
+            $xw->writeAttribute(self::FIELD_INCLUSION_CRITERIA, $this->inclusionCriteria->_getValueAsString());
+        }
+        if (isset($this->exclusionCriteria) && ValueXMLLocationEnum::PARENT_ATTRIBUTE === $this->_valueXMLLocations[self::FIELD_EXCLUSION_CRITERIA]) {
+            $xw->writeAttribute(self::FIELD_EXCLUSION_CRITERIA, $this->exclusionCriteria->_getValueAsString());
+        }
+        parent::xmlSerialize($xw, $config);
+        if (isset($this->inclusionCriteria)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_INCLUSION_CRITERIA]
+                || $this->inclusionCriteria->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_INCLUSION_CRITERIA);
+            $this->inclusionCriteria->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_INCLUSION_CRITERIA]);
+            $xw->endElement();
+        }
+        if (isset($this->exclusionCriteria)
+            && (ValueXMLLocationEnum::PARENT_ATTRIBUTE !== $this->_valueXMLLocations[self::FIELD_EXCLUSION_CRITERIA]
+                || $this->exclusionCriteria->_nonValueFieldDefined())) {
+            $xw->startElement(self::FIELD_EXCLUSION_CRITERIA);
+            $this->exclusionCriteria->xmlSerialize($xw, $config, $this->_valueXMLLocations[self::FIELD_EXCLUSION_CRITERIA]);
+            $xw->endElement();
+        }
+    }
+
+    /**
+     * @param \stdClass $decoded
+     * @param \Romeldev\Fhir\Encoding\UnserializeConfig $config
+     * @param null|\Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRValueSet\FHIRValueSetScope $type
+     * @return \Romeldev\Fhir\Versions\R5\Types\FHIRBase\FHIRElement\FHIRBackboneElement\FHIRValueSet\FHIRValueSetScope
+     * @throws \Exception
+     */
+    public static function jsonUnserialize(\stdClass $decoded,
+                                           UnserializeConfig $config,
+                                           ?\Romeldev\Fhir\Types\ElementTypeInterface $type = null): self
+    {
+        if (null === $type) {
+            if (isset($decoded->resourceType) && $decoded->resourceType !== static::FHIR_TYPE_NAME) {
+                throw new \DomainException(sprintf(
+                    '%s::jsonUnserialize - Cannot unmarshal data for resource type "%s" into this type.',
+                    ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                    $decoded->resourceType,
+                ));
+            }
+            $type = new static();
+        } else if (!($type instanceof FHIRValueSetScope)) {
+            throw new \RuntimeException(sprintf(
+                '%s::jsonUnserialize - $type must be instance of \\%s or null, %s seen.',
+                ltrim(substr(__CLASS__, (int)strrpos(__CLASS__, '\\')), '\\'),
+                static::class,
+                get_class($type)
+            ));
+        }
+        parent::jsonUnserialize($decoded, $config, $type); 
+        if (isset($decoded->inclusionCriteria)
+            || isset($decoded->_inclusionCriteria)
+            || property_exists($decoded, self::FIELD_INCLUSION_CRITERIA)
+            || property_exists($decoded, self::FIELD_INCLUSION_CRITERIA_EXT)) {
+            $v = $decoded->_inclusionCriteria ?? new \stdClass();
+            $v->value = $decoded->inclusionCriteria ?? null;
+            $type->setInclusionCriteria(FHIRString::jsonUnserialize($v, $config));
+        }
+        if (isset($decoded->exclusionCriteria)
+            || isset($decoded->_exclusionCriteria)
+            || property_exists($decoded, self::FIELD_EXCLUSION_CRITERIA)
+            || property_exists($decoded, self::FIELD_EXCLUSION_CRITERIA_EXT)) {
+            $v = $decoded->_exclusionCriteria ?? new \stdClass();
+            $v->value = $decoded->exclusionCriteria ?? null;
+            $type->setExclusionCriteria(FHIRString::jsonUnserialize($v, $config));
+        }
+        return $type;
+    }
+
+    /**
+     * @return \stdClass
+     */
+    public function jsonSerialize()
+    {
+        $out = parent::jsonSerialize();
+        if (isset($this->inclusionCriteria)) {
+            if (null !== ($val = $this->inclusionCriteria->getValue())) {
+                $out->inclusionCriteria = $val;
+            }
+            if ($this->inclusionCriteria->_nonValueFieldDefined()) {
+                $ext = $this->inclusionCriteria->jsonSerialize();
+                unset($ext->value);
+                $out->_inclusionCriteria = $ext;
+            }
+        }
+        if (isset($this->exclusionCriteria)) {
+            if (null !== ($val = $this->exclusionCriteria->getValue())) {
+                $out->exclusionCriteria = $val;
+            }
+            if ($this->exclusionCriteria->_nonValueFieldDefined()) {
+                $ext = $this->exclusionCriteria->jsonSerialize();
+                unset($ext->value);
+                $out->_exclusionCriteria = $ext;
+            }
+        }
+        return $out;
+    }
+}
